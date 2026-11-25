@@ -1,4 +1,6 @@
 """Regresiones del loop sobre datos reales del Mundial con respuestas Ollama guionadas."""
+import json
+
 import agente
 import config
 import llm
@@ -51,7 +53,7 @@ def test_edad_de_kempes_encadena_sql_y_fechas(herramientas_con_db, monkeypatch, 
     )
     assert eventos[-1]["respuesta"] == "23"
     assert all(e["ok"] for e in eventos if e["evento"] == "resultado_herramienta")
-    assert mensajes[1][-2]["tool_calls"][0]["function"]["arguments"] == {"torneo": 1978, "n": 1}
+    assert '"torneo": 1978' in mensajes[1][-1]["content"]
     assert "1954-07-15" in mensajes[2][-1]["content"]
 
 
@@ -66,18 +68,17 @@ def test_abstencion_registra_que_el_anio_no_esta_en_la_base(herramientas_con_db,
     assert any("2019" in e.get("motivo", "") for e in eventos)
 
 
-def test_resumen_evita_perder_partidos_por_recorte(herramientas_con_db, monkeypatch, tmp_path):
-    eventos, mensajes = _corrida(monkeypatch, tmp_path, "¿Cuántos partidos tuvo el Mundial 1986?", [
-        _respuesta("partidos", {"torneo": 1986}),
-        _respuesta("partidos", {"torneo": 1986, "resumen": True}),
-        _respuesta("terminar", {"respuesta": "52", "motivo": "El resumen encontró 52 partidos."}),
+def test_filtro_recupera_los_penales_omitidos(herramientas_con_db, monkeypatch, tmp_path):
+    eventos, _ = _corrida(monkeypatch, tmp_path, "¿Cuántos partidos se definieron por penales en 2022?", [
+        _respuesta("partidos", {"torneo": 2022}),
+        _respuesta("partidos", {"torneo": 2022, "solo_penales": True}),
+        _respuesta("terminar", {"respuesta": "5", "motivo": "El filtro devuelve cinco partidos."}),
     ])
     primera, segunda, _ = [e for e in eventos if e["evento"] == "resultado_herramienta"]
     assert primera["truncado"] and not segunda["truncado"]
-    assert '"partidos":52' in mensajes[2][-1]["content"]
-    assert herramientas_con_db.partidos(2022, resumen=True)["definidos_por_penales"] == 5
-    assert herramientas_con_db.partidos(1998, seleccion="France", resumen=True)["goles_seleccion_sin_desempate"] == 15
-    assert herramientas_con_db.partidos(2022, etapa="final")[0]["fecha"] == "2022-12-18"
+    filtrados = json.loads(segunda["contenido"])
+    assert len(filtrados) == 5 and all(p["penales"] for p in filtrados)
+    assert eventos[-1]["respuesta"] == "5"
 
 
 def test_recupera_longitud_y_falla_de_servidor_sin_aceptar_final_parcial(monkeypatch, tmp_path):
@@ -89,4 +90,4 @@ def test_recupera_longitud_y_falla_de_servidor_sin_aceptar_final_parcial(monkeyp
     assert any(e["evento"] == "reintento_modelo" for e in eventos)
     assert any("num_predict" in e.get("motivo", "") for e in eventos)
     assert len([e for e in eventos if e["evento"] == "llamada_herramienta"]) == 1
-    assert eventos[-1]["estado"] == "negada" and eventos[-1]["pasos"] == 3
+    assert eventos[-1]["estado"] == "negada" and eventos[-1]["pasos"] == 2

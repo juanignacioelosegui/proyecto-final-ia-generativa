@@ -114,7 +114,7 @@ def _anios_disponibles() -> list[int]:
 
 
 def _error_torneo(anio: int) -> dict:
-    return {"error": f"El Mundial de {anio} no figura en esta base.", "torneos_disponibles": _anios_disponibles()}
+    return {"error": f"No hubo un Mundial en {anio}.", "torneos_disponibles": _anios_disponibles()}
 
 
 def buscar_torneos(campeon: str | None = None, anio: int | None = None, femenino: bool = False):
@@ -162,30 +162,29 @@ def goleadores(torneo: int, n: int = 5):
     return {"torneo": int(torneo), "goleadores": ranking[:n], "empate_en_el_corte": empate}
 
 
-def partidos(torneo: int, etapa: str | None = None, seleccion: str | None = None, resumen: bool = False):
+def partidos(torneo: int, equipo: str | None = None, solo_penales: bool = False):
+    # Filtros agregados por el grupo (decision_log, Bloque 1): sin ellos, un torneo de 64 partidos no
+    # entra en el recorte de resultados y el dato que se busca queda afuera de la ventana.
     id_torneo = _id_torneo(torneo)
     if id_torneo is None:
         return _error_torneo(torneo)
+    lista = _partidos(id_torneo)
+    if equipo:
+        lista = [p for p in lista if _normalizar(equipo) in (_normalizar(p["local"]), _normalizar(p["visitante"]))]
+        if not lista:
+            return {"error": f"«{equipo}» no jugó el Mundial {torneo} (los nombres van en inglés)."}
+    if solo_penales:
+        lista = [p for p in lista if p["penales"] is not None]
+    return lista
+
+
+def _partidos(id_torneo: str):
     filas = _sql(
         "SELECT m.match_date, m.stage_name, h.team_name AS local, a.team_name AS visitante, m.score, "
-        "m.home_team_score, m.away_team_score, m.penalty_shootout, m.score_penalties, s.stadium_name, s.city_name "
+        "m.penalty_shootout, m.score_penalties, s.stadium_name, s.city_name "
         "FROM matches m JOIN teams h ON h.team_id = m.home_team_id "
         "JOIN teams a ON a.team_id = m.away_team_id JOIN stadiums s ON s.stadium_id = m.stadium_id "
         "WHERE m.tournament_id = ? ORDER BY m.match_date, m.match_id", id_torneo)
-    if etapa is not None:
-        etapa_normalizada = _normalizar(etapa.strip())
-        filas = [f for f in filas if _normalizar(f["stage_name"]) == etapa_normalizada]
-    if seleccion is not None:
-        seleccion_normalizada = _normalizar(seleccion.strip())
-        filas = [f for f in filas if seleccion_normalizada in (_normalizar(f["local"]), _normalizar(f["visitante"]))]
-    if resumen:
-        totales = {"partidos": len(filas), "definidos_por_penales": sum(int(f["penalty_shootout"]) for f in filas)}
-        if seleccion is not None:
-            totales["goles_seleccion_sin_desempate"] = sum(
-                int(f["home_team_score"] if _normalizar(f["local"]) == seleccion_normalizada else f["away_team_score"])
-                for f in filas
-            )
-        return totales
     return [{"fecha": f["match_date"], "etapa": f["stage_name"], "local": f["local"],
              "visitante": f["visitante"], "resultado": f["score"],
              "penales": f["score_penalties"] if int(f["penalty_shootout"]) else None,
@@ -320,13 +319,12 @@ FICHAS_POR_NOMBRE = {
         ("jugador",)),
     "partidos": _ficha(
         "partidos",
-        "Consulta los partidos de un Mundial: fecha, etapa, equipos, resultado, penales y estadio. "
-        "Usá filtros para leer partidos concretos y resumen para obtener totales sin recorte.",
+        "Lista los partidos de un Mundial: fecha, etapa, equipos, resultado (sin la tanda de penales), "
+        "penales (resultado de la tanda, o null) y estadio. Se puede filtrar por selección o por "
+        "partidos definidos por penales.",
         {"torneo": {"type": "integer", "description": "Año del torneo. Ejemplo: 1986"},
-         "etapa": {"type": "string", "description": "Etapa exacta en inglés. Ejemplo: final o group stage"},
-         "seleccion": {"type": "string", "description": "Selección en inglés. Ejemplo: France"},
-         "resumen": {"type": "boolean", "description": "Devuelve cantidad de partidos, cuántos se definieron "
-                     "por penales y, con seleccion, los goles de ese equipo sin contar los desempates"}},
+         "equipo": {"type": "string", "description": "Solo los partidos de esta selección, en inglés. Ejemplo: France"},
+         "solo_penales": {"type": "boolean", "description": "true para ver solo los partidos que se definieron por penales"}},
         ("torneo",)),
     "calcular": _ficha(
         "calcular",

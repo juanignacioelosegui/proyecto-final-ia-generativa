@@ -32,9 +32,9 @@ La evaluación usa quince tareas y dos paráfrasis por tarea. La comparación pr
 
 El piloto mínimo del 18/11 en Colab T4 obtuvo 0/5 sin herramientas y 0/2 con datos insertados. En P3, el menú propuesto suma 392,1 kcal frente a un máximo de 350. En P5 se detectó la falta de precios, pero se devolvió el texto «null». [Informe del piloto](factibilidad_resultados.md).
 
-En las pruebas de software del Mundial se reprodujeron dos fallas sobre la base SQLite real. Compartir la conexión entre los hilos de ejecución de herramientas podía impedir que el agente completara la consulta por la edad de Kempes. Abrir la conexión por consulta permitió encadenar goleador, ficha de jugador, fecha de la final y cálculo de edad. En otra prueba, el detalle de partidos de 1986 se recortaba y el resumen devolvía el total de 52. Para el Mundial femenino de 2023, la herramienta deja registrada la cobertura hasta 2019, con la que se puede justificar la abstención. Estas pruebas programan las llamadas del modelo para aislar el comportamiento del harness. [Pruebas de regresión](tests/test_mundial_loop.py).
+Las corridas locales del Mundial con `qwen3:8b` obtuvieron 23/30 en v1 y 25/30 en v2. La v2 acertó 1 de las 4 preguntas imposibles. En `mun-018` el recorte de la lista quitaba los partidos definidos por penales. La v2 agregó un filtro y acertó al consultar solo esos partidos. `mun-023` registra la abstención por falta de datos de posesión. [Registro original](registros_desarrollo/mundial_2026-11-23.md).
 
-La prueba comparativa con el agente y los controles está pendiente. Al incorporar las corridas se deben reportar la escala elegida, los aciertos por condición, los costos, las tareas ganadas y perdidas y las abstenciones. Para el Mundial se necesitan los resultados de las 30 tareas y del libro cerrado, así como las trazas de una falla observada, la misma tarea después del arreglo y un caso de abstención justificada.
+La prueba comparativa con el agente y los controles está pendiente. Al incorporar las corridas se deben reportar la escala elegida, los aciertos por condición, los costos, las tareas ganadas y perdidas y las abstenciones. Para el Mundial quedan pendientes la corrida del agente y la de libro cerrado en Colab T4, para comparar exactitud y costos en el mismo entorno.
 
 ## 6. Limitaciones
 

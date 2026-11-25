@@ -1,4 +1,4 @@
-"""Loop y frenos compartidos. El Bloque 1 usa el cliente nativo del kit."""
+"""Loop y frenos de composición de comidas."""
 import json
 import math
 import queue

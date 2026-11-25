@@ -6,7 +6,7 @@ from itertools import combinations, product
 import json
 
 from comidas import CONTRATO, FICHAS, FORMATO_FINAL, PORCIONES, Sesion, contexto, mostrar, totales_json
-from harness import ciclo, json_text, terminar, validar
+from harness_comidas import ciclo, json_text, terminar, validar
 
 CONDICIONES = ("base", "plan", "verifica", "plan_verifica",
                "libro_cerrado", "libro_abierto", "camino_fijo")

@@ -9,7 +9,7 @@ import modelo_comidas
 from agente_comidas import AGENTES, ejecutar
 from comidas import RAIZ, cargar_catalogo
 from experimentar_comidas import huella, metadata
-from harness import Corrida, json_text
+from harness_comidas import Corrida, json_text
 from trazas.esquema import validar_archivo
 from trazas.registro import Registro, SinRegistro
 

@@ -1,8 +1,8 @@
-# Proyecto final · Agente de composición de comidas
+# Proyecto final · Mundial y composición de comidas
 
 IA Generativa Avanzada y Sistemas Multi Agente, UTDT. Luca de los Santos, Felipe Caracoix y Juan Ignacio Elosegui.
 
-El Bloque 1 implementa el loop manual del Mundial sobre el kit docente. El Bloque 2 usa `ChatOllama` de LangChain y un loop instrumentado sobre FoodData Central. Como en los TPs anteriores, el código de evaluación se ejecuta desde Python y el notebook organiza las corridas de Colab.
+El Bloque 1 usa el loop manual del Mundial desarrollado por Juan Ignacio sobre el kit docente. El Bloque 2 usa `ChatOllama` de LangChain y un loop instrumentado sobre FoodData Central. Como en los TPs anteriores, el código de evaluación se ejecuta desde Python y el notebook organiza las corridas de Colab.
 
 - [Enunciado](ENUNCIADO.md) y [propuesta revisada](propuesta.md).
 - [Piloto T4 y tabla revisada](factibilidad_resultados.md), [anexo metodológico](registro_factibilidad.md) y [15 tareas](lista_tareas.md).
@@ -39,7 +39,9 @@ uv run evaluar.py --corrida trazas/mundial
 uv run evaluar.py --corrida trazas/mundial_cerrado
 ```
 
-El loop registra argumentos, resultados y motivos. Recupera errores de herramientas, devuelve un resultado por llamada y termina por respuesta, abstención, límite o error. `partidos` ofrece filtros y un resumen de la base para recuperar totales aun cuando el detalle excede el contexto. `buscar_torneos` informa la cobertura cuando una búsqueda queda vacía. El presupuesto acumulado se comprueba con contadores de Ollama. Si la última llamada cruza el límite, se registra el gasto y se descarta su respuesta. El costo exacto del prompt llega con la respuesta del servidor.
+El loop registra argumentos, resultados y motivos. La herramienta `partidos` puede filtrar por equipo y por definición por penales para acotar el resultado.
+
+Las corridas locales de desarrollo con `qwen3:8b` se conservan en `trazas/b1_v1_local` y `trazas/b1_v2_local`. La v1 obtuvo 23/30 y la v2 25/30. Se ejecutaron en una RTX 3050. Para repetir el código exacto de la v2, usá el commit `06325837413644381b0a7e148352e9c6b7cb64a4`. El [registro original](registros_desarrollo/mundial_2026-11-23.md) describe también los cambios entre v1 y v2. Las corridas de comparación en Colab T4 se guardan aparte en `trazas/mundial` y `trazas/mundial_cerrado`.
 
 ### Bloque 2 · Comidas
 

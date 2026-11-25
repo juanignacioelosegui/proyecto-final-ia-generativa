@@ -14,7 +14,7 @@ import llm
 import modelo_comidas
 from agente_comidas import CONDICIONES, ejecutar
 from comidas import RAIZ, cargar_catalogo
-from harness import Corrida, json_text
+from harness_comidas import Corrida, json_text
 from preparar_anexo import referencias
 from tareas_comidas import BORRADOR, PARAFRASIS, diagnostico, leer, piloto, preparar
 from trazas.esquema import leer_eventos, validar_archivo
@@ -134,7 +134,7 @@ def correr(args):
     if not a_correr:
         raise ValueError("La selección no contiene tareas con esa formulación")
     env = metadata(cfg["modelo"]["nombre"])
-    sources = ["experimentar_comidas.py", "agente_comidas.py", "harness.py", "comidas.py", "modelo_comidas.py",
+    sources = ["experimentar_comidas.py", "agente_comidas.py", "harness_comidas.py", "comidas.py", "modelo_comidas.py",
                "tareas_comidas.py", "preparar_anexo.py", "evaluar_comidas.py", "llm.py"]
     run_config = {"fase": args.fase, "catalogo": args.catalogo, "catalogo_sha256": catalog_hash,
                   "tareas_sha256": huella(cases), "config": cfg, "entorno": env, "congelamiento": congelamiento,

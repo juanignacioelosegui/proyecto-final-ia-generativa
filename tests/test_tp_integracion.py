@@ -11,7 +11,7 @@ import llm
 import modelo_comidas
 from agente_comidas import ejecutar
 from comidas import cargar_catalogo
-from harness import Corrida
+from harness_comidas import Corrida
 from tareas_comidas import piloto, puntuar
 from tests.test_llm import servidor  # fixture HTTP del kit
 from trazas.esquema import leer_eventos, validar_archivo

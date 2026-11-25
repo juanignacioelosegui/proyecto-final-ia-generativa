@@ -5,7 +5,7 @@ import json
 import re
 import unicodedata
 
-from harness import json_text
+from harness_comidas import json_text
 
 RAIZ = Path(__file__).resolve().parent
 CONTRATO = (

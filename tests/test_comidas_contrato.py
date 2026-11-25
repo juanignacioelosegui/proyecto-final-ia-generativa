@@ -7,7 +7,7 @@ import llm
 import modelo_comidas
 from agente_comidas import buscar_menu_fijo, candidatos_fijos, ejecutar
 from comidas import FICHAS, Sesion, contexto
-from harness import Corrida
+from harness_comidas import Corrida
 from tests.test_llm import servidor
 
 

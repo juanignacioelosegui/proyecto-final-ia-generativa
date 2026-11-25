@@ -65,3 +65,8 @@ Para comidas, se reforzó el contrato de salida común, se amplió la búsqueda 
 Antes de congelar se acotó com-015 a cuatro alimentos que deben resolverse por nombre. Buscar el óptimo global entre hasta cien alimentos exigía demasiadas combinaciones para el presupuesto del agente. Se mantuvieron dos tareas difíciles sobre el catálogo entero, las quince tareas y sus tres formulaciones. El evaluador registra dependencias observables entre herramientas y el congelamiento recalcula las referencias para el catálogo elegido. La revisión no cambia el piloto del 18/11.
 
 El notebook exporta las rutas del repo y verifica la ejecución en T4 antes de medir. Se agregaron una consulta libre para la defensa, un visor de trazas y una auditoría de cobertura. La suite verifica software y referencias. Las mediciones del Mundial, el diagnóstico de escala y las comparaciones finales requieren nuevas corridas con qwen3:8b. En el entorno local solo se encontró qwen3:0.6b.
+
+## 25/11/2026 - Integración del Mundial y comidas
+
+Se importó el Bloque 1 desde `0632583` y se conservó el [registro original](registros_desarrollo/mundial_2026-11-23.md) con las trazas y CSV locales. El Bloque 2 mantiene el loop instrumentado de LangChain en `harness_comidas.py`. El cambio de nombre evita que el paquete `harness/` del Mundial oculte el módulo de comidas. Para las corridas nuevas del Mundial se mantuvo la apertura de SQLite por consulta, segura para la ejecución de herramientas en distintos hilos.
+Las trazas nuevas incluyen el contenido devuelto por cada herramienta y los errores del servidor. El loop ignora salidas parciales de Ollama y aplica el tope de tokens antes de aceptar una respuesta. Las trazas locales históricas se conservaron byte por byte.
