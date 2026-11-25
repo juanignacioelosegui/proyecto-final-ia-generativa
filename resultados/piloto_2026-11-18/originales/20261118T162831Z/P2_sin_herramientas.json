@@ -1,0 +1,50 @@
+{
+  "evento": "piloto_minimo",
+  "fecha_utc": "2026-11-18T16:29:28.171296+00:00",
+  "id": "P2",
+  "modo": "sin_herramientas",
+  "request": {
+    "model": "qwen3:8b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Usá únicamente datos suministrados. Energía es nutriente 2047, Atwater general, kcal/100g. Proteína es nutriente 1003, g/100g. No intercambies medidas de energía. Un faltante no es cero. Si falta información necesaria, respuesta debe ser null y motivo explica qué falta. Porciones de 50, 100 o 150 g, hasta tres alimentos distintos. Devolvé un objeto JSON con respuesta y motivo. Para cálculos respuesta es número. Para menús es una lista de objetos con fdc_id entero y gramos enteros. No hay herramientas habilitadas en esta modalidad."
+      },
+      {
+        "role": "user",
+        "content": "¿Cuántas kcal aportan 50 g de Yogurt, Greek, plain, whole milk (2259794) y 150 g de Blueberries, raw (2346411)?"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "format": "json",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 1024
+    }
+  },
+  "response": {
+    "model": "qwen3:8b",
+    "created_at": "2026-11-18T16:29:28.170671021Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"respuesta\": 150,\n  \"motivo\": \"Faltan datos necesarios para calcular las kcal de los alimentos mencionados.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 1127525211,
+    "load_duration": 1057318,
+    "prompt_eval_count": 237,
+    "prompt_eval_cached_count": 176,
+    "prompt_eval_duration": 78665000,
+    "eval_count": 35,
+    "eval_duration": 1042936999
+  },
+  "error": null,
+  "consulta_simulada": null,
+  "resuelto_automatico": false,
+  "anomalia_automatica": "Valor incorrecto o formato no numérico",
+  "duracion_s": 1.1290534909999792
+}

@@ -1,4 +1,9 @@
 """La línea de base a libro cerrado escribe trazas válidas que `evaluar.py` puntúa igual que al agente."""
+import json
+import sys
+
+import pytest
+
 import evaluar
 import libro_cerrado
 import llm
@@ -58,3 +63,23 @@ def test_evaluar_puntua_la_corrida_igual_que_la_del_agente(tmp_path):
     filas, resumen = evaluar.evaluar([TAREA, IMPOSIBLE], tmp_path, evaluar.PESOS)
     assert [f["resultado"] for f in filas] == ["error_respuesta", "invento"]
     assert resumen["llamadas_modelo"] == 2 and resumen["tokens"] == 90
+
+
+def test_reanudacion_verifica_modelo_config_y_pregunta(monkeypatch, tmp_path):
+    tareas = tmp_path / "tareas.json"
+    tareas.write_text(json.dumps([TAREA]), encoding="utf-8")
+    chat = ChatFalso("13")
+    monkeypatch.setattr(llm, "chat", chat)
+    monkeypatch.setattr(llm, "version", lambda: "0.40.10")
+    monkeypatch.setattr(llm, "digest", lambda _: "digest-a")
+    monkeypatch.setattr(sys, "argv", ["libro_cerrado.py", "--corrida", str(tmp_path / "corrida"),
+                                     "--tareas", str(tareas), "--reanudar"])
+    libro_cerrado.main()
+    libro_cerrado.main()
+    assert len(chat.llamadas) == 1
+    inicio, *_ = leer(tmp_path / "corrida" / "t.jsonl")
+    assert inicio["config"]["modelo_digest"] == "digest-a" and inicio["config"]["ollama_version"] == "0.40.10"
+    monkeypatch.setattr(llm, "digest", lambda _: "digest-b")
+    with pytest.raises(SystemExit, match="otra condición"):
+        libro_cerrado.main()
+    assert len(chat.llamadas) == 1

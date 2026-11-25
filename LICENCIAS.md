@@ -21,3 +21,7 @@ de arriba. Las tareas que armes con datos de este corpus llevan la misma licenci
 ## Código
 
 El resto del código está bajo licencia MIT: ver [LICENSE](LICENSE).
+
+## Datos de comidas
+
+USDA Agricultural Research Service, FoodData Central, Foundation Foods de abril de 2026. Licencia CC0 1.0. El recorte conserva el FDC ID, la descripción, las kcal de Atwater general y la proteína por 100 g. Los tamaños, las huellas y la selección se pueden reproducir desde `datos/manifiesto.json` y `preparar_anexo.py`. [Descargas](https://fdc.nal.usda.gov/download-datasets/) y [licencia](https://fdc.nal.usda.gov/api-guide/).

@@ -32,10 +32,20 @@ def _cerrar_si_falta(ruta: Path, motivo: str) -> bool:
         return False
     primero = eventos[0][1]
     pasos = max((e.get("paso", 0) for _, e in eventos if isinstance(e.get("paso"), int)), default=0)
-    fin = {"evento": "corrida_fin", "ts": dt.datetime.now(dt.timezone.utc).isoformat(timespec="milliseconds"),
-           "corrida": primero.get("corrida"), "tarea": primero.get("tarea"), "estado": "error",
-           "respuesta": None, "pasos": pasos, "motivo": motivo, "origen": "correr_todas"}
+    comunes = {"ts": dt.datetime.now(dt.timezone.utc).isoformat(timespec="milliseconds"),
+               "corrida": primero.get("corrida"), "tarea": primero.get("tarea"), "origen": "correr_todas"}
+    fin = comunes | {"evento": "corrida_fin", "estado": "error", "respuesta": None, "pasos": pasos, "motivo": motivo}
+    ultima = eventos[-1][1]
     with open(ruta, "a", encoding="utf-8") as archivo:
+        # La llamada del último paso puede estar abierta si el proceso fue interrumpido en la herramienta.
+        if (ultima.get("evento") == "llamada_herramienta" and isinstance(ultima.get("id"), str)
+                and type(ultima.get("paso")) is int and ultima["paso"] >= 1):
+            resultado = comunes | {"evento": "resultado_herramienta", "paso": ultima["paso"], "id": ultima["id"],
+                                    "ok": False, "truncado": False, "caracteres": 0, "duracion_ms": 0,
+                                    "motivo": motivo, "resultado_interrumpido": True}
+            if "agente" in ultima:
+                resultado.update(agente=ultima["agente"], padre=ultima.get("padre"))
+            archivo.write(json.dumps(resultado, ensure_ascii=False) + "\n")
         archivo.write(json.dumps(fin, ensure_ascii=False) + "\n")
     return True
 

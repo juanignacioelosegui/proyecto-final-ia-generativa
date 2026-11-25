@@ -96,6 +96,7 @@ def evaluar_tarea(tarea: dict, carpeta: Path, pesos: dict[str, float]) -> dict:
         return fila | {"resultado": "traza_invalida", "detalle": problemas[0]}
     todos = [e for _, e in eventos]
     llamadas = [e for e in todos if e["evento"] == "llamada_modelo"]
+    fallidas = [e for e in todos if e["evento"] == "error_modelo"]
     for llamada in llamadas:
         if llamada["modelo"] not in pesos:
             raise ModeloSinPeso(llamada["modelo"])
@@ -103,12 +104,12 @@ def evaluar_tarea(tarea: dict, carpeta: Path, pesos: dict[str, float]) -> dict:
     return fila | {
         "obtenido": fin["respuesta"], "estado": fin["estado"],
         "resultado": clasificar(tarea, fin["estado"], fin["respuesta"]),
-        "llamadas_modelo": len(llamadas),
+        "llamadas_modelo": len(llamadas) + len(fallidas),
         "tokens_entrada": sum(e["tokens_entrada"] for e in llamadas),
         "tokens_salida": sum(e["tokens_salida"] for e in llamadas),
         "costo": round(sum((e["tokens_entrada"] + e["tokens_salida"]) * pesos[e["modelo"]] for e in llamadas), 3),
         "tiempo_s": _segundos(todos[0], fin),
-        "tiempo_modelo_s": round(sum(e["duracion_ms"] for e in llamadas) / 1000, 3)}
+        "tiempo_modelo_s": round(sum(e.get("duracion_ms", 0) for e in llamadas + fallidas) / 1000, 3)}
 
 
 # --- la corrida ---------------------------------------------------------------------------------

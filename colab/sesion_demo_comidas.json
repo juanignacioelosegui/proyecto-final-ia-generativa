@@ -1,0 +1,15 @@
+{
+  "inventario": {
+    "2259794": 150,
+    "2346384": 150,
+    "1750340": 150
+  },
+  "restricciones": {
+    "min": {"proteina_g": 20, "kcal": 250},
+    "max": {"kcal": 350}
+  },
+  "opciones_solver": {
+    "minimum_items": 3,
+    "maximum_items": 3
+  }
+}

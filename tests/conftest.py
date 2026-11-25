@@ -37,8 +37,6 @@ def db(csv_dir, tmp_path_factory) -> Path:
 def herramientas_con_db(db, monkeypatch):
     """Las herramientas leen la base armada para el test, no la del disco."""
     monkeypatch.setenv("MUNDIAL_DB", str(db))
-    mundial._conexion.cache_clear()
     mundial._jugadores.cache_clear()
     yield mundial
-    mundial._conexion.cache_clear()
     mundial._jugadores.cache_clear()

@@ -92,6 +92,13 @@ def test_una_respuesta_sin_contadores_no_se_completa_con_ceros(servidor):
         llm.chat([], modelo="qwen3:8b", num_ctx=4096)
 
 
+@pytest.mark.parametrize("contenido", ["{", [], {"message": None, "prompt_eval_count": -1, "eval_count": 0}])
+def test_formatos_corruptos_se_informan_como_error_recuperable(servidor, contenido):
+    servidor.respuesta = (200, contenido)
+    with pytest.raises(llm.LLMError):
+        llm.chat([], modelo="qwen3:8b", num_ctx=4096)
+
+
 def test_servidor_apagado(monkeypatch):
     monkeypatch.setenv("OLLAMA_HOST", "127.0.0.1:1")
     with pytest.raises(llm.LLMError, match="sin respuesta"):

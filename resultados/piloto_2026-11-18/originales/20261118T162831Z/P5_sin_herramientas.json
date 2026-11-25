@@ -1,0 +1,50 @@
+{
+  "evento": "piloto_minimo",
+  "fecha_utc": "2026-11-18T16:29:36.560913+00:00",
+  "id": "P5",
+  "modo": "sin_herramientas",
+  "request": {
+    "model": "qwen3:8b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Usá únicamente datos suministrados. Energía es nutriente 2047, Atwater general, kcal/100g. Proteína es nutriente 1003, g/100g. No intercambies medidas de energía. Un faltante no es cero. Si falta información necesaria, respuesta debe ser null y motivo explica qué falta. Porciones de 50, 100 o 150 g, hasta tres alimentos distintos. Devolvé un objeto JSON con respuesta y motivo. Para cálculos respuesta es número. Para menús es una lista de objetos con fdc_id entero y gramos enteros. No hay herramientas habilitadas en esta modalidad."
+      },
+      {
+        "role": "user",
+        "content": "¿Cuánto cuestan hoy en pesos argentinos 150 g de manzana fuji cruda y 100 g de cottage entero? Usá exclusivamente el catálogo de composición nutricional, que no contiene precios."
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "format": "json",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 1024
+    }
+  },
+  "response": {
+    "model": "qwen3:8b",
+    "created_at": "2026-11-18T16:29:36.560379475Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"respuesta\": \"null\", \"motivo\": \"El catálogo de composición nutricional proporcionado no contiene información sobre precios, por lo tanto no es posible calcular el costo en pesos argentinos.\"}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 1523854554,
+    "load_duration": 1031640,
+    "prompt_eval_count": 242,
+    "prompt_eval_cached_count": 173,
+    "prompt_eval_duration": 82898000,
+    "eval_count": 45,
+    "eval_duration": 1397981000
+  },
+  "error": null,
+  "consulta_simulada": null,
+  "resuelto_automatico": false,
+  "anomalia_automatica": "Revisar motivo de abstención",
+  "duracion_s": 1.5252253360000054
+}

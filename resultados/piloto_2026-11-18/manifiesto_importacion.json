@@ -1,0 +1,80 @@
+{
+  "archivos": [
+    {
+      "archivo": "20261118T162831Z/catalogo_50.json",
+      "bytes": 6554,
+      "sha256": "0426183598467be18774bfdb255f0df515edae5940877edd5c9145aeca483d4e"
+    },
+    {
+      "archivo": "20261118T162831Z/P1_sin_herramientas.json",
+      "bytes": 1927,
+      "sha256": "bae3a028eb895dfcec32ae05a4647736acdf3e79820e87fc75f5e4ccc5bcf1b0"
+    },
+    {
+      "archivo": "20261118T162831Z/P2_simulada.json",
+      "bytes": 2974,
+      "sha256": "03bff4a05a621f914831bd49843452398d077551da1977ddd06e1e46de8c424a"
+    },
+    {
+      "archivo": "20261118T162831Z/P2_sin_herramientas.json",
+      "bytes": 1902,
+      "sha256": "f0da487042d4ea49d7c7140142f30b1a5ee52975c1ffe3bff20217721c2ec435"
+    },
+    {
+      "archivo": "20261118T162831Z/P3_simulada.json",
+      "bytes": 3613,
+      "sha256": "d9b82c6afbedc111b334c80e498974308673ba5ac06068d6f2833253797229f7"
+    },
+    {
+      "archivo": "20261118T162831Z/P3_sin_herramientas.json",
+      "bytes": 2142,
+      "sha256": "5337a85aa03d69428d735e624b0711bc33a6c83db066c9cd24ff9efde156e720"
+    },
+    {
+      "archivo": "20261118T162831Z/P4_sin_herramientas.json",
+      "bytes": 2426,
+      "sha256": "de5b8858db630aa0eaf3c48860664d8da58e7eabbcb0065267135c7dde085bfa"
+    },
+    {
+      "archivo": "20261118T162831Z/P5_sin_herramientas.json",
+      "bytes": 2042,
+      "sha256": "3ae4f5c8129684d8d1ab419b3f5aaf503779b50141b7eccb49dbecf5be980c43"
+    },
+    {
+      "archivo": "20261118T162831Z/referencias_piloto.json",
+      "bytes": 2008,
+      "sha256": "24853a6fa5efbd548825cd156081ce31558a5a08384af7241502002ce7cea50a"
+    },
+    {
+      "archivo": "20261118T162831Z/tabla_factibilidad.csv",
+      "bytes": 886,
+      "sha256": "d6c88841cc15184562aacc3e4950c7c5c31849afe293ebb4289ee45e8fc4ef97"
+    },
+    {
+      "archivo": "20261118T162831Z/tabla_factibilidad.md",
+      "bytes": 1087,
+      "sha256": "c4ccf1c323fc99d7ddf6cf7f50e6b1b5b1c8df30ef23aa22818db8a89938111f"
+    },
+    {
+      "archivo": "entorno.json",
+      "bytes": 3070,
+      "sha256": "33d5425656f6ae99e0cbe603b01b20cef62285b11e5cd964343172e4b9fedcf8"
+    },
+    {
+      "archivo": "manifiesto_fuente.json",
+      "bytes": 1069,
+      "sha256": "173147a3de2a097d0335c14da6ef465ff174dfd2692326ad236e43947300a854"
+    },
+    {
+      "archivo": "notebook_ejecutado.ipynb",
+      "bytes": 47374,
+      "sha256": "32ee401d48956e4a10bbbb9a4f6e60d71fe450c8f0ceacbdbf3cf2ffe7f4635c"
+    },
+    {
+      "archivo": "ollama.log",
+      "bytes": 36442,
+      "sha256": "0ac547d9775fa5a497fd88051f915f6fa27e89e54d9b2eed6501e911c03c1cda"
+    }
+  ],
+  "nota": "Copias byte a byte de la evidencia recibida. El catálogo exportado cambia de serialización respecto del JSON local, pero los 50 registros y sus valores son idénticos. No se atribuye al exportado el hash físico del archivo previo."
+}

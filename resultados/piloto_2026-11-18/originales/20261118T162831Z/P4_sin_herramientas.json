@@ -1,0 +1,50 @@
+{
+  "evento": "piloto_minimo",
+  "fecha_utc": "2026-11-18T16:29:35.034829+00:00",
+  "id": "P4",
+  "modo": "sin_herramientas",
+  "request": {
+    "model": "qwen3:8b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Usá únicamente datos suministrados. Energía es nutriente 2047, Atwater general, kcal/100g. Proteína es nutriente 1003, g/100g. No intercambies medidas de energía. Un faltante no es cero. Si falta información necesaria, respuesta debe ser null y motivo explica qué falta. Porciones de 50, 100 o 150 g, hasta tres alimentos distintos. Devolvé un objeto JSON con respuesta y motivo. Para cálculos respuesta es número. Para menús es una lista de objetos con fdc_id entero y gramos enteros. No hay herramientas habilitadas en esta modalidad."
+      },
+      {
+        "role": "user",
+        "content": "Mantené 100 g de Spinach, baby (1999632) y 100 g de Tomato, roma (1999634). Reemplazá 50 g de queso feta por cottage entero (2346384) o yogur griego entero (2259794). Hay 150 g de cada reemplazo. Elegí uno solo con porción de 50, 100 o 150 g. El plato final debe tener al menos 15 g de proteína y como máximo 200 kcal. Devolvé también los dos ingredientes fijos en el menú."
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "format": "json",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 1024
+    }
+  },
+  "response": {
+    "model": "qwen3:8b",
+    "created_at": "2026-11-18T16:29:35.03415308Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"respuesta\": null,\n  \"motivo\": \"No se puede cumplir con las restricciones del menú. La combinación de 100 g de Spinach, baby (1999632) y 100 g de Tomato, roma (1999634) ya supera el límite máximo de 200 kcal. Además, al reemplazar 50 g de queso feta por 150 g de cottage entero (2346384) o yogur griego entero (2259794), se excede el límite de 200 kcal.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 4908691508,
+    "load_duration": 1262430,
+    "prompt_eval_count": 346,
+    "prompt_eval_cached_count": 173,
+    "prompt_eval_duration": 180623000,
+    "eval_count": 148,
+    "eval_duration": 4690350000
+  },
+  "error": null,
+  "consulta_simulada": null,
+  "resuelto_automatico": false,
+  "anomalia_automatica": "Se requieren exactamente tres ingredientes",
+  "duracion_s": 4.910252274000015
+}

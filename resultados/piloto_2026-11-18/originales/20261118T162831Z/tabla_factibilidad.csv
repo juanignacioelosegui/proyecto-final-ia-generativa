@@ -1,0 +1,8 @@
+﻿id,modalidad,llamadas_reales_herramientas,herramientas_simuladas,resolvio_automatico,error_o_rareza_automatica,observacion_humana,tokens_entrada,tokens_salida,duracion_s
+P1,sin_herramientas,0,ninguna,False,Valor incorrecto o formato no numérico,,213,72,55.342
+P2,sin_herramientas,0,ninguna,False,Valor incorrecto o formato no numérico,,237,35,1.129
+P3,sin_herramientas,0,ninguna,False,Se requieren exactamente tres ingredientes,,297,60,1.952
+P4,sin_herramientas,0,ninguna,False,Se requieren exactamente tres ingredientes,,346,148,4.91
+P5,sin_herramientas,0,ninguna,False,Revisar motivo de abstención,,242,45,1.525
+P2,consulta_simulada,0,consultar_nutrientes: 1 resultado en prompt,False,Valor incorrecto o formato no numérico,,421,71,2.534
+P3,consulta_simulada,0,consultar_nutrientes: 1 resultado en prompt,False,Se requieren exactamente tres ingredientes,,557,165,5.852

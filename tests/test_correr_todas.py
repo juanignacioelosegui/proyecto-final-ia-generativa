@@ -32,6 +32,9 @@ registro = Registro(carpeta, args.tarea)
 registro.evento("corrida_inicio", modelo="qwen3:8b", config={"num_ctx": 8192})
 if args.tarea == "t-cuelga":
     time.sleep(30)
+if args.tarea == "t-cuelga-en-tool":
+    registro.evento("llamada_herramienta", paso=1, id="tool-1", nombre="goles", argumentos={})
+    time.sleep(30)
 if args.tarea == "t-falla":
     sys.exit(3)
 registro.evento("llamada_modelo", paso=1, modelo="qwen3:8b", num_ctx=8192, tokens_entrada=10,
@@ -86,6 +89,15 @@ def test_un_agente_que_se_cae_queda_registrado(entorno):
     assert resultado["estado"] == "fallo" and resultado["codigo"] == 3
     assert esquema.validar_archivo(ruta) == []
     assert "código 3" in leer(ruta)[-1]["motivo"]
+
+
+def test_un_corte_en_herramienta_registra_la_interrupcion_sin_romper_el_par(entorno):
+    resultado = _correr("t-cuelga-en-tool", entorno, timeout=2)
+    ruta = entorno[1] / "t-cuelga-en-tool.jsonl"
+    assert resultado["estado"] == "timeout" and esquema.validar_archivo(ruta) == []
+    interrumpida = leer(ruta)[-2]
+    assert interrumpida["id"] == "tool-1" and interrumpida["resultado_interrumpido"]
+    assert interrumpida["ok"] is False
 
 
 def test_un_agente_que_no_escribe_nada_no_deja_traza_inventada(entorno):

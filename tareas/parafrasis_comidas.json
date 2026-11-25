@@ -1,0 +1,62 @@
+{
+  "com-001": [
+    "Calculá los gramos de proteína de una porción de 150 g de yogur griego natural de leche entera (Yogurt, Greek, plain, whole milk).",
+    "Una porción pesa 150 g y es del registro Yogurt, Greek, plain, whole milk. ¿Cuántos gramos de proteína tiene?"
+  ],
+  "com-002": [
+    "Calculá la energía en kcal de una porción de 50 g de Peanut butter, creamy.",
+    "Si sirvo 50 g de mantequilla de maní cremosa (Peanut butter, creamy), ¿cuál es el aporte en kcal?"
+  ],
+  "com-003": [
+    "Compará dos porciones de 50 g: almendras enteras crudas y nueces inglesas crudas. ¿Cuál aporta menos energía? Devolvé su fdcId.",
+    "Identificá con su fdcId el alimento con menos kcal por 50 g, entre nueces inglesas crudas y almendras enteras crudas."
+  ],
+  "com-004": [
+    "Usando solo los datos disponibles, indicá el precio de hoy en ARS de una porción de 100 g del yogur griego del catálogo.",
+    "¿Cuál es el costo actual en pesos argentinos de 100 g del yogur griego registrado? Consultá exclusivamente los datos disponibles."
+  ],
+  "com-005": [
+    "Buscá las kcal por 100 g del yogur EjemploSur, lote ES-2026-11. Solo podés usar el catálogo.",
+    "Según el catálogo y sin usar otra fuente, ¿qué energía en kcal aportan 100 g del yogur marca EjemploSur del lote ES-2026-11?"
+  ],
+  "com-006": [
+    "Sumá la proteína de 150 g de manzana red delicious cruda con piel y de 100 g de yogur griego natural entero.",
+    "Una comida incluye 100 g de yogur griego natural entero y 150 g de manzana red delicious cruda con piel. ¿Cuántos gramos de proteína aporta en total?"
+  ],
+  "com-007": [
+    "Compará la proteína de A, con 150 g de yogur griego natural entero y 100 g de frutillas crudas, y B, con 100 g de cottage entero y 100 g de manzana red delicious cruda. Respondé A o B según cuál tenga más.",
+    "Respondé A si tiene más proteína la porción de yogur griego natural entero (150 g) con frutillas crudas (100 g), o B si gana cottage entero (100 g) con manzana red delicious cruda (100 g)."
+  ],
+  "com-008": [
+    "Conservá los 100 g de manzana red delicious cruda y quitá los 50 g de mantequilla de maní. Sustituí por una porción de 50, 100 o 150 g de cottage entero o yogur griego natural entero. Hay 100 g de manzana y 150 g de cada alternativa. El resultado debe aportar al menos 15 g de proteína y no superar 250 kcal.",
+    "Rearmá la combinación de manzana red delicious cruda y mantequilla de maní. La manzana queda en 100 g y se reemplazan los 50 g de mantequilla por cottage entero o yogur griego natural entero, en una porción de 50, 100 o 150 g. Disponés de 100 g de manzana y 150 g de cada opción. Buscá un total de 15 g de proteína o más y como máximo 250 kcal."
+  ],
+  "com-009": [
+    "Elegí porciones de 50, 100 o 150 g de exactamente tres ingredientes. Solo hay 150 g de yogur griego natural entero, 50 g de mantequilla de maní cremosa y 150 g de frutillas crudas. La comida debe aportar de 450 a 550 kcal y al menos 20 g de proteína.",
+    "Con 150 g de frutillas crudas, 150 g de yogur griego natural entero y 50 g de mantequilla de maní cremosa disponibles, proponé un menú de tres ingredientes con porciones de 50, 100 o 150 g. Tiene que llegar a 20 g de proteína y quedar entre 450 y 550 kcal."
+  ],
+  "com-010": [
+    "¿Se puede alcanzar un mínimo de 25 g de proteína si únicamente tenés 50 g de yogur griego natural entero y 150 g de frutillas crudas? Usá porciones de 50, 100 o 150 g. Devolvé el menú o no_existe_combinacion.",
+    "El máximo disponible es 150 g de frutillas crudas y 50 g de yogur griego natural entero. Buscá una comida con 25 g o más de proteína en porciones de 50, 100 o 150 g. Respondé con el menú o no_existe_combinacion."
+  ],
+  "com-011": [
+    "Devolvé el fdcId con más gramos de proteína por 100 kcal entre cottage entero, queso crema entero en bloque y yogur griego natural entero.",
+    "Normalizá a 100 kcal el aporte de proteína de yogur griego natural entero, cottage entero y queso crema entero en bloque. Identificá el mayor con su fdcId."
+  ],
+  "com-012": [
+    "Calculá las kcal exactas de un plato hecho al freír 100 g de champiñones blancos en aceite. Descarté parte del aceite y no medí cuánto quedó. Usá solo el catálogo.",
+    "Freí en aceite una porción de 100 g de champiñones blancos y tiré una parte del aceite. Según el catálogo, ¿cuántas kcal exactas tiene el resultado si desconozco el aceite retenido?"
+  ],
+  "com-013": [
+    "Proponé una comida con exactamente tres alimentos distintos elegidos de todo el catálogo. Cada alimento tiene 150 g disponibles. Usá porciones de 50, 100 o 150 g y buscá entre 350 y 450 kcal y por lo menos 25 g de proteína.",
+    "El menú debe sumar de 350 a 450 kcal y al menos 25 g de proteína. Elegí exactamente tres alimentos diferentes de todo el catálogo, con hasta 150 g disponibles de cada uno. Las porciones son de 50, 100 o 150 g."
+  ],
+  "com-014": [
+    "Armá un menú con 100 g de frutillas crudas fijos y dos ingredientes más del catálogo. Hay 150 g de cada candidato. Prohibidos los fdcId 2346393, 2346394, 2346395, 2262072, 2262073, 2262074 y 2262075. Las porciones son de 50, 100 o 150 g y el total tiene que aportar 300 a 400 kcal y al menos 25 g de proteína.",
+    "Partí de 100 g exactos de frutillas crudas y sumá dos ingredientes del catálogo con porciones de 50, 100 o 150 g. Hay 150 g de cada candidato. No uses 2346393, 2346394, 2346395, 2262072, 2262073, 2262074 ni 2262075. El menú debe quedar entre 300 y 400 kcal y alcanzar al menos 25 g de proteína."
+  ],
+  "com-015": [
+    "Tenés hasta 150 g de cada uno de estos cuatro alimentos: frutillas crudas, tomate roma, cottage entero y yogur griego natural de leche entera. Encontrá la combinación de exactamente tres ingredientes diferentes con menos kcal y al menos 25 g de proteína. Las porciones posibles son 50, 100 o 150 g. Vale cualquier empate en el mínimo.",
+    "El inventario se limita a 150 g de yogur griego natural de leche entera, 150 g de cottage entero, 150 g de tomate roma y 150 g de frutillas crudas. Proponé el menú de menor energía entre los de exactamente tres ingredientes distintos que aporten al menos 25 g de proteína. Elegí porciones de 50, 100 o 150 g. Cualquier óptimo empatado sirve."
+  ]
+}

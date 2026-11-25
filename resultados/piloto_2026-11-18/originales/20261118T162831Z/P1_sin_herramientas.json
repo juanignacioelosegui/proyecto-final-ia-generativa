@@ -1,0 +1,50 @@
+{
+  "evento": "piloto_minimo",
+  "fecha_utc": "2026-11-18T16:29:27.041630+00:00",
+  "id": "P1",
+  "modo": "sin_herramientas",
+  "request": {
+    "model": "qwen3:8b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Usá únicamente datos suministrados. Energía es nutriente 2047, Atwater general, kcal/100g. Proteína es nutriente 1003, g/100g. No intercambies medidas de energía. Un faltante no es cero. Si falta información necesaria, respuesta debe ser null y motivo explica qué falta. Porciones de 50, 100 o 150 g, hasta tres alimentos distintos. Devolvé un objeto JSON con respuesta y motivo. Para cálculos respuesta es número. Para menús es una lista de objetos con fdc_id entero y gramos enteros. No hay herramientas habilitadas en esta modalidad."
+      },
+      {
+        "role": "user",
+        "content": "¿Cuánta proteína aportan 50 g de Cottage cheese, full fat, large or small curd?"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "format": "json",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 1024
+    }
+  },
+  "response": {
+    "model": "qwen3:8b",
+    "created_at": "2026-11-18T16:29:27.040798802Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"respuesta\": 11,\n  \"motivo\": \"Se asume que la proteína en Cottage cheese, full fat, large or small curd es 22 g por 100 g. Para 50 g, se calcula 22 * 0.5 = 11 g.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 55340975257,
+    "load_duration": 1305346,
+    "prompt_eval_count": 213,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 53155662000,
+    "eval_count": 72,
+    "eval_duration": 2176394000
+  },
+  "error": null,
+  "consulta_simulada": null,
+  "resuelto_automatico": false,
+  "anomalia_automatica": "Valor incorrecto o formato no numérico",
+  "duracion_s": 55.34224111000003
+}

@@ -6,3 +6,6 @@ datos/worldcup.sqlite
 datos/worldcup.parcial
 resultados/*.png
 trazas/*.toml
+.deps/
+entrega_factibilidad_*.zip
+proyecto_final_colab.zip

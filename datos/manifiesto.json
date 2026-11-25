@@ -1,0 +1,42 @@
+{
+  "fuente": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-04-30.zip",
+  "licencia": "CC0-1.0",
+  "version": "Foundation Foods 2026-04",
+  "fecha_inspeccion": "2026-11-17",
+  "zip_bytes": 469303,
+  "json_bytes": 6721650,
+  "sha256_zip": "186e988ec542e913f51ef62b86a47758e8cdd0d1dc3889e7b055581f3c09c77a",
+  "elementos_del_array": 395,
+  "registros_diccionario": 363,
+  "elementos_null": 32,
+  "registros_por_nutriente": {
+    "1008": 95,
+    "1062": 95,
+    "2047": 226,
+    "2048": 199,
+    "1003": 352
+  },
+  "registros_con_2047_y_1003": 226,
+  "contrato": {
+    "energia": {
+      "id": 2047,
+      "unidad": "kcal/100g"
+    },
+    "proteina": {
+      "id": 1003,
+      "unidad": "g/100g"
+    },
+    "fallback": false,
+    "faltantes": "null, nunca cero"
+  },
+  "catalogos": {
+    "50": {
+      "sha256": "2bfa4bf64c37a6b361a323663697d01346f3195bc13ec2922f93fb27d0f85ddc",
+      "bytes": 6857
+    },
+    "100": {
+      "sha256": "f99bb4c5db511896bdfbff34466ed23f0b2edd62970d6c182b5ca2a138802b97",
+      "bytes": 14037
+    }
+  }
+}

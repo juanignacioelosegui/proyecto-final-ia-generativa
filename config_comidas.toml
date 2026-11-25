@@ -1,0 +1,18 @@
+[modelo]
+nombre = "qwen3:8b"
+num_ctx = 8192
+temperatura = 0
+semilla = 42
+think = false
+num_predict = 800
+timeout_s = 120
+
+[frenos]
+max_pasos = 8
+max_tokens = 20000
+max_seg = 180
+reintentos = 1
+timeout_herramienta_s = 8
+
+[contexto]
+tope_resultado_caracteres = 4000

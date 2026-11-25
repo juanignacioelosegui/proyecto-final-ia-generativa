@@ -1,0 +1,72 @@
+{
+  "evento": "piloto_minimo",
+  "fecha_utc": "2026-11-18T16:29:39.095693+00:00",
+  "id": "P2",
+  "modo": "consulta_simulada",
+  "request": {
+    "model": "qwen3:8b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Usá únicamente datos suministrados. Energía es nutriente 2047, Atwater general, kcal/100g. Proteína es nutriente 1003, g/100g. No intercambies medidas de energía. Un faltante no es cero. Si falta información necesaria, respuesta debe ser null y motivo explica qué falta. Porciones de 50, 100 o 150 g, hasta tres alimentos distintos. Devolvé un objeto JSON con respuesta y motivo. Para cálculos respuesta es número. Para menús es una lista de objetos con fdc_id entero y gramos enteros. No hay herramientas habilitadas en esta modalidad."
+      },
+      {
+        "role": "user",
+        "content": "¿Cuántas kcal aportan 50 g de Yogurt, Greek, plain, whole milk (2259794) y 150 g de Blueberries, raw (2346411)?\nResultado real de una consulta, agregado al prompt como simulación. No es una llamada ejecutada por el modelo:\n{\"consulta_simulada\": \"consultar_nutrientes\", \"argumentos\": {\"ids\": [2259794, 2346411]}, \"resultado\": [{\"fdc_id\": 2259794, \"descripcion\": \"Yogurt, Greek, plain, whole milk\", \"kcal_100g\": 93.7, \"proteina_g_100g\": 8.78}, {\"fdc_id\": 2346411, \"descripcion\": \"Blueberries, raw\", \"kcal_100g\": 63.9, \"proteina_g_100g\": 0.703}]}"
+      }
+    ],
+    "stream": false,
+    "think": false,
+    "format": "json",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 1024
+    }
+  },
+  "response": {
+    "model": "qwen3:8b",
+    "created_at": "2026-11-18T16:29:39.095124992Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"respuesta\": 50,\n  \"motivo\": \"La consulta proporciona kcal_100g para ambos alimentos, pero no se especifica la cantidad exacta de cada alimento en gramos. Para calcular el aporte calórico total, se requiere la cantidad en gramos de cada alimento.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 2532752080,
+    "load_duration": 2326649,
+    "prompt_eval_count": 421,
+    "prompt_eval_cached_count": 176,
+    "prompt_eval_duration": 242006000,
+    "eval_count": 71,
+    "eval_duration": 2283511000
+  },
+  "error": null,
+  "consulta_simulada": {
+    "consulta_simulada": "consultar_nutrientes",
+    "argumentos": {
+      "ids": [
+        2259794,
+        2346411
+      ]
+    },
+    "resultado": [
+      {
+        "fdc_id": 2259794,
+        "descripcion": "Yogurt, Greek, plain, whole milk",
+        "kcal_100g": 93.7,
+        "proteina_g_100g": 8.78
+      },
+      {
+        "fdc_id": 2346411,
+        "descripcion": "Blueberries, raw",
+        "kcal_100g": 63.9,
+        "proteina_g_100g": 0.703
+      }
+    ]
+  },
+  "resuelto_automatico": false,
+  "anomalia_automatica": "Valor incorrecto o formato no numérico",
+  "duracion_s": 2.534075293000001
+}

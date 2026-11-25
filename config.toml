@@ -14,6 +14,8 @@ timeout_s = 300       # por llamada al modelo
 max_pasos = 14        # el enunciado exige un tope de pasos...
 max_tokens = 80000    # ...y uno de tokens (entrada más salida, sumados sobre todas las llamadas)
 max_seg = 240         # opcional
+reintentos = 2       # los reintentos también consumen pasos
+timeout_herramienta_s = 8
 
 [contexto]
 tope_resultado_caracteres = 4000   # un resultado de herramienta más largo se recorta antes de volver al modelo

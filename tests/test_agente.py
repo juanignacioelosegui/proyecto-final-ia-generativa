@@ -1,5 +1,6 @@
-"""El esqueleto de agente.py corre limpio, escribe una traza válida y no responde nada."""
+"""Comportamiento de la CLI y trazas cuando Ollama no está disponible."""
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -18,16 +19,18 @@ RAIZ = Path(__file__).resolve().parent.parent
 def _correr(*argumentos):
     return subprocess.run([sys.executable, str(RAIZ / "agente.py"), *argumentos], capture_output=True,
                           text=True, cwd=RAIZ, timeout=60,
-                          env={"PATH": "", "SYSTEMROOT": "", "OLLAMA_HOST": "127.0.0.1:1"})
+                          env=os.environ | {"OLLAMA_HOST": "127.0.0.1:1", "PYTHONIOENCODING": "utf-8"},
+                          encoding="utf-8")
 
 
-def test_el_esqueleto_termina_con_error_y_una_traza_valida(tmp_path):
+def test_sin_servidor_termina_con_error_y_una_traza_valida(tmp_path):
     proceso = _correr("-p", "¿Cuántos?", "--tarea", "mun-001", "--log", str(tmp_path))
-    assert proceso.returncode == 1 and "todavía no está implementado" in proceso.stderr
+    assert proceso.returncode == 1 and "(error)" in proceso.stdout
     ruta = tmp_path / "mun-001.jsonl"
     assert esquema.validar_archivo(ruta) == []
     eventos = leer(ruta)
-    assert [e["evento"] for e in eventos] == ["corrida_inicio", "corrida_fin"]
+    assert eventos[0]["evento"] == "corrida_inicio"
+    assert any(e["evento"] == "error_modelo" for e in eventos)
     assert eventos[-1]["estado"] == "error" and eventos[-1]["respuesta"] is None
 
 
@@ -51,7 +54,7 @@ def test_una_config_invalida_falla_antes_de_correr(tmp_path):
     assert proceso.returncode != 0 and "falta" in proceso.stderr
 
 
-def test_correr_todas_y_evaluar_de_punta_a_punta_con_el_esqueleto(tmp_path):
+def test_correr_todas_y_evaluar_de_punta_a_punta_sin_servidor(tmp_path):
     tareas = json.loads(evaluar.TAREAS.read_text(encoding="utf-8"))[:4]
     carpeta = tmp_path / "corrida"
     for tarea in tareas:

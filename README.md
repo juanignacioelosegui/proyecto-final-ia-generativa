@@ -1,123 +1,91 @@
-# Kit del proyecto final
+# Proyecto final · Agente de composición de comidas
 
-**IA Generativa Avanzada y Sistemas Multi-Agente** — Licenciatura en Tecnología Digital, Universidad
-Torcuato Di Tella.
+IA Generativa Avanzada y Sistemas Multi Agente, UTDT. Luca de los Santos, Felipe Caracoix y Juan Ignacio Elosegui.
 
-Este es el kit inicial del proyecto final. Trae las herramientas, las tareas, el evaluador y el
-esqueleto de un agente que todavía no responde nada. **Lo que falta es el loop**: la función `bucle`
-de [agente.py](agente.py) es tu trabajo. El resto es plomería: mueve datos, valida trazas y habla con
-el servidor; ninguna pieza toma una decisión de diseño por vos.
+El Bloque 1 implementa el loop manual del Mundial sobre el kit docente. El Bloque 2 usa `ChatOllama` de LangChain y un loop instrumentado sobre FoodData Central. Como en los TPs anteriores, el código de evaluación se ejecuta desde Python y el notebook organiza las corridas de Colab.
 
-El [enunciado](ENUNCIADO.md) dice qué se construye y cómo se evalúa. Este README dice cómo poner en marcha el kit.
+- [Enunciado](ENUNCIADO.md) y [propuesta revisada](propuesta.md).
+- [Piloto T4 y tabla revisada](factibilidad_resultados.md), [anexo metodológico](registro_factibilidad.md) y [15 tareas](lista_tareas.md).
+- [Registro de decisiones](decision_log.md) y [borrador del informe](informe_final.md).
+- [Guía original del kit](README_KIT.md) y [atribuciones](LICENCIAS.md).
 
-## Qué hay acá
+## Ejecutar en Colab T4
 
-| Ruta | Qué es |
-|---|---|
-| [agente.py](agente.py) | **Tu loop.** Lee la configuración, abre la traza y llama a `bucle`, que está sin implementar |
-| [config.toml](config.toml) | El modelo, `num_ctx`, los topes y el recorte de resultados. Se copia entera en cada traza |
-| `herramientas/mundial.py` | Las seis herramientas del Mundial sobre SQLite, sus esquemas JSON (`FICHAS`) y `terminar` |
-| `llm.py` | Una llamada a Ollama por la API nativa. Manda `num_ctx` siempre, puede restringir la salida a un esquema JSON (`formato`) y no reintenta: eso es tuyo |
-| `datos/descargar.py` | Baja los CSV de la *Fjelstul World Cup Database* (commit fijado) y arma la base SQLite |
-| `tareas/mundial_publicas.json` | 30 tareas del Mundial, con su respuesta |
-| `tareas/verificadores.py` | Recalcula cada respuesta con SQL, sin pasar por el modelo ni por las herramientas |
-| `correr_todas.py` | Corre `agente.py` una vez por tarea, cada una en su proceso y con un tope de tiempo |
-| `evaluar.py` | Puntúa una corrida a partir de sus trazas: aciertos, tokens, costo y tiempo |
-| `libro_cerrado.py` | Las mismas tareas con el modelo sin herramientas: la línea de base |
-| `trazas/esquema.py`, `trazas/registro.py` | El validador del esquema de trazas y el escritor que usan todos |
-| `colab/arranque.ipynb` | Deja Ollama, el modelo y los datos listos en una T4 de Colab |
+Generá el ZIP con `uv run python empaquetar_colab.py`. Abrí [proyecto_final.ipynb](colab/proyecto_final.ipynb), activá GPU T4 y cargá `proyecto_final_colab.zip` cuando lo solicite. El cuaderno verifica la GPU, prepara ensayos y deja las celdas de medición completa para después del diagnóstico. Si usás Drive, las trazas permanecen entre sesiones con el mismo identificador de corrida. La última celda exporta las carpetas `trazas/`, `resultados/` y `tareas/` para incorporarlas al repo.
 
-## Primer día, paso a paso
+El [notebook del piloto mínimo](colab/factibilidad_comidas.ipynb) se conserva aparte. Sus salidas originales están en `resultados/piloto_2026-11-18/originales`.
 
-1. **Creá tu repositorio.** En la página de este repositorio en GitHub, botón **Use this template** →
-   *Create a new repository*, con visibilidad **Private**. No hagas un fork: un fork de un repositorio
-   público es público.
-2. **Clonalo a tu máquina:** `git clone https://github.com/<usuario>/<repo>.git`. El loop lo escribís
-   ahí, en tu editor.
-3. **Abrí `colab/arranque.ipynb`**, de una de dos maneras:
-   - *En VS Code*, con la extensión de Colab: abrí la carpeta clonada y el cuaderno, y elegí
-     *Select Kernel → Colab → New Colab Server* y una **T4**.
-   - *En el sitio de Colab* (colab.research.google.com): *File → Upload notebook* y elegí
-     `colab/arranque.ipynb` de tu carpeta clonada; después *Runtime → Change runtime type* y una **T4**.
+## Ejecutar localmente
 
-   Elegí la T4 **antes** de correr nada: cambiarla después reemplaza la máquina.
-4. **Creá un token de GitHub** para que Colab pueda bajar y subir tu repositorio. La sección 1 del
-   cuaderno dice cómo (*Contents: Read and write*, solo tu repositorio, vencimiento corto). No lo pegues
-   en ningún archivo.
-5. **Corré las celdas en orden** (unos 10 minutos la primera vez). En la sección 1 poné tu usuario y el
-   nombre del repositorio; el token se pide al correr la celda y no queda en el cuaderno.
-6. **Ciclo de trabajo.** Escribís `bucle` en `agente.py`, hacés commit y push desde tu máquina, y en
-   Colab volvés a correr la celda de la sección 1 (hace `git pull`) y después `correr_todas.py` y
-   `evaluar.py`.
-7. **Guardá las trazas.** La sección 6 del cuaderno las sube a GitHub desde Colab (`git add`,
-   `git commit`, `git pull --rebase`, `git push`). En tu máquina, `git pull` las trae.
-
-## Puesta en marcha
-
-### Local
-
-Necesitás [uv](https://docs.astral.sh/uv/) y [Ollama](https://ollama.com/download).
+Necesitás Python 3.11+, [uv](https://docs.astral.sh/uv/) y [Ollama](https://ollama.com/download). El kit toma 0.40.10 como referencia y el piloto usó 0.40.16. Cada corrida registra versión y digest reales. Dejá Ollama sirviendo en el puerto local habitual o definí `OLLAMA_HOST`.
 
 ```bash
-uv sync
-uv run datos/descargar.py          # baja los CSV y arma datos/worldcup.sqlite
-uv run pytest                      # tiene que dar todo en verde
-ollama pull qwen3:8b               # el modelo de referencia, con el tag explícito
+uv sync --locked --extra comidas
+uv run python datos/descargar.py
+uv run python tareas/verificadores.py
+uv run pytest -q
+ollama pull qwen3:8b
 ```
 
-La versión de Ollama del kit es la **0.40.10**. Con otra puede cambiar cómo se devuelven las llamadas
-a herramientas y cuánto tarda cada una; si usás otra, decilo en tu informe.
+La descarga de datos prepara SQLite del Mundial. Los catálogos de comidas y sus manifiestos vienen incluidos. `uv run preparar_anexo.py` reconstruye esos archivos y las referencias originales.
 
-### En Colab (la T4, el entorno de referencia)
-
-Los tiempos que reportes se miden ahí. Los pasos están en «Primer día» (arriba) y en las secciones del
-cuaderno [colab/arranque.ipynb](colab/arranque.ipynb).
-
-El disco de Colab se borra cuando se desconecta la máquina (unos 90 minutos inactiva, 12 horas como
-máximo). Tus trazas y resultados tienen que salir de ahí antes: la sección 6 del cuaderno los sube a tu
-repositorio. `correr_todas.py --reanudar` retoma una corrida sin repetir las tareas ya hechas.
-
-## Cómo se usa
+### Bloque 1 · Mundial
 
 ```bash
-# una pregunta suelta, con traza
-uv run agente.py -p "¿Cuántos goles hizo Messi en el Mundial 2014?" --log trazas/prueba
-
-# las 30 tareas públicas, un proceso por tarea
-uv run correr_todas.py --corrida trazas/mi_corrida
-uv run evaluar.py --corrida trazas/mi_corrida          # escribe también resultados/mi_corrida.csv
-
-# la línea de base: el modelo sin herramientas
-uv run libro_cerrado.py --corrida trazas/libro_cerrado
-uv run evaluar.py --corrida trazas/libro_cerrado
+uv run agente.py -p "¿Qué edad tenía el goleador del Mundial 1978 el día de la final?" --log trazas/ensayo_mundial
+uv run correr_todas.py --corrida trazas/mundial --reanudar
+uv run libro_cerrado.py --corrida trazas/mundial_cerrado --reanudar
+uv run evaluar.py --corrida trazas/mundial
+uv run evaluar.py --corrida trazas/mundial_cerrado
 ```
 
-`correr_todas.py` le agrega a cada pregunta el formato de respuesta de su `tipo` («Respondé solo con
-el número», etc.) y espera que `agente.py` responda con `terminar(respuesta, motivo)`. Con
-`respuesta = None` el agente dice que los datos no alcanzan.
+El loop registra argumentos, resultados y motivos. Recupera errores de herramientas, devuelve un resultado por llamada y termina por respuesta, abstención, límite o error. `partidos` ofrece filtros y un resumen de la base para recuperar totales aun cuando el detalle excede el contexto. `buscar_torneos` informa la cobertura cuando una búsqueda queda vacía. El presupuesto acumulado se comprueba con contadores de Ollama. Si la última llamada cruza el límite, se registra el gasto y se descarta su respuesta. El costo exacto del prompt llega con la respuesta del servidor.
 
-Antes de implementar `bucle`, corré `correr_todas.py` y `evaluar.py`: el esqueleto termina con estado
-`error` en cada tarea y da 0 aciertos. Es el punto de partida.
+### Bloque 2 · Comidas
 
-## Lo que tenés que saber
+```bash
+uv run experimentar_comidas.py correr --fase piloto --condiciones base,plan,verifica,plan_verifica --salida trazas/comidas_piloto
+uv run evaluar_comidas.py --corrida trazas/comidas_piloto --csv resultados/comidas_piloto.csv
+uv run experimentar_comidas.py correr --fase diagnostico --catalogo 50 --condiciones base,libro_abierto --salida trazas/escala50
+uv run evaluar_comidas.py --corrida trazas/escala50 --csv resultados/escala50.csv
+```
 
-- **`num_ctx` va explícito en cada llamada.** Ollama usa 4.096 tokens por defecto en una T4 y, si el
-  prompt no entra, recorta en silencio y el modelo contesta igual. `llm.chat` manda `num_ctx` y pide
-  que falle en lugar de recortar; si falla, levanta `llm.ContextOverflow`. El endpoint `/v1` compatible
-  con OpenAI no permite fijar `num_ctx`: usá la API nativa.
-- **Las tareas públicas traen la respuesta.** Sirven para medir tu loop, no para copiarlas. En la
-  presentación se te pide una tarea que no ensayaste.
-- **Los modelos chicos a veces escriben la llamada a `terminar` como texto**, por ejemplo `terminar("12", "...")`.
-  Ollama no la reconoce como una llamada, y tu loop se queda sin respuesta aunque el modelo la tenía.
-  Qué hacer en ese caso lo decidís vos: aparece en las trazas como una respuesta del modelo sin llamadas.
-- **Una traza inválida o ausente no suma aciertos.** `evaluar.py` valida cada traza con
-  `trazas/esquema.py` antes de leerla.
-- **Los nombres de jugadores pueden ser ambiguos.** `goles("Ronaldo")` devuelve candidatos con su `id`;
-  repetir el nombre no desambigua, el `id` sí.
-- **Ningún modelo corrige las respuestas.** `evaluar.py` las compara con la esperada mediante un
-  programa, nunca con un modelo como juez.
+Si libro abierto iguala o supera a base, repetí el diagnóstico con `--catalogo 100 --salida trazas/escala100`. Si el catálogo completo excede la ventana, fijá una ventana común para la comparación y registrá el cambio antes de medir. Revisen las referencias, las [dos paráfrasis por cada tarea](tareas/parafrasis_comidas.json) y la decisión sobre la escala antes del congelamiento.
 
-## Datos y licencias
+```bash
+uv run experimentar_comidas.py congelar --catalogo 50 --salida tareas/congelado.json
+uv run experimentar_comidas.py correr --fase prueba --catalogo 50 --salida trazas/comidas_final
+uv run evaluar_comidas.py --corrida trazas/comidas_final --csv resultados/comidas_final.csv
+```
 
-Los datos del Mundial son la *Fjelstul World Cup Database* (CC BY-SA 4.0). Las tareas derivadas de
-ellos llevan la misma licencia. El código es MIT. Detalle en [LICENCIAS.md](LICENCIAS.md).
+Usá 100 en ambos comandos si esa fue la escala elegida. Las tareas completas se reanudan desde las trazas. Usá la misma versión del código, configuración, modelo y catálogo. `--solo com-001,com-013` o `--formulacion 0` sirven para dividir la corrida. Para preservar una corrida previa al probar un arreglo, elegí una carpeta nueva.
+
+### Evaluación según el notebook B
+
+| Comparación | Qué pone a prueba |
+| --- | --- |
+| Base, libro cerrado, libro abierto y camino fijo | Aporte del acceso a datos y de decidir el flujo |
+| Base vs. plan y verifica vs. plan + verifica | Efecto de una llamada inicial de planificación |
+| Base vs. verifica y plan vs. plan + verifica | Efecto de exigir validación del menú final con las herramientas y el contrato compartidos |
+| Tres redacciones por tarea | Sensibilidad a la formulación con temperatura 0 |
+| Control opcional de voto | Aciertos y gasto observado con un mismo tope de llamadas y tokens |
+
+El control `voto` reparte los topes entre tres intentos de base a temperatura 0,7, con semillas registradas. Ejecutalo agregando `--condiciones voto` en la misma carpeta. Cuesta hasta 360 llamadas adicionales si se corre sobre las 45 preguntas. El presupuesto principal del anexo se mantiene en 1.750. La comparación informa el costo observado de cada condición porque compartir tope permite gastos reales distintos. Para las tareas con tres intentos reporta también cuántas acertaron al menos una vez y cuántas acertaron las tres.
+
+El evaluador reporta acierto, costo, abstenciones, infracciones, victorias y derrotas de a pares, test de signo por redacción y frontera acierto/tokens. La redacción original es la comparación principal. Las paráfrasis comparten caso y referencia. El CSV mide reutilización de identificadores entre herramientas en pasos distintos y marca posibles eventos para revisar. Como en el notebook B, leé las trazas de desarrollo desde el inicio y anotá la primera falla confirmada, la evidencia y el cambio que decidiste probar.
+
+## Revisar la entrega y ensayar la defensa
+
+Después de incorporar las salidas de Colab, ejecutá `uv run auditar_entrega.py`. El comando cuenta tareas con evidencia del servidor y muestra qué corridas faltan. Los evaluadores de cada bloque calculan aciertos y costos. Elegí una traza fallida del Mundial, registrá el primer fallo verificable y conservá la traza de la misma tarea después del arreglo. Agregá el ejemplo de una abstención correcta junto con el dato que faltaba.
+
+Para una pregunta nueva, `consultar_comidas.py` usa el mismo agente, catálogo y harness que el experimento, sin reiniciar una corrida de evaluación. Para un menú nuevo, pasá los límites numéricos y el inventario en `--sesion`. El verificador aplica los campos estructurados de esa sesión.
+
+```bash
+uv run consultar_comidas.py -p "¿Cuánta proteína aporta una porción de 50 g de queso cottage entero?" --log trazas/demo_calculo
+uv run consultar_comidas.py -p "Armá un menú de tres ingredientes con este inventario." --sesion colab/sesion_demo_comidas.json --log trazas/demo_menu
+uv run ver_traza.py trazas/demo_menu/libre.jsonl
+```
+
+Para la defensa de 12 minutos, reservá 2 minutos para el problema y la afirmación, 4 para la demo con la traza abierta, 4 para la comparación central y 2 para las limitaciones y el cierre. Prepará el entorno y el modelo antes de iniciar. Los integrantes deben poder explicar cuándo termina el loop, qué cambia en A y B y cómo se calculan los aciertos.
+
+Se adaptó el [kit docente, commit 8c1f96d](https://github.com/solidgoldmagickarp/proyecto-final-ditella/tree/8c1f96deab85d8313ea34d3e7d6bd8711026689e). El diseño toma de los notebooks A y B la planificación estructurada y las comparaciones por tarea, y de las diapositivas el contrato del loop y sus límites. La organización se contrastó con el [TP de RAG](https://github.com/juanignacioelosegui/projecto_rag/tree/main) y el [TP 1](https://github.com/juanignacioelosegui/ia-generativa-sistemas-multiagente/tree/main/tp/1). Para el Bloque 2 se usa la integración oficial. [ChatOllama](https://docs.langchain.com/oss/python/integrations/chat/ollama).

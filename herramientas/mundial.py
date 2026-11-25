@@ -10,6 +10,7 @@ import os
 import re
 import sqlite3
 import unicodedata
+from contextlib import closing
 from functools import lru_cache
 from pathlib import Path
 
@@ -24,7 +25,6 @@ def _ruta_db() -> Path:
     return Path(os.environ.get("MUNDIAL_DB", DB_POR_DEFECTO))
 
 
-@lru_cache(maxsize=None)
 def _conexion(ruta: str) -> sqlite3.Connection:
     if not Path(ruta).exists():
         raise FileNotFoundError(f"No existe {ruta}. Armala con: uv run datos/descargar.py")
@@ -34,7 +34,9 @@ def _conexion(ruta: str) -> sqlite3.Connection:
 
 
 def _sql(consulta: str, *parametros) -> list[sqlite3.Row]:
-    return _conexion(str(_ruta_db())).execute(consulta, parametros).fetchall()
+    # El harness corre cada herramienta en su propio hilo para limitar su tiempo.
+    with closing(_conexion(str(_ruta_db()))) as conexion:
+        return conexion.execute(consulta, parametros).fetchall()
 
 
 def _dato(valor):
@@ -55,8 +57,9 @@ def _tokens(texto: str) -> frozenset[str]:
 
 @lru_cache(maxsize=None)
 def _jugadores(ruta: str) -> tuple[dict, ...]:
-    filas = _conexion(ruta).execute(
-        "SELECT player_id, given_name, family_name, birth_date, count_tournaments FROM players").fetchall()
+    with closing(_conexion(ruta)) as conexion:
+        filas = conexion.execute(
+            "SELECT player_id, given_name, family_name, birth_date, count_tournaments FROM players").fetchall()
     jugadores = []
     for fila in filas:
         nombre = " ".join(p for p in (_dato(fila["given_name"]), fila["family_name"]) if p)
@@ -111,7 +114,7 @@ def _anios_disponibles() -> list[int]:
 
 
 def _error_torneo(anio: int) -> dict:
-    return {"error": f"No hubo un Mundial en {anio}.", "torneos_disponibles": _anios_disponibles()}
+    return {"error": f"El Mundial de {anio} no figura en esta base.", "torneos_disponibles": _anios_disponibles()}
 
 
 def buscar_torneos(campeon: str | None = None, anio: int | None = None, femenino: bool = False):
@@ -129,7 +132,15 @@ def buscar_torneos(campeon: str | None = None, anio: int | None = None, femenino
             continue
         resultados.append({"torneo": int(fila["year"]), "sede": fila["host_country"],
                            "campeon": fila["winner"], "final": finales.get(fila["tournament_id"])})
-    return resultados or {"error": "No encontré Mundiales con ese filtro."}
+    if resultados:
+        return resultados
+    return {
+        "error": "No encontré Mundiales con ese filtro en la base.",
+        "anios_disponibles": [int(f["year"]) for f in _sql(
+            "SELECT year FROM tournaments WHERE (LOWER(tournament_name) LIKE '%women%') = ? ORDER BY year",
+            int(femenino),
+        )],
+    }
 
 
 def goleadores(torneo: int, n: int = 5):
@@ -151,16 +162,30 @@ def goleadores(torneo: int, n: int = 5):
     return {"torneo": int(torneo), "goleadores": ranking[:n], "empate_en_el_corte": empate}
 
 
-def partidos(torneo: int):
+def partidos(torneo: int, etapa: str | None = None, seleccion: str | None = None, resumen: bool = False):
     id_torneo = _id_torneo(torneo)
     if id_torneo is None:
         return _error_torneo(torneo)
     filas = _sql(
         "SELECT m.match_date, m.stage_name, h.team_name AS local, a.team_name AS visitante, m.score, "
-        "m.penalty_shootout, m.score_penalties, s.stadium_name, s.city_name "
+        "m.home_team_score, m.away_team_score, m.penalty_shootout, m.score_penalties, s.stadium_name, s.city_name "
         "FROM matches m JOIN teams h ON h.team_id = m.home_team_id "
         "JOIN teams a ON a.team_id = m.away_team_id JOIN stadiums s ON s.stadium_id = m.stadium_id "
         "WHERE m.tournament_id = ? ORDER BY m.match_date, m.match_id", id_torneo)
+    if etapa is not None:
+        etapa_normalizada = _normalizar(etapa.strip())
+        filas = [f for f in filas if _normalizar(f["stage_name"]) == etapa_normalizada]
+    if seleccion is not None:
+        seleccion_normalizada = _normalizar(seleccion.strip())
+        filas = [f for f in filas if seleccion_normalizada in (_normalizar(f["local"]), _normalizar(f["visitante"]))]
+    if resumen:
+        totales = {"partidos": len(filas), "definidos_por_penales": sum(int(f["penalty_shootout"]) for f in filas)}
+        if seleccion is not None:
+            totales["goles_seleccion_sin_desempate"] = sum(
+                int(f["home_team_score"] if _normalizar(f["local"]) == seleccion_normalizada else f["away_team_score"])
+                for f in filas
+            )
+        return totales
     return [{"fecha": f["match_date"], "etapa": f["stage_name"], "local": f["local"],
              "visitante": f["visitante"], "resultado": f["score"],
              "penales": f["score_penalties"] if int(f["penalty_shootout"]) else None,
@@ -295,8 +320,13 @@ FICHAS_POR_NOMBRE = {
         ("jugador",)),
     "partidos": _ficha(
         "partidos",
-        "Lista los partidos de un Mundial: fecha, etapa, equipos, resultado y estadio.",
-        {"torneo": {"type": "integer", "description": "Año del torneo. Ejemplo: 1986"}},
+        "Consulta los partidos de un Mundial: fecha, etapa, equipos, resultado, penales y estadio. "
+        "Usá filtros para leer partidos concretos y resumen para obtener totales sin recorte.",
+        {"torneo": {"type": "integer", "description": "Año del torneo. Ejemplo: 1986"},
+         "etapa": {"type": "string", "description": "Etapa exacta en inglés. Ejemplo: final o group stage"},
+         "seleccion": {"type": "string", "description": "Selección en inglés. Ejemplo: France"},
+         "resumen": {"type": "boolean", "description": "Devuelve cantidad de partidos, cuántos se definieron "
+                     "por penales y, con seleccion, los goles de ese equipo sin contar los desempates"}},
         ("torneo",)),
     "calcular": _ficha(
         "calcular",

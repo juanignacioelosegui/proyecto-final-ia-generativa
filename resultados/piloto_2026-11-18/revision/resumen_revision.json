@@ -1,0 +1,29 @@
+{
+  "corrida": "20261118T162831Z",
+  "fecha_revision_utc": "2026-11-18T16:47:07.186133+00:00",
+  "modelo": "qwen3:8b",
+  "ollama": "0.40.16",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "llamadas_modelo_piloto": 7,
+  "peticiones_precarga": 1,
+  "llamadas_reales_herramientas": 0,
+  "consultas_simuladas": 2,
+  "aciertos_estrictos_sin_herramientas": 0,
+  "aciertos_estrictos_simuladas": 0,
+  "tokens_entrada": 2313,
+  "tokens_salida": 596,
+  "duracion_piloto_s": 73.24524920199997,
+  "carga_inicial_s": 76.88528832399999,
+  "p3_menu_propuesto_totales": {
+    "kcal": 392.1,
+    "proteina_g": 30.792
+  },
+  "p3_cantidad_combinaciones_validas": 11,
+  "p4_verduras_totales": {
+    "kcal": 48.6,
+    "proteina_g": 3.546
+  },
+  "catalogo_igual_semanticamente": true,
+  "sha256_catalogo_canonico": "8ae025454b468f8d9b3b7187d22c7e666b00d024dba95e03ee894f498f3ac9e6",
+  "origen_revision": "Revisión de trazas con asistencia de IA. Requiere lectura y aceptación del grupo."
+}

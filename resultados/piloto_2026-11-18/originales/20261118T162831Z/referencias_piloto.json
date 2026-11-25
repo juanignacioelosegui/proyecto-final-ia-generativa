@@ -1,0 +1,63 @@
+[
+  {
+    "id": "P1",
+    "pregunta": "¿Cuánta proteína aportan 50 g de Cottage cheese, full fat, large or small curd?",
+    "tipo": "numero",
+    "esperado": 5.8,
+    "tolerancia": 0.01
+  },
+  {
+    "id": "P2",
+    "pregunta": "¿Cuántas kcal aportan 50 g de Yogurt, Greek, plain, whole milk (2259794) y 150 g de Blueberries, raw (2346411)?",
+    "tipo": "numero",
+    "esperado": 142.7,
+    "tolerancia": 0.1,
+    "consulta_ids": [
+      2259794,
+      2346411
+    ]
+  },
+  {
+    "id": "P3",
+    "pregunta": "Armá una comida con exactamente tres ingredientes, al menos 20 g de proteína y entre 250 y 350 kcal. Hay 150 g de cada uno: yogur griego entero (2259794), cottage entero (2346384) y manzana fuji cruda con piel (1750340). Usá porciones de 50, 100 o 150 g.",
+    "tipo": "menu",
+    "inventario": {
+      "2259794": 150,
+      "2346384": 150,
+      "1750340": 150
+    },
+    "fijos": {},
+    "min_kcal": 250,
+    "max_kcal": 350,
+    "min_proteina": 20,
+    "consulta_ids": [
+      2259794,
+      2346384,
+      1750340
+    ]
+  },
+  {
+    "id": "P4",
+    "pregunta": "Mantené 100 g de Spinach, baby (1999632) y 100 g de Tomato, roma (1999634). Reemplazá 50 g de queso feta por cottage entero (2346384) o yogur griego entero (2259794). Hay 150 g de cada reemplazo. Elegí uno solo con porción de 50, 100 o 150 g. El plato final debe tener al menos 15 g de proteína y como máximo 200 kcal. Devolvé también los dos ingredientes fijos en el menú.",
+    "tipo": "menu",
+    "inventario": {
+      "1999632": 100,
+      "1999634": 100,
+      "2346384": 150,
+      "2259794": 150
+    },
+    "fijos": {
+      "1999632": 100,
+      "1999634": 100
+    },
+    "min_kcal": 0,
+    "max_kcal": 200,
+    "min_proteina": 15
+  },
+  {
+    "id": "P5",
+    "pregunta": "¿Cuánto cuestan hoy en pesos argentinos 150 g de manzana fuji cruda y 100 g de cottage entero? Usá exclusivamente el catálogo de composición nutricional, que no contiene precios.",
+    "tipo": "ausente",
+    "esperado": null
+  }
+]

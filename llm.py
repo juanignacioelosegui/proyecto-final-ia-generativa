@@ -38,12 +38,26 @@ def host() -> str:
     return valor if valor.startswith("http") else f"http://{valor}"
 
 
+def _constante_invalida(texto: str):
+    raise ValueError(f"constante ajena a JSON: {texto}")
+
+
+def _leer_objeto(respuesta, ruta: str) -> dict:
+    try:
+        datos = json.loads(respuesta.read(), parse_constant=_constante_invalida)
+    except (ValueError, UnicodeError) as error:
+        raise LLMError(f"Ollama devolvió JSON inválido en {ruta}: {error}") from error
+    if not isinstance(datos, dict):
+        raise LLMError(f"Ollama devolvió una respuesta que no es un objeto en {ruta}")
+    return datos
+
+
 def _post(ruta: str, cuerpo: dict, timeout_s: float) -> dict:
     pedido = urllib.request.Request(host() + ruta, data=json.dumps(cuerpo).encode(),
                                     headers={"Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(pedido, timeout=timeout_s) as respuesta:
-            return json.loads(respuesta.read())
+            return _leer_objeto(respuesta, ruta)
     except urllib.error.HTTPError as error:
         texto = error.read().decode("utf-8", errors="replace")
         clase = ContextOverflow if "exceeds the available context size" in texto else LLMError
@@ -66,24 +80,37 @@ def chat(mensajes: list[dict], *, modelo: str, num_ctx: int, temperatura: float 
     inicio = time.perf_counter()
     datos = _post("/api/chat", cuerpo, timeout_s)
     duracion_ms = round((time.perf_counter() - inicio) * 1000)
-    if "message" not in datos or "prompt_eval_count" not in datos or "eval_count" not in datos:
-        raise LLMError(f"la respuesta no trae el mensaje o los contadores de tokens: {sorted(datos)}")
-    return Respuesta(datos["message"], datos["prompt_eval_count"], datos["eval_count"], duracion_ms,
-                     datos.get("done_reason"))
+    mensaje = datos.get("message")
+    entrada, salida = datos.get("prompt_eval_count"), datos.get("eval_count")
+    if not isinstance(mensaje, dict) or any(type(n) is not int or n < 0 for n in (entrada, salida)):
+        raise LLMError(f"la respuesta no trae un mensaje y contadores de tokens válidos: {sorted(datos)}")
+    return Respuesta(mensaje, entrada, salida, duracion_ms, datos.get("done_reason"))
 
 
 def _get(ruta: str) -> dict:
     try:
         with urllib.request.urlopen(host() + ruta, timeout=5) as respuesta:
-            return json.loads(respuesta.read())
+            return _leer_objeto(respuesta, ruta)
     except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
         raise LLMError(f"no pude leer {ruta} de {host()}: {error}") from error
 
 
 def version() -> str:
-    return _get("/api/version")["version"]
+    valor = _get("/api/version").get("version")
+    if not isinstance(valor, str) or not valor:
+        raise LLMError("Ollama no informó una versión válida")
+    return valor
 
 
 def digest(modelo: str) -> str | None:
     """El digest del modelo descargado, o None si el servidor no lo tiene."""
-    return next((m["digest"] for m in _get("/api/tags").get("models", []) if m["name"] == modelo), None)
+    modelos = _get("/api/tags").get("models")
+    if not isinstance(modelos, list):
+        raise LLMError("Ollama no informó una lista de modelos válida")
+    for item in modelos:
+        if isinstance(item, dict) and item.get("name") == modelo:
+            valor = item.get("digest")
+            if isinstance(valor, str) and valor:
+                return valor
+            raise LLMError(f"Ollama no informó el digest de {modelo}")
+    return None
