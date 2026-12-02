@@ -54,7 +54,8 @@ def test_una_config_invalida_falla_antes_de_correr(tmp_path):
     assert proceso.returncode != 0 and "falta" in proceso.stderr
 
 
-def test_correr_todas_y_evaluar_de_punta_a_punta_sin_servidor(tmp_path):
+def test_correr_todas_y_evaluar_de_punta_a_punta_sin_servidor(tmp_path, monkeypatch):
+    monkeypatch.setenv("OLLAMA_HOST", "127.0.0.1:1")
     tareas = json.loads(evaluar.TAREAS.read_text(encoding="utf-8"))[:4]
     carpeta = tmp_path / "corrida"
     for tarea in tareas:
