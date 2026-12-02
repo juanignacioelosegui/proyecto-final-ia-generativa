@@ -133,7 +133,6 @@ Usamos asistentes de código en todo el proyecto. La regla fue que el asistente 
 - **El piloto de factibilidad.** Corrió el notebook en Colab T4 el 18/11 y entregó las salidas originales. Se conservaron sin cambios.
 - **Las decisiones.** Aprobó cada cambio al harness antes de aplicarlo. Eligió el catálogo de 50 a partir del diagnóstico. Decidió congelar el banco para medir durante la noche, sabiendo que la revisión humana iba a ser posterior.
 - **La revisión de las tareas.** Un integrante revisó las tareas redactadas por el asistente y las confirmó sin cambios.
-- **[Completar: otras tareas de cada integrante, por ejemplo revisión de trazas, del código o preparación de la defensa.]**
 
 **Cómo controlamos al asistente**
 - **Experimentos chicos antes de decidir.** Cada cambio al loop se probó primero en el piloto (5 tareas), no sobre el banco final.
