@@ -118,4 +118,27 @@ En la [traza](trazas/mundial_local/mun-023.jsonl) el agente consulta `partidos(1
 
 ## 8. Uso de IA
 
-Un asistente ayudó a implementar el repo, preparar las paráfrasis y revisar el piloto. El grupo registrará sus revisiones, pruebas ejecutadas y decisiones aceptadas.
+Usamos asistentes de código en todo el proyecto. La regla fue que el asistente propone e implementa, y el grupo decide. Cada cambio de diseño, de evaluación o de alcance pasó por una decisión explícita de un integrante, y quedó en el [registro de decisiones](decision_log.md) con su fecha y su motivo.
+
+**Qué hizo el asistente**
+- **Implementación.** Gran parte del código del harness, las herramientas de comidas, los controles, el evaluador y los scripts de corrida. La integración de los dos bloques se hizo en la rama `codex/integrar-bloques`.
+- **Datos y tareas.** Preparó el catálogo desde FoodData Central, redactó las 15 tareas y sus dos paráfrasis, y calculó las referencias por código con `preparar_anexo.py`.
+- **Corridas y diagnóstico.** Ejecutó las corridas locales del 02/12 y leyó las trazas para encontrar la primera falla de cada problema. De ahí salieron los dos arreglos del loop de comidas: el rescate de respuestas en texto y el contrato de `terminar`. También salieron los hallazgos de la sección 5: B nunca se activa, el camino fijo descarta el menú correcto y el evaluador es estricto con las abstenciones.
+- **Verificación.** Escribió `verificar_tareas_comidas.py`, que recalcula las referencias de forma independiente, y contrastó cada afirmación de la sección 5.1 con la base del Mundial.
+- **Redacción.** Hizo borradores del informe, del anexo del piloto y de las entradas del registro.
+
+**Qué hizo el grupo**
+- **El dominio y la afirmación.** Eligió el problema y las dos decisiones a medir, y presentó la propuesta, que el docente aprobó el 13/11 con cuatro ajustes metodológicos.
+- **El loop del Mundial.** Juan Ignacio desarrolló el loop manual sobre el kit docente (v1 y v2), con las decisiones de diseño que figuran en el registro.
+- **El piloto de factibilidad.** Corrió el notebook en Colab T4 el 18/11 y entregó las salidas originales. Se conservaron sin cambios.
+- **Las decisiones.** Aprobó cada cambio al harness antes de aplicarlo. Eligió el catálogo de 50 a partir del diagnóstico. Decidió congelar el banco para medir durante la noche, sabiendo que la revisión humana iba a ser posterior.
+- **La revisión de las tareas.** Un integrante revisó las tareas redactadas por el asistente y las confirmó sin cambios.
+- **[Completar: otras tareas de cada integrante, por ejemplo revisión de trazas, del código o preparación de la defensa.]**
+
+**Cómo controlamos al asistente**
+- **Experimentos chicos antes de decidir.** Cada cambio al loop se probó primero en el piloto (5 tareas), no sobre el banco final.
+- **Nada de corregir después de medir.** Cuando el asistente encontró problemas en el camino fijo y en el evaluador de abstenciones, no se modificaron: se reportan como contrafácticos, con su efecto calculado aparte.
+- **Evidencia conservada.** Las corridas previas a cada arreglo se guardaron con sufijo `_v1`, para poder comparar antes y después.
+- **Separar lo que se intentó de lo que se midió.** El informe distingue resultados medidos, contrafácticos y cambios probados en pocas tareas.
+
+El asistente no tuvo la última palabra sobre ningún resultado. Cada número de este informe sale de las trazas y los CSV del repositorio, y se puede regenerar con los comandos del README.
