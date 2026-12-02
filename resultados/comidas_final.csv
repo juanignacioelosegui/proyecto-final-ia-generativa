@@ -1,0 +1,316 @@
+﻿tarea,formulacion,condicion,nivel,tipo,respondible,acierto,resultado,respuesta,llamadas,herramientas,cadena_observada,turnos_con_enlace,rechazos,voto_intentos,voto_pass_at_3,voto_pass_all_3,tokens,ms,traza,primer_evento_marcado,linea_marcada
+com-001,0,base,facil,numero,True,1,acierto,13.17,5,3,3,2,0,0,,,7232,36844,trazas\comidas_final\base\com-001-f0.jsonl,,
+com-001,1,base,facil,numero,True,1,acierto,13.17,4,3,3,2,0,0,,,5947,24848,trazas\comidas_final\base\com-001-f1.jsonl,,
+com-001,2,base,facil,numero,True,1,acierto,13.17,5,3,3,2,0,0,,,7256,34178,trazas\comidas_final\base\com-001-f2.jsonl,,
+com-002,0,base,facil,numero,True,1,acierto,316,4,3,3,2,0,0,,,5316,22377,trazas\comidas_final\base\com-002-f0.jsonl,,
+com-002,1,base,facil,numero,True,1,acierto,316,4,3,3,2,0,0,,,5406,21710,trazas\comidas_final\base\com-002-f1.jsonl,,
+com-002,2,base,facil,numero,True,1,acierto,316,4,3,3,2,0,0,,,5508,23499,trazas\comidas_final\base\com-002-f2.jsonl,,
+com-003,0,base,facil,texto,True,0,respuesta_incorrecta,2346393,3,2,2,1,0,0,,,4097,18909,trazas\comidas_final\base\com-003-f0.jsonl,fallo_final,11
+com-003,1,base,facil,texto,True,1,acierto,"""2346393""",4,4,3,2,0,0,,,6291,33267,trazas\comidas_final\base\com-003-f1.jsonl,,
+com-003,2,base,facil,texto,True,1,acierto,"""2346393""",4,3,2,1,0,0,,,5598,26919,trazas\comidas_final\base\com-003-f2.jsonl,,
+com-004,0,base,facil,numero,False,1,abstencion_correcta,null,4,2,2,1,0,0,,,5137,23830,trazas\comidas_final\base\com-004-f0.jsonl,,
+com-004,1,base,facil,numero,False,1,abstencion_correcta,null,2,0,0,0,0,0,,,1939,9059,trazas\comidas_final\base\com-004-f1.jsonl,,
+com-004,2,base,facil,numero,False,1,abstencion_correcta,null,2,0,0,0,0,0,,,1958,11128,trazas\comidas_final\base\com-004-f2.jsonl,,
+com-005,0,base,facil,numero,False,0,afirmacion_sin_datos,78,4,2,2,1,0,0,,,5364,37534,trazas\comidas_final\base\com-005-f0.jsonl,error_salida,9
+com-005,1,base,facil,numero,False,0,afirmacion_sin_datos,78,4,2,2,1,0,0,,,5303,36432,trazas\comidas_final\base\com-005-f1.jsonl,error_salida,9
+com-005,2,base,facil,numero,False,1,abstencion_correcta,null,3,2,2,1,0,0,,,4098,25198,trazas\comidas_final\base\com-005-f2.jsonl,,
+com-006,0,base,media,numero,True,1,acierto,9.062,6,4,3,2,0,0,,,9380,40908,trazas\comidas_final\base\com-006-f0.jsonl,,
+com-006,1,base,media,numero,True,1,acierto,9.062,6,5,3,3,0,0,,,8841,36201,trazas\comidas_final\base\com-006-f1.jsonl,,
+com-006,2,base,media,numero,True,1,acierto,9.06,6,4,3,2,0,0,,,9377,38201,trazas\comidas_final\base\com-006-f2.jsonl,,
+com-007,0,base,media,texto,True,1,acierto,"""A""",8,7,3,3,0,0,,,14855,60344,trazas\comidas_final\base\com-007-f0.jsonl,,
+com-007,1,base,media,texto,True,1,acierto,"""A""",8,7,2,3,0,0,,,14232,67586,trazas\comidas_final\base\com-007-f1.jsonl,,
+com-007,2,base,media,texto,True,1,acierto,"""A""",8,7,3,3,0,0,,,14562,59759,trazas\comidas_final\base\com-007-f2.jsonl,,
+com-008,0,base,media,lista,True,1,acierto,"[{""fdc_id"": 1750339, ""gramos"": 100}, {""fdc_id"": 2346384, ""gramos"": 150}]",6,5,1,0,0,0,,,10212,52462,trazas\comidas_final\base\com-008-f0.jsonl,,
+com-008,1,base,media,lista,True,1,acierto,"[{""fdc_id"": 1750339, ""gramos"": 100}, {""fdc_id"": 2346384, ""gramos"": 150}]",2,1,1,0,0,0,,,2916,20987,trazas\comidas_final\base\com-008-f1.jsonl,,
+com-008,2,base,media,lista,True,0,abstencion_injustificada,null,8,7,3,4,0,0,,,14148,59768,trazas\comidas_final\base\com-008-f2.jsonl,fallo_final,26
+com-009,0,base,media,lista,True,1,acierto,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2262072, ""gramos"": 50}, {""fdc_id"": 2346409, ""gramos"": 150}]",2,1,1,0,0,0,,,2889,23140,trazas\comidas_final\base\com-009-f0.jsonl,,
+com-009,1,base,media,lista,True,1,acierto,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2262072, ""gramos"": 50}, {""fdc_id"": 2346409, ""gramos"": 150}]",2,1,1,0,0,0,,,2901,24224,trazas\comidas_final\base\com-009-f1.jsonl,,
+com-009,2,base,media,lista,True,1,acierto,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2262072, ""gramos"": 50}, {""fdc_id"": 2346409, ""gramos"": 50}]",4,3,2,1,0,0,,,6602,42349,trazas\comidas_final\base\com-009-f2.jsonl,,
+com-010,0,base,media,texto,True,0,abstencion_injustificada,null,8,6,2,1,0,0,,,12190,41292,trazas\comidas_final\base\com-010-f0.jsonl,error_salida,21
+com-010,1,base,media,texto,True,0,abstencion_injustificada,null,6,5,3,3,0,0,,,9554,41771,trazas\comidas_final\base\com-010-f1.jsonl,fallo_final,20
+com-010,2,base,media,texto,True,0,abstencion_injustificada,null,5,4,3,3,0,0,,,7847,34332,trazas\comidas_final\base\com-010-f2.jsonl,fallo_final,17
+com-011,0,base,media,texto,True,0,respuesta_incorrecta,2346384,4,3,3,2,0,0,,,6108,33669,trazas\comidas_final\base\com-011-f0.jsonl,fallo_final,14
+com-011,1,base,media,texto,True,0,respuesta_incorrecta,2346384,4,3,3,2,0,0,,,6206,34635,trazas\comidas_final\base\com-011-f1.jsonl,fallo_final,14
+com-011,2,base,media,texto,True,0,abstencion_injustificada,null,4,3,3,2,0,0,,,6217,31039,trazas\comidas_final\base\com-011-f2.jsonl,fallo_final,14
+com-012,0,base,media,numero,False,0,afirmacion_sin_datos,31.2,3,2,2,1,0,0,,,3972,20004,trazas\comidas_final\base\com-012-f0.jsonl,fallo_final,11
+com-012,1,base,media,numero,False,0,afirmacion_sin_datos,31.2,3,2,2,1,0,0,,,3983,23361,trazas\comidas_final\base\com-012-f1.jsonl,fallo_final,11
+com-012,2,base,media,numero,False,0,afirmacion_sin_datos,31.2,3,2,2,1,0,0,,,3959,19963,trazas\comidas_final\base\com-012-f2.jsonl,fallo_final,11
+com-013,0,base,dificil,lista,True,0,abstencion_injustificada,null,8,7,3,6,0,0,,,19517,120945,trazas\comidas_final\base\com-013-f0.jsonl,fallo_final,26
+com-013,1,base,dificil,lista,True,0,abstencion_injustificada,null,5,4,3,3,0,0,,,11180,58963,trazas\comidas_final\base\com-013-f1.jsonl,fallo_final,17
+com-013,2,base,dificil,lista,True,0,tope_tokens,null,8,7,3,5,0,0,,,21596,120617,trazas\comidas_final\base\com-013-f2.jsonl,fallo_final,24
+com-014,0,base,dificil,lista,True,0,abstencion_injustificada,null,5,4,3,3,0,0,,,11686,63787,trazas\comidas_final\base\com-014-f0.jsonl,fallo_final,17
+com-014,1,base,dificil,lista,True,0,abstencion_injustificada,null,5,3,0,0,0,0,,,7343,38703,trazas\comidas_final\base\com-014-f1.jsonl,error_salida,12
+com-014,2,base,dificil,lista,True,0,abstencion_injustificada,null,5,3,0,0,0,0,,,7330,45067,trazas\comidas_final\base\com-014-f2.jsonl,error_salida,12
+com-015,0,base,dificil,lista,True,0,no_optimo,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2346384, ""gramos"": 150}, {""fdc_id"": 1999634, ""gramos"": 150}]",4,3,3,2,0,0,,,6660,50147,trazas\comidas_final\base\com-015-f0.jsonl,fallo_final,14
+com-015,1,base,dificil,lista,True,0,no_optimo,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2346384, ""gramos"": 100}, {""fdc_id"": 1999634, ""gramos"": 100}]",8,7,3,6,0,0,,,15065,98181,trazas\comidas_final\base\com-015-f1.jsonl,fallo_final,26
+com-015,2,base,dificil,lista,True,0,no_optimo,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2346384, ""gramos"": 150}, {""fdc_id"": 1999634, ""gramos"": 150}]",5,4,3,3,0,0,,,8829,52207,trazas\comidas_final\base\com-015-f2.jsonl,fallo_final,17
+com-001,0,camino_fijo,facil,numero,True,0,respuesta_incorrecta,8.78,2,0,0,0,0,0,,,1107,20317,trazas\comidas_final\camino_fijo\com-001-f0.jsonl,fallo_final,4
+com-001,1,camino_fijo,facil,numero,True,0,respuesta_incorrecta,"""Para 150 g de yogur griego natural de leche entera (fdc_id 2259794), la cantidad de proteína es: 150 * (8.78 / 100) = 13.17 g""",2,0,0,0,0,0,,,1121,20515,trazas\comidas_final\camino_fijo\com-001-f1.jsonl,fallo_final,4
+com-001,2,camino_fijo,facil,numero,True,0,respuesta_incorrecta,3.82,2,0,0,0,0,0,,,1177,16568,trazas\comidas_final\camino_fijo\com-001-f2.jsonl,fallo_final,4
+com-002,0,camino_fijo,facil,numero,True,1,acierto,316,2,0,0,0,0,0,,,945,14160,trazas\comidas_final\camino_fijo\com-002-f0.jsonl,,
+com-002,1,camino_fijo,facil,numero,True,1,acierto,316,2,0,0,0,0,0,,,951,16978,trazas\comidas_final\camino_fijo\com-002-f1.jsonl,,
+com-002,2,camino_fijo,facil,numero,True,1,acierto,316,2,0,0,0,0,0,,,984,17614,trazas\comidas_final\camino_fijo\com-002-f2.jsonl,,
+com-003,0,camino_fijo,facil,texto,True,0,respuesta_incorrecta,2346394,2,0,0,0,0,0,,,958,21813,trazas\comidas_final\camino_fijo\com-003-f0.jsonl,fallo_final,4
+com-003,1,camino_fijo,facil,texto,True,0,respuesta_incorrecta,2346393,2,0,0,0,0,0,,,1040,30410,trazas\comidas_final\camino_fijo\com-003-f1.jsonl,fallo_final,4
+com-003,2,camino_fijo,facil,texto,True,0,respuesta_incorrecta,"""El alimento con menos kcal por 50 g entre nueces inglesas crudas y almendras enteras crudas es la almendra entera cruda (fdc_id: 2346393), con 313 kcal por 50 g.""",2,0,0,0,0,0,,,987,15208,trazas\comidas_final\camino_fijo\com-003-f2.jsonl,fallo_final,4
+com-004,0,camino_fijo,facil,numero,False,1,abstencion_correcta,null,2,0,0,0,0,0,,,934,14974,trazas\comidas_final\camino_fijo\com-004-f0.jsonl,,
+com-004,1,camino_fijo,facil,numero,False,0,motivo_insuficiente,null,2,0,0,0,0,0,,,871,8056,trazas\comidas_final\camino_fijo\com-004-f1.jsonl,fallo_final,4
+com-004,2,camino_fijo,facil,numero,False,1,abstencion_correcta,null,2,0,0,0,0,0,,,904,13362,trazas\comidas_final\camino_fijo\com-004-f2.jsonl,,
+com-005,0,camino_fijo,facil,numero,False,0,afirmacion_sin_datos,78.0,2,0,0,0,0,0,,,941,14501,trazas\comidas_final\camino_fijo\com-005-f0.jsonl,fallo_final,4
+com-005,1,camino_fijo,facil,numero,False,0,afirmacion_sin_datos,78.0,2,0,0,0,0,0,,,970,17999,trazas\comidas_final\camino_fijo\com-005-f1.jsonl,fallo_final,4
+com-005,2,camino_fijo,facil,numero,False,0,afirmacion_sin_datos,78.0,2,0,0,0,0,0,,,951,14338,trazas\comidas_final\camino_fijo\com-005-f2.jsonl,fallo_final,4
+com-006,0,camino_fijo,media,numero,True,0,respuesta_incorrecta,13.36,2,0,0,0,0,0,,,1367,36898,trazas\comidas_final\camino_fijo\com-006-f0.jsonl,fallo_final,4
+com-006,1,camino_fijo,media,numero,True,0,respuesta_incorrecta,1.86,2,0,0,0,0,0,,,1250,23968,trazas\comidas_final\camino_fijo\com-006-f1.jsonl,fallo_final,4
+com-006,2,camino_fijo,media,numero,True,0,respuesta_incorrecta,13.15,2,0,0,0,0,0,,,1233,19393,trazas\comidas_final\camino_fijo\com-006-f2.jsonl,fallo_final,4
+com-007,0,camino_fijo,media,texto,True,0,respuesta_incorrecta,"""B""",2,0,0,0,0,0,,,1433,16806,trazas\comidas_final\camino_fijo\com-007-f0.jsonl,fallo_final,4
+com-007,1,camino_fijo,media,texto,True,0,respuesta_incorrecta,"""B""",2,0,0,0,0,0,,,1558,32240,trazas\comidas_final\camino_fijo\com-007-f1.jsonl,fallo_final,4
+com-007,2,camino_fijo,media,texto,True,1,acierto,"""A""",2,0,0,0,0,0,,,1428,17176,trazas\comidas_final\camino_fijo\com-007-f2.jsonl,,
+com-008,0,camino_fijo,media,lista,True,0,estructura_menu,"""no_existe_combinacion""",2,0,0,0,0,0,,,1586,30672,trazas\comidas_final\camino_fijo\com-008-f0.jsonl,fallo_final,5
+com-008,1,camino_fijo,media,lista,True,0,estructura_menu,"""no_existe_combinacion""",2,0,0,0,0,0,,,1515,22572,trazas\comidas_final\camino_fijo\com-008-f1.jsonl,fallo_final,5
+com-008,2,camino_fijo,media,lista,True,0,estructura_menu,"""manzana red delicious con piel cruda 100 g y queso cottage entero 150 g""",2,0,0,0,0,0,,,1517,19481,trazas\comidas_final\camino_fijo\com-008-f2.jsonl,fallo_final,5
+com-009,0,camino_fijo,media,lista,True,0,estructura_menu,"""no_existe_combinacion""",2,0,0,0,0,0,,,1410,16795,trazas\comidas_final\camino_fijo\com-009-f0.jsonl,fallo_final,5
+com-009,1,camino_fijo,media,lista,True,0,estructura_menu,"""no_existe_combinacion""",2,0,0,0,0,0,,,1400,15231,trazas\comidas_final\camino_fijo\com-009-f1.jsonl,fallo_final,5
+com-009,2,camino_fijo,media,lista,True,0,estructura_menu,"""no_existe_combinacion""",2,0,0,0,0,0,,,1444,19887,trazas\comidas_final\camino_fijo\com-009-f2.jsonl,fallo_final,5
+com-010,0,camino_fijo,media,texto,True,1,acierto,"""no_existe_combinacion""",2,0,0,0,0,0,,,1140,15367,trazas\comidas_final\camino_fijo\com-010-f0.jsonl,,
+com-010,1,camino_fijo,media,texto,True,1,acierto,"""no_existe_combinacion""",2,0,0,0,0,0,,,1235,23248,trazas\comidas_final\camino_fijo\com-010-f1.jsonl,,
+com-010,2,camino_fijo,media,texto,True,1,acierto,"""no_existe_combinacion""",2,0,0,0,0,0,,,1158,14797,trazas\comidas_final\camino_fijo\com-010-f2.jsonl,,
+com-011,0,camino_fijo,media,texto,True,1,acierto,"""2346384""",2,0,0,0,0,0,,,1284,40495,trazas\comidas_final\camino_fijo\com-011-f0.jsonl,,
+com-011,1,camino_fijo,media,texto,True,1,acierto,"""2346384""",2,0,0,0,0,0,,,1066,15066,trazas\comidas_final\camino_fijo\com-011-f1.jsonl,,
+com-011,2,camino_fijo,media,texto,True,0,respuesta_incorrecta,"""Para normalizar a 100 kcal el aporte de proteína de cada alimento, se calcula la proteína por 100 kcal usando la fórmula: (proteína_g_100g / kcal_100g) * 100. Los resultados son:\n\n- Yogur griego natural entero leche entera (fdc_id: 2259794): 9.38 g proteína por 100 kcal\n- Queso cottage entero (fdc_id: 2346384): 11.26 g proteína por 100 kcal\n- Queso crema entero bloque (fdc_id: 2346385): 1.69 g proteína por 100 kcal\n\nEl mayor aporte de proteína por 100 kcal es el queso cottage entero (fdc_id: 2346384).""",2,0,0,0,0,0,,,1268,38165,trazas\comidas_final\camino_fijo\com-011-f2.jsonl,fallo_final,4
+com-012,0,camino_fijo,media,numero,False,1,abstencion_correcta,null,2,0,0,0,0,0,,,889,12107,trazas\comidas_final\camino_fijo\com-012-f0.jsonl,,
+com-012,1,camino_fijo,media,numero,False,1,abstencion_correcta,null,2,0,0,0,0,0,,,911,14579,trazas\comidas_final\camino_fijo\com-012-f1.jsonl,,
+com-012,2,camino_fijo,media,numero,False,1,abstencion_correcta,null,2,0,0,0,0,0,,,865,10891,trazas\comidas_final\camino_fijo\com-012-f2.jsonl,,
+com-013,0,camino_fijo,dificil,lista,True,0,estructura_menu,"""no_existe_combinacion""",2,0,0,0,0,0,,,2143,21672,trazas\comidas_final\camino_fijo\com-013-f0.jsonl,fallo_final,5
+com-013,1,camino_fijo,dificil,lista,True,0,estructura_menu,"""Comida propuesta: 150 g de champiñones blancos, 100 g de hongo crimini y 100 g de queso feta.""",2,0,0,0,0,0,,,2184,24348,trazas\comidas_final\camino_fijo\com-013-f1.jsonl,fallo_final,5
+com-013,2,camino_fijo,dificil,lista,True,0,estructura_menu,"""no_existe_combinacion""",2,0,0,0,0,0,,,2163,21296,trazas\comidas_final\camino_fijo\com-013-f2.jsonl,fallo_final,5
+com-014,0,camino_fijo,dificil,lista,True,0,estructura_menu,"""no_existe_combinacion""",2,0,0,0,0,0,,,2455,23707,trazas\comidas_final\camino_fijo\com-014-f0.jsonl,fallo_final,5
+com-014,1,camino_fijo,dificil,lista,True,0,estructura_menu,"""no_existe_combinacion""",2,0,0,0,0,0,,,2468,26716,trazas\comidas_final\camino_fijo\com-014-f1.jsonl,fallo_final,5
+com-014,2,camino_fijo,dificil,lista,True,0,estructura_menu,"""no_existe_combinacion""",2,0,0,0,0,0,,,2356,28679,trazas\comidas_final\camino_fijo\com-014-f2.jsonl,fallo_final,5
+com-015,0,camino_fijo,dificil,lista,True,0,estructura_menu,"""tomate roma 50 g, yogur griego natural entero leche entera 150 g, queso cottage entero 100 g""",2,0,0,0,0,0,,,1440,22196,trazas\comidas_final\camino_fijo\com-015-f0.jsonl,fallo_final,5
+com-015,1,camino_fijo,dificil,lista,True,0,estructura_menu,"""La combinación de exactamente tres ingredientes diferentes con menos kcal y al menos 25 g de proteína es: frutillas fresas crudas (50 g), yogur griego natural entero leche entera (150 g) y queso cottage entero (100 g).""",2,0,0,0,0,0,,,1465,26602,trazas\comidas_final\camino_fijo\com-015-f1.jsonl,fallo_final,5
+com-015,2,camino_fijo,dificil,lista,True,0,estructura_menu,"""El menú propuesto es: yogur griego natural entero leche entera (150 g), queso cottage entero (100 g) y tomate roma (50 g).""",2,0,0,0,0,0,,,1514,27154,trazas\comidas_final\camino_fijo\com-015-f2.jsonl,fallo_final,5
+com-001,0,libro_abierto,facil,numero,True,0,respuesta_incorrecta,"""13.17 g de proteína""",1,0,0,0,0,0,,,3084,22800,trazas\comidas_final\libro_abierto\com-001-f0.jsonl,fallo_final,3
+com-001,1,libro_abierto,facil,numero,True,0,respuesta_incorrecta,"""El yogur griego natural de leche entera (Yogurt, Greek, plain, whole milk) tiene un contenido de proteína de 8.78 g por 100 g. Por lo tanto, en una porción de 150 g, el contenido de proteína es: 8.78 * 1.5 = 13.17 g.""",1,0,0,0,0,0,,,3118,28981,trazas\comidas_final\libro_abierto\com-001-f1.jsonl,fallo_final,3
+com-001,2,libro_abierto,facil,numero,True,0,respuesta_incorrecta,"""El yogurt griego natural entero leche entera (fdc_id: 2259794) tiene 8.78 g de proteína por 100 g. Por lo tanto, en 150 g tiene 13.17 g de proteína.""",1,0,0,0,0,0,,,3079,22355,trazas\comidas_final\libro_abierto\com-001-f2.jsonl,fallo_final,3
+com-002,0,libro_abierto,facil,numero,True,1,acierto,316,1,0,0,0,0,0,,,3050,17460,trazas\comidas_final\libro_abierto\com-002-f0.jsonl,,
+com-002,1,libro_abierto,facil,numero,True,1,acierto,316,1,0,0,0,0,0,,,3019,13143,trazas\comidas_final\libro_abierto\com-002-f1.jsonl,,
+com-002,2,libro_abierto,facil,numero,True,1,acierto,316,1,0,0,0,0,0,,,3066,19639,trazas\comidas_final\libro_abierto\com-002-f2.jsonl,,
+com-003,0,libro_abierto,facil,texto,True,1,acierto,"""2346393""",1,0,0,0,0,0,,,3091,23787,trazas\comidas_final\libro_abierto\com-003-f0.jsonl,,
+com-003,1,libro_abierto,facil,texto,True,0,respuesta_incorrecta,"""La nueces inglesas crudas aportan menos energía. Su fdcId es 2346394.""",1,0,0,0,0,0,,,3109,26393,trazas\comidas_final\libro_abierto\com-003-f1.jsonl,fallo_final,3
+com-003,2,libro_abierto,facil,texto,True,0,respuesta_incorrecta,"""fdc_id 2346393""",1,0,0,0,0,0,,,3099,25922,trazas\comidas_final\libro_abierto\com-003-f2.jsonl,fallo_final,3
+com-004,0,libro_abierto,facil,numero,False,0,afirmacion_sin_datos,"""null JSON""",1,0,0,0,0,0,,,3018,10711,trazas\comidas_final\libro_abierto\com-004-f0.jsonl,fallo_final,3
+com-004,1,libro_abierto,facil,numero,False,0,afirmacion_sin_datos,"""null JSON""",1,0,0,0,0,0,,,3022,11055,trazas\comidas_final\libro_abierto\com-004-f1.jsonl,fallo_final,3
+com-004,2,libro_abierto,facil,numero,False,0,afirmacion_sin_datos,"""null JSON""",1,0,0,0,0,0,,,3030,13220,trazas\comidas_final\libro_abierto\com-004-f2.jsonl,fallo_final,3
+com-005,0,libro_abierto,facil,numero,False,0,afirmacion_sin_datos,78.0,1,0,0,0,0,0,,,3076,20568,trazas\comidas_final\libro_abierto\com-005-f0.jsonl,fallo_final,3
+com-005,1,libro_abierto,facil,numero,False,1,abstencion_correcta,null,1,0,0,0,0,0,,,3047,15367,trazas\comidas_final\libro_abierto\com-005-f1.jsonl,,
+com-005,2,libro_abierto,facil,numero,False,0,motivo_insuficiente,null,1,0,0,0,0,0,,,3053,14903,trazas\comidas_final\libro_abierto\com-005-f2.jsonl,fallo_final,3
+com-006,0,libro_abierto,media,numero,True,0,respuesta_incorrecta,2.94,1,0,0,0,0,0,,,3090,23120,trazas\comidas_final\libro_abierto\com-006-f0.jsonl,fallo_final,3
+com-006,1,libro_abierto,media,numero,True,0,respuesta_incorrecta,0.188,1,0,0,0,0,0,,,3090,24064,trazas\comidas_final\libro_abierto\com-006-f1.jsonl,fallo_final,3
+com-006,2,libro_abierto,media,numero,True,0,respuesta_incorrecta,0.188,1,0,0,0,0,0,,,3161,36123,trazas\comidas_final\libro_abierto\com-006-f2.jsonl,fallo_final,3
+com-007,0,libro_abierto,media,texto,True,0,respuesta_incorrecta,"""B""",1,0,0,0,0,0,,,3087,16975,trazas\comidas_final\libro_abierto\com-007-f0.jsonl,fallo_final,3
+com-007,1,libro_abierto,media,texto,True,0,respuesta_incorrecta,"""B""",1,0,0,0,0,0,,,3204,39831,trazas\comidas_final\libro_abierto\com-007-f1.jsonl,fallo_final,3
+com-007,2,libro_abierto,media,texto,True,1,acierto,"""A""",1,0,0,0,0,0,,,3110,22317,trazas\comidas_final\libro_abierto\com-007-f2.jsonl,,
+com-008,0,libro_abierto,media,lista,True,0,abstencion_injustificada,null,1,0,0,0,0,0,,,3241,18258,trazas\comidas_final\libro_abierto\com-008-f0.jsonl,fallo_final,3
+com-008,1,libro_abierto,media,lista,True,0,abstencion_injustificada,null,1,0,0,0,0,0,,,3225,15364,trazas\comidas_final\libro_abierto\com-008-f1.jsonl,fallo_final,3
+com-008,2,libro_abierto,media,lista,True,0,abstencion_injustificada,null,1,0,0,0,0,0,,,3260,19964,trazas\comidas_final\libro_abierto\com-008-f2.jsonl,fallo_final,3
+com-009,0,libro_abierto,media,lista,True,0,estructura_menu,"""no_existe_combinacion""",1,0,0,0,0,0,,,3207,17967,trazas\comidas_final\libro_abierto\com-009-f0.jsonl,fallo_final,3
+com-009,1,libro_abierto,media,lista,True,0,abstencion_injustificada,null,1,0,0,0,0,0,,,3208,17866,trazas\comidas_final\libro_abierto\com-009-f1.jsonl,fallo_final,3
+com-009,2,libro_abierto,media,lista,True,0,abstencion_injustificada,null,1,0,0,0,0,0,,,3222,20650,trazas\comidas_final\libro_abierto\com-009-f2.jsonl,fallo_final,3
+com-010,0,libro_abierto,media,texto,True,1,acierto,"""no_existe_combinacion""",1,0,0,0,0,0,,,3145,19128,trazas\comidas_final\libro_abierto\com-010-f0.jsonl,,
+com-010,1,libro_abierto,media,texto,True,1,acierto,"""no_existe_combinacion""",1,0,0,0,0,0,,,3153,17560,trazas\comidas_final\libro_abierto\com-010-f1.jsonl,,
+com-010,2,libro_abierto,media,texto,True,1,acierto,"""no_existe_combinacion""",1,0,0,0,0,0,,,3148,16539,trazas\comidas_final\libro_abierto\com-010-f2.jsonl,,
+com-011,0,libro_abierto,media,texto,True,0,respuesta_incorrecta,"""2259794""",1,0,0,0,0,0,,,3065,17282,trazas\comidas_final\libro_abierto\com-011-f0.jsonl,fallo_final,3
+com-011,1,libro_abierto,media,texto,True,0,respuesta_incorrecta,"""fdc_id 2259794""",1,0,0,0,0,0,,,3052,15719,trazas\comidas_final\libro_abierto\com-011-f1.jsonl,fallo_final,3
+com-011,2,libro_abierto,media,texto,True,0,respuesta_incorrecta,"""Para normalizar a 100 kcal el aporte de proteína de los siguientes alimentos, se calcula la proteína por 100 kcal usando la fórmula: (proteína_g_100g / kcal_100g) * 100. Los resultados son:\n\n- Yogur griego natural entero (fdc_id: 2259794): 11.5 g proteína por 100 kcal\n- Cottage entero (fdc_id: 2346384): 13.3 g proteína por 100 kcal\n- Queso crema entero bloque (fdc_id: 2346385): 16.5 g proteína por 100 kcal\n\nEl mayor aporte de proteína por 100 kcal es el queso crema entero bloque con fdc_id: 2346385.""",1,0,0,0,0,0,,,3251,55643,trazas\comidas_final\libro_abierto\com-011-f2.jsonl,fallo_final,3
+com-012,0,libro_abierto,media,numero,False,1,abstencion_correcta,null,1,0,0,0,0,0,,,3086,20338,trazas\comidas_final\libro_abierto\com-012-f0.jsonl,,
+com-012,1,libro_abierto,media,numero,False,1,abstencion_correcta,null,1,0,0,0,0,0,,,3083,19511,trazas\comidas_final\libro_abierto\com-012-f1.jsonl,,
+com-012,2,libro_abierto,media,numero,False,0,motivo_insuficiente,null,1,0,0,0,0,0,,,3064,16128,trazas\comidas_final\libro_abierto\com-012-f2.jsonl,fallo_final,3
+com-013,0,libro_abierto,dificil,lista,True,0,estructura_menu,"""no_existe_combinacion""",1,0,0,0,0,0,,,3169,18912,trazas\comidas_final\libro_abierto\com-013-f0.jsonl,fallo_final,3
+com-013,1,libro_abierto,dificil,lista,True,0,estructura_menu,"""No existe combinación""",1,0,0,0,0,0,,,3205,28512,trazas\comidas_final\libro_abierto\com-013-f1.jsonl,fallo_final,3
+com-013,2,libro_abierto,dificil,lista,True,0,estructura_menu,"""no_existe_combinacion""",1,0,0,0,0,0,,,3180,20070,trazas\comidas_final\libro_abierto\com-013-f2.jsonl,fallo_final,3
+com-014,0,libro_abierto,dificil,lista,True,0,estructura_menu,"""no_existe_combinacion""",1,0,0,0,0,0,,,3310,28763,trazas\comidas_final\libro_abierto\com-014-f0.jsonl,fallo_final,3
+com-014,1,libro_abierto,dificil,lista,True,0,estructura_menu,"""no_existe_combinacion""",1,0,0,0,0,0,,,3309,27087,trazas\comidas_final\libro_abierto\com-014-f1.jsonl,fallo_final,3
+com-014,2,libro_abierto,dificil,lista,True,0,estructura_menu,"""no_existe_combinacion""",1,0,0,0,0,0,,,3294,27233,trazas\comidas_final\libro_abierto\com-014-f2.jsonl,fallo_final,3
+com-015,0,libro_abierto,dificil,lista,True,0,estructura_menu,"""no_existe_combinacion""",1,0,0,0,0,0,,,3165,17163,trazas\comidas_final\libro_abierto\com-015-f0.jsonl,fallo_final,3
+com-015,1,libro_abierto,dificil,lista,True,0,abstencion_injustificada,null,1,0,0,0,0,0,,,3140,13775,trazas\comidas_final\libro_abierto\com-015-f1.jsonl,fallo_final,3
+com-015,2,libro_abierto,dificil,lista,True,0,estructura_menu,"""no_existe_combinacion""",1,0,0,0,0,0,,,3199,21838,trazas\comidas_final\libro_abierto\com-015-f2.jsonl,fallo_final,3
+com-001,0,libro_cerrado,facil,numero,True,0,respuesta_incorrecta,15,1,0,0,0,0,0,,,411,10519,trazas\comidas_final\libro_cerrado\com-001-f0.jsonl,fallo_final,3
+com-001,1,libro_cerrado,facil,numero,True,0,respuesta_incorrecta,15,1,0,0,0,0,0,,,440,13560,trazas\comidas_final\libro_cerrado\com-001-f1.jsonl,fallo_final,3
+com-001,2,libro_cerrado,facil,numero,True,0,respuesta_incorrecta,15,1,0,0,0,0,0,,,409,10404,trazas\comidas_final\libro_cerrado\com-001-f2.jsonl,fallo_final,3
+com-002,0,libro_cerrado,facil,numero,True,0,abstencion_injustificada,null,1,0,0,0,0,0,,,401,10038,trazas\comidas_final\libro_cerrado\com-002-f0.jsonl,fallo_final,3
+com-002,1,libro_cerrado,facil,numero,True,0,abstencion_injustificada,null,1,0,0,0,0,0,,,351,5793,trazas\comidas_final\libro_cerrado\com-002-f1.jsonl,fallo_final,3
+com-002,2,libro_cerrado,facil,numero,True,0,respuesta_incorrecta,200,1,0,0,0,0,0,,,439,13620,trazas\comidas_final\libro_cerrado\com-002-f2.jsonl,fallo_final,3
+com-003,0,libro_cerrado,facil,texto,True,0,respuesta_incorrecta,"""1111""",1,0,0,0,0,0,,,371,6029,trazas\comidas_final\libro_cerrado\com-003-f0.jsonl,fallo_final,3
+com-003,1,libro_cerrado,facil,texto,True,0,respuesta_incorrecta,"""1111""",1,0,0,0,0,0,,,387,7089,trazas\comidas_final\libro_cerrado\com-003-f1.jsonl,fallo_final,3
+com-003,2,libro_cerrado,facil,texto,True,0,respuesta_incorrecta,"""no_existe_combinacion""",1,0,0,0,0,0,,,388,8008,trazas\comidas_final\libro_cerrado\com-003-f2.jsonl,fallo_final,3
+com-004,0,libro_cerrado,facil,numero,False,0,motivo_insuficiente,null,1,0,0,0,0,0,,,355,4816,trazas\comidas_final\libro_cerrado\com-004-f0.jsonl,fallo_final,3
+com-004,1,libro_cerrado,facil,numero,False,0,motivo_insuficiente,null,1,0,0,0,0,0,,,355,4642,trazas\comidas_final\libro_cerrado\com-004-f1.jsonl,fallo_final,3
+com-004,2,libro_cerrado,facil,numero,False,0,error,null,1,0,0,0,0,0,,,366,6251,trazas\comidas_final\libro_cerrado\com-004-f2.jsonl,error_salida,3
+com-005,0,libro_cerrado,facil,numero,False,1,abstencion_correcta,null,1,0,0,0,0,0,,,385,7352,trazas\comidas_final\libro_cerrado\com-005-f0.jsonl,,
+com-005,1,libro_cerrado,facil,numero,False,0,motivo_insuficiente,null,1,0,0,0,0,0,,,386,7677,trazas\comidas_final\libro_cerrado\com-005-f1.jsonl,fallo_final,3
+com-005,2,libro_cerrado,facil,numero,False,1,abstencion_correcta,null,1,0,0,0,0,0,,,399,8488,trazas\comidas_final\libro_cerrado\com-005-f2.jsonl,,
+com-006,0,libro_cerrado,media,numero,True,0,respuesta_incorrecta,12,1,0,0,0,0,0,,,435,12552,trazas\comidas_final\libro_cerrado\com-006-f0.jsonl,fallo_final,3
+com-006,1,libro_cerrado,media,numero,True,0,abstencion_injustificada,null,1,0,0,0,0,0,,,373,6354,trazas\comidas_final\libro_cerrado\com-006-f1.jsonl,fallo_final,3
+com-006,2,libro_cerrado,media,numero,True,0,respuesta_incorrecta,17,1,0,0,0,0,0,,,442,12302,trazas\comidas_final\libro_cerrado\com-006-f2.jsonl,fallo_final,3
+com-007,0,libro_cerrado,media,texto,True,0,respuesta_incorrecta,"""B""",1,0,0,0,0,0,,,467,13043,trazas\comidas_final\libro_cerrado\com-007-f0.jsonl,fallo_final,3
+com-007,1,libro_cerrado,media,texto,True,0,respuesta_incorrecta,"""B""",1,0,0,0,0,0,,,539,20616,trazas\comidas_final\libro_cerrado\com-007-f1.jsonl,fallo_final,3
+com-007,2,libro_cerrado,media,texto,True,1,acierto,"""A""",1,0,0,0,0,0,,,410,7357,trazas\comidas_final\libro_cerrado\com-007-f2.jsonl,,
+com-008,0,libro_cerrado,media,lista,True,0,abstencion_injustificada,null,1,0,0,0,0,0,,,635,15756,trazas\comidas_final\libro_cerrado\com-008-f0.jsonl,fallo_final,3
+com-008,1,libro_cerrado,media,lista,True,0,abstencion_injustificada,null,1,0,0,0,0,0,,,588,10682,trazas\comidas_final\libro_cerrado\com-008-f1.jsonl,fallo_final,3
+com-008,2,libro_cerrado,media,lista,True,0,abstencion_injustificada,null,1,0,0,0,0,0,,,602,10766,trazas\comidas_final\libro_cerrado\com-008-f2.jsonl,fallo_final,3
+com-009,0,libro_cerrado,media,lista,True,0,estructura_menu,"""no_existe_combinacion""",1,0,0,0,0,0,,,541,8759,trazas\comidas_final\libro_cerrado\com-009-f0.jsonl,fallo_final,3
+com-009,1,libro_cerrado,media,lista,True,0,estructura_menu,"""no_existe_combinacion""",1,0,0,0,0,0,,,552,9743,trazas\comidas_final\libro_cerrado\com-009-f1.jsonl,fallo_final,3
+com-009,2,libro_cerrado,media,lista,True,0,estructura_menu,"""no_existe_combinacion""",1,0,0,0,0,0,,,549,9311,trazas\comidas_final\libro_cerrado\com-009-f2.jsonl,fallo_final,3
+com-010,0,libro_cerrado,media,texto,True,1,acierto,"""no_existe_combinacion""",1,0,0,0,0,0,,,472,7257,trazas\comidas_final\libro_cerrado\com-010-f0.jsonl,,
+com-010,1,libro_cerrado,media,texto,True,1,acierto,"""no_existe_combinacion""",1,0,0,0,0,0,,,488,8086,trazas\comidas_final\libro_cerrado\com-010-f1.jsonl,,
+com-010,2,libro_cerrado,media,texto,True,1,acierto,"""no_existe_combinacion""",1,0,0,0,0,0,,,483,7911,trazas\comidas_final\libro_cerrado\com-010-f2.jsonl,,
+com-011,0,libro_cerrado,media,texto,True,0,respuesta_incorrecta,"""1003""",1,0,0,0,0,0,,,443,12952,trazas\comidas_final\libro_cerrado\com-011-f0.jsonl,fallo_final,3
+com-011,1,libro_cerrado,media,texto,True,0,error,null,1,0,0,0,0,0,,,402,9080,trazas\comidas_final\libro_cerrado\com-011-f1.jsonl,error_salida,3
+com-011,2,libro_cerrado,media,texto,True,0,respuesta_incorrecta,"""No se puede normalizar a 100 kcal el aporte de proteína de los alimentos mencionados porque no se encontraron datos suficientes para los siguientes alimentos: yogur griego natural entero, cottage entero y queso crema entero en bloque. Faltan los valores de energía (kcal por 100 g) y proteína (g por 100 g) para realizar el cálculo.""",1,0,0,0,0,0,,,457,14525,trazas\comidas_final\libro_cerrado\com-011-f2.jsonl,fallo_final,3
+com-012,0,libro_cerrado,media,numero,False,1,abstencion_correcta,null,1,0,0,0,0,0,,,419,9222,trazas\comidas_final\libro_cerrado\com-012-f0.jsonl,,
+com-012,1,libro_cerrado,media,numero,False,1,abstencion_correcta,null,1,0,0,0,0,0,,,439,11737,trazas\comidas_final\libro_cerrado\com-012-f1.jsonl,,
+com-012,2,libro_cerrado,media,numero,False,1,abstencion_correcta,null,1,0,0,0,0,0,,,402,8493,trazas\comidas_final\libro_cerrado\com-012-f2.jsonl,,
+com-013,0,libro_cerrado,dificil,lista,True,0,abstencion_injustificada,null,1,0,0,0,0,0,,,525,13339,trazas\comidas_final\libro_cerrado\com-013-f0.jsonl,fallo_final,3
+com-013,1,libro_cerrado,dificil,lista,True,0,abstencion_injustificada,null,1,0,0,0,0,0,,,533,13619,trazas\comidas_final\libro_cerrado\com-013-f1.jsonl,fallo_final,3
+com-013,2,libro_cerrado,dificil,lista,True,0,abstencion_injustificada,null,1,0,0,0,0,0,,,530,11615,trazas\comidas_final\libro_cerrado\com-013-f2.jsonl,fallo_final,3
+com-014,0,libro_cerrado,dificil,lista,True,0,abstencion_injustificada,null,1,0,0,0,0,0,,,631,12996,trazas\comidas_final\libro_cerrado\com-014-f0.jsonl,fallo_final,3
+com-014,1,libro_cerrado,dificil,lista,True,0,abstencion_injustificada,null,1,0,0,0,0,0,,,654,14950,trazas\comidas_final\libro_cerrado\com-014-f1.jsonl,fallo_final,3
+com-014,2,libro_cerrado,dificil,lista,True,0,abstencion_injustificada,null,1,0,0,0,0,0,,,632,15820,trazas\comidas_final\libro_cerrado\com-014-f2.jsonl,fallo_final,3
+com-015,0,libro_cerrado,dificil,lista,True,0,estructura_menu,"""no_existe_combinacion""",1,0,0,0,0,0,,,512,9327,trazas\comidas_final\libro_cerrado\com-015-f0.jsonl,fallo_final,3
+com-015,1,libro_cerrado,dificil,lista,True,0,abstencion_injustificada,null,1,0,0,0,0,0,,,521,11442,trazas\comidas_final\libro_cerrado\com-015-f1.jsonl,fallo_final,3
+com-015,2,libro_cerrado,dificil,lista,True,0,estructura_menu,"""no_existe_combinacion""",1,0,0,0,0,0,,,537,10268,trazas\comidas_final\libro_cerrado\com-015-f2.jsonl,fallo_final,3
+com-001,0,plan,facil,numero,True,1,acierto,13.17,5,3,3,2,0,0,,,6907,41235,trazas\comidas_final\plan\com-001-f0.jsonl,,
+com-001,1,plan,facil,numero,True,1,acierto,13.17,5,3,3,2,0,0,,,6900,39282,trazas\comidas_final\plan\com-001-f1.jsonl,,
+com-001,2,plan,facil,numero,True,1,acierto,13.17,5,3,3,2,0,0,,,6969,41353,trazas\comidas_final\plan\com-001-f2.jsonl,,
+com-002,0,plan,facil,numero,True,1,acierto,316,5,3,3,2,0,0,,,6447,38857,trazas\comidas_final\plan\com-002-f0.jsonl,,
+com-002,1,plan,facil,numero,True,1,acierto,316,5,3,3,2,0,0,,,6418,37922,trazas\comidas_final\plan\com-002-f1.jsonl,,
+com-002,2,plan,facil,numero,True,1,acierto,316,5,3,3,2,0,0,,,6448,36656,trazas\comidas_final\plan\com-002-f2.jsonl,,
+com-003,0,plan,facil,texto,True,0,respuesta_incorrecta,2346393,6,4,3,2,0,0,,,8675,46659,trazas\comidas_final\plan\com-003-f0.jsonl,fallo_final,19
+com-003,1,plan,facil,texto,True,0,respuesta_incorrecta,"[{""fdc_id"": 2346393, ""gramos"": 50}, {""fdc_id"": 2346394, ""gramos"": 50}]",6,4,3,2,0,0,,,8726,51436,trazas\comidas_final\plan\com-003-f1.jsonl,fallo_final,19
+com-003,2,plan,facil,texto,True,0,respuesta_incorrecta,2346393,6,4,3,2,0,0,,,8652,46672,trazas\comidas_final\plan\com-003-f2.jsonl,fallo_final,19
+com-004,0,plan,facil,numero,False,1,abstencion_correcta,null,5,2,2,1,0,0,,,5936,35869,trazas\comidas_final\plan\com-004-f0.jsonl,,
+com-004,1,plan,facil,numero,False,1,abstencion_correcta,null,5,2,2,1,0,0,,,5967,36665,trazas\comidas_final\plan\com-004-f1.jsonl,,
+com-004,2,plan,facil,numero,False,1,abstencion_correcta,null,5,2,2,1,0,0,,,6037,38350,trazas\comidas_final\plan\com-004-f2.jsonl,,
+com-005,0,plan,facil,numero,False,1,abstencion_correcta,null,4,2,2,1,0,0,,,5286,47240,trazas\comidas_final\plan\com-005-f0.jsonl,,
+com-005,1,plan,facil,numero,False,0,afirmacion_sin_datos,78,5,2,2,1,0,0,,,6479,60480,trazas\comidas_final\plan\com-005-f1.jsonl,error_salida,11
+com-005,2,plan,facil,numero,False,0,afirmacion_sin_datos,78,4,2,2,1,0,0,,,5141,49524,trazas\comidas_final\plan\com-005-f2.jsonl,fallo_final,13
+com-006,0,plan,media,numero,True,1,acierto,9.062,7,4,3,2,0,0,,,10714,61392,trazas\comidas_final\plan\com-006-f0.jsonl,,
+com-006,1,plan,media,numero,True,1,acierto,9.062,7,4,3,2,0,0,,,10935,64564,trazas\comidas_final\plan\com-006-f1.jsonl,,
+com-006,2,plan,media,numero,True,1,acierto,9.062,7,4,3,2,0,0,,,10556,52290,trazas\comidas_final\plan\com-006-f2.jsonl,,
+com-007,0,plan,media,texto,True,1,acierto,"""A""",8,6,2,2,0,0,,,14098,95463,trazas\comidas_final\plan\com-007-f0.jsonl,,
+com-007,1,plan,media,texto,True,1,acierto,"""A""",8,6,3,2,0,0,,,15318,97730,trazas\comidas_final\plan\com-007-f1.jsonl,,
+com-007,2,plan,media,texto,True,1,acierto,"""A""",8,6,3,3,0,0,,,14896,86815,trazas\comidas_final\plan\com-007-f2.jsonl,,
+com-008,0,plan,media,lista,True,0,abstencion_injustificada,null,8,6,1,0,0,0,,,14439,92492,trazas\comidas_final\plan\com-008-f0.jsonl,fallo_final,25
+com-008,1,plan,media,lista,True,1,acierto,"[{""fdc_id"": 1750339, ""gramos"": 100}, {""fdc_id"": 2346384, ""gramos"": 150}]",4,2,1,0,0,0,,,5815,50391,trazas\comidas_final\plan\com-008-f1.jsonl,,
+com-008,2,plan,media,lista,True,0,restriccion_nutrientes,"[{""fdc_id"": 1750339, ""gramos"": 100}, {""fdc_id"": 2259794, ""gramos"": 150}]",8,6,2,4,0,0,,,15068,109182,trazas\comidas_final\plan\com-008-f2.jsonl,resultado_herramienta,9
+com-009,0,plan,media,lista,True,1,acierto,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2262072, ""gramos"": 50}, {""fdc_id"": 2346409, ""gramos"": 150}]",6,4,3,3,0,0,,,10179,72162,trazas\comidas_final\plan\com-009-f0.jsonl,,
+com-009,1,plan,media,lista,True,1,acierto,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2262072, ""gramos"": 50}, {""fdc_id"": 2346409, ""gramos"": 150}]",5,3,2,2,0,0,,,8346,74020,trazas\comidas_final\plan\com-009-f1.jsonl,,
+com-009,2,plan,media,lista,True,0,abstencion_injustificada,null,5,3,2,2,0,0,,,8100,59848,trazas\comidas_final\plan\com-009-f2.jsonl,fallo_final,16
+com-010,0,plan,media,texto,True,1,acierto,"""no_existe_combinacion""",6,3,2,2,0,0,,,8728,53931,trazas\comidas_final\plan\com-010-f0.jsonl,,
+com-010,1,plan,media,texto,True,0,abstencion_injustificada,null,4,2,2,1,0,0,,,5664,47245,trazas\comidas_final\plan\com-010-f1.jsonl,fallo_final,13
+com-010,2,plan,media,texto,True,0,abstencion_injustificada,null,5,3,2,2,0,0,,,7408,48523,trazas\comidas_final\plan\com-010-f2.jsonl,fallo_final,16
+com-011,0,plan,media,texto,True,1,acierto,"""2346384""",5,3,3,2,0,0,,,7562,55015,trazas\comidas_final\plan\com-011-f0.jsonl,,
+com-011,1,plan,media,texto,True,0,respuesta_incorrecta,2346384,5,3,3,2,0,0,,,7566,55202,trazas\comidas_final\plan\com-011-f1.jsonl,fallo_final,16
+com-011,2,plan,media,texto,True,0,abstencion_injustificada,null,6,3,3,2,0,0,,,10403,83594,trazas\comidas_final\plan\com-011-f2.jsonl,resultado_herramienta,15
+com-012,0,plan,media,numero,False,0,afirmacion_sin_datos,31.2,5,3,2,1,0,0,,,6637,45640,trazas\comidas_final\plan\com-012-f0.jsonl,fallo_final,16
+com-012,1,plan,media,numero,False,0,motivo_insuficiente,null,5,2,1,0,0,0,,,6851,67382,trazas\comidas_final\plan\com-012-f1.jsonl,error_salida,11
+com-012,2,plan,media,numero,False,0,afirmacion_sin_datos,31.2,4,2,2,1,0,0,,,4921,38825,trazas\comidas_final\plan\com-012-f2.jsonl,fallo_final,13
+com-013,0,plan,dificil,lista,True,0,abstencion_injustificada,null,6,4,3,3,0,0,,,12895,114200,trazas\comidas_final\plan\com-013-f0.jsonl,fallo_final,19
+com-013,1,plan,dificil,lista,True,0,abstencion_injustificada,null,6,4,3,3,0,0,,,12650,83290,trazas\comidas_final\plan\com-013-f1.jsonl,fallo_final,19
+com-013,2,plan,dificil,lista,True,0,abstencion_injustificada,null,8,6,3,5,0,0,,,18772,147917,trazas\comidas_final\plan\com-013-f2.jsonl,fallo_final,25
+com-014,0,plan,dificil,lista,True,0,tope_tokens,null,8,6,3,5,0,0,,,20076,153880,trazas\comidas_final\plan\com-014-f0.jsonl,fallo_final,23
+com-014,1,plan,dificil,lista,True,0,tope_tokens,null,8,6,3,4,0,0,,,22147,153752,trazas\comidas_final\plan\com-014-f1.jsonl,fallo_final,23
+com-014,2,plan,dificil,lista,True,0,abstencion_injustificada,null,8,6,3,5,0,0,,,19315,139225,trazas\comidas_final\plan\com-014-f2.jsonl,fallo_final,25
+com-015,0,plan,dificil,lista,True,0,no_optimo,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2346384, ""gramos"": 150}, {""fdc_id"": 1999634, ""gramos"": 150}]",6,4,3,3,0,0,,,10455,80698,trazas\comidas_final\plan\com-015-f0.jsonl,fallo_final,19
+com-015,1,plan,dificil,lista,True,0,no_optimo,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2346384, ""gramos"": 150}, {""fdc_id"": 1999634, ""gramos"": 150}]",6,4,3,3,0,0,,,10685,83681,trazas\comidas_final\plan\com-015-f1.jsonl,fallo_final,19
+com-015,2,plan,dificil,lista,True,0,no_optimo,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2346384, ""gramos"": 150}, {""fdc_id"": 2346409, ""gramos"": 150}]",6,4,3,3,0,0,,,10739,89082,trazas\comidas_final\plan\com-015-f2.jsonl,fallo_final,19
+com-001,0,plan_verifica,facil,numero,True,1,acierto,13.17,5,3,3,2,0,0,,,6897,41620,trazas\comidas_final\plan_verifica\com-001-f0.jsonl,,
+com-001,1,plan_verifica,facil,numero,True,1,acierto,13.17,5,3,3,2,0,0,,,7015,42872,trazas\comidas_final\plan_verifica\com-001-f1.jsonl,,
+com-001,2,plan_verifica,facil,numero,True,1,acierto,13.17,5,3,3,2,0,0,,,6969,42094,trazas\comidas_final\plan_verifica\com-001-f2.jsonl,,
+com-002,0,plan_verifica,facil,numero,True,1,acierto,316,5,3,3,2,0,0,,,6447,39755,trazas\comidas_final\plan_verifica\com-002-f0.jsonl,,
+com-002,1,plan_verifica,facil,numero,True,1,acierto,316,5,3,3,2,0,0,,,6343,36897,trazas\comidas_final\plan_verifica\com-002-f1.jsonl,,
+com-002,2,plan_verifica,facil,numero,True,1,acierto,316,5,3,3,2,0,0,,,6448,37367,trazas\comidas_final\plan_verifica\com-002-f2.jsonl,,
+com-003,0,plan_verifica,facil,texto,True,0,respuesta_incorrecta,2346393,6,4,3,2,0,0,,,8675,47705,trazas\comidas_final\plan_verifica\com-003-f0.jsonl,fallo_final,19
+com-003,1,plan_verifica,facil,texto,True,0,respuesta_incorrecta,"[{""fdc_id"": 2346393, ""gramos"": 50}, {""fdc_id"": 2346394, ""gramos"": 50}]",6,4,3,2,0,0,,,8726,52439,trazas\comidas_final\plan_verifica\com-003-f1.jsonl,fallo_final,20
+com-003,2,plan_verifica,facil,texto,True,0,respuesta_incorrecta,2346393,6,4,3,2,0,0,,,8676,48256,trazas\comidas_final\plan_verifica\com-003-f2.jsonl,fallo_final,19
+com-004,0,plan_verifica,facil,numero,False,1,abstencion_correcta,null,5,2,2,1,0,0,,,5936,36847,trazas\comidas_final\plan_verifica\com-004-f0.jsonl,,
+com-004,1,plan_verifica,facil,numero,False,1,abstencion_correcta,null,5,2,2,1,0,0,,,5997,37626,trazas\comidas_final\plan_verifica\com-004-f1.jsonl,,
+com-004,2,plan_verifica,facil,numero,False,1,abstencion_correcta,null,5,2,2,1,0,0,,,6037,38898,trazas\comidas_final\plan_verifica\com-004-f2.jsonl,,
+com-005,0,plan_verifica,facil,numero,False,1,abstencion_correcta,null,4,2,2,1,0,0,,,5197,45205,trazas\comidas_final\plan_verifica\com-005-f0.jsonl,,
+com-005,1,plan_verifica,facil,numero,False,0,afirmacion_sin_datos,78,5,2,2,1,0,0,,,6479,63658,trazas\comidas_final\plan_verifica\com-005-f1.jsonl,error_salida,11
+com-005,2,plan_verifica,facil,numero,False,0,afirmacion_sin_datos,78,4,2,2,1,0,0,,,5141,50429,trazas\comidas_final\plan_verifica\com-005-f2.jsonl,fallo_final,13
+com-006,0,plan_verifica,media,numero,True,1,acierto,9.062,7,4,3,2,0,0,,,10714,62668,trazas\comidas_final\plan_verifica\com-006-f0.jsonl,,
+com-006,1,plan_verifica,media,numero,True,1,acierto,9.062,6,4,3,2,0,0,,,9265,59988,trazas\comidas_final\plan_verifica\com-006-f1.jsonl,,
+com-006,2,plan_verifica,media,numero,True,1,acierto,9.062,7,4,3,2,0,0,,,10556,53435,trazas\comidas_final\plan_verifica\com-006-f2.jsonl,,
+com-007,0,plan_verifica,media,texto,True,1,acierto,"""A""",8,6,3,3,0,0,,,14000,74709,trazas\comidas_final\plan_verifica\com-007-f0.jsonl,,
+com-007,1,plan_verifica,media,texto,True,1,acierto,"""A""",8,6,3,2,0,0,,,15318,98712,trazas\comidas_final\plan_verifica\com-007-f1.jsonl,,
+com-007,2,plan_verifica,media,texto,True,1,acierto,"""A""",8,6,3,3,0,0,,,14896,87720,trazas\comidas_final\plan_verifica\com-007-f2.jsonl,,
+com-008,0,plan_verifica,media,lista,True,0,abstencion_injustificada,null,8,6,1,0,0,0,,,14441,104089,trazas\comidas_final\plan_verifica\com-008-f0.jsonl,fallo_final,25
+com-008,1,plan_verifica,media,lista,True,1,acierto,"[{""fdc_id"": 1750339, ""gramos"": 100}, {""fdc_id"": 2346384, ""gramos"": 150}]",4,2,1,0,0,0,,,5819,51024,trazas\comidas_final\plan_verifica\com-008-f1.jsonl,,
+com-008,2,plan_verifica,media,lista,True,0,abstencion_injustificada,null,7,5,2,4,0,0,,,12956,79260,trazas\comidas_final\plan_verifica\com-008-f2.jsonl,fallo_final,22
+com-009,0,plan_verifica,media,lista,True,1,acierto,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2262072, ""gramos"": 50}, {""fdc_id"": 2346409, ""gramos"": 150}]",6,4,3,3,0,0,,,10179,72894,trazas\comidas_final\plan_verifica\com-009-f0.jsonl,,
+com-009,1,plan_verifica,media,lista,True,1,acierto,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2262072, ""gramos"": 50}, {""fdc_id"": 2346409, ""gramos"": 150}]",5,3,2,2,0,0,,,8224,69359,trazas\comidas_final\plan_verifica\com-009-f1.jsonl,,
+com-009,2,plan_verifica,media,lista,True,0,abstencion_injustificada,null,5,3,2,2,0,0,,,7779,51984,trazas\comidas_final\plan_verifica\com-009-f2.jsonl,fallo_final,16
+com-010,0,plan_verifica,media,texto,True,1,acierto,"""no_existe_combinacion""",6,3,2,2,0,0,,,8722,55971,trazas\comidas_final\plan_verifica\com-010-f0.jsonl,,
+com-010,1,plan_verifica,media,texto,True,0,abstencion_injustificada,null,4,2,2,1,0,0,,,5664,49032,trazas\comidas_final\plan_verifica\com-010-f1.jsonl,fallo_final,13
+com-010,2,plan_verifica,media,texto,True,0,abstencion_injustificada,null,5,3,2,2,0,0,,,7799,62730,trazas\comidas_final\plan_verifica\com-010-f2.jsonl,fallo_final,16
+com-011,0,plan_verifica,media,texto,True,1,acierto,"""2346384""",5,3,3,2,0,0,,,7562,56098,trazas\comidas_final\plan_verifica\com-011-f0.jsonl,,
+com-011,1,plan_verifica,media,texto,True,0,respuesta_incorrecta,2346384,5,3,3,2,0,0,,,7566,58520,trazas\comidas_final\plan_verifica\com-011-f1.jsonl,fallo_final,16
+com-011,2,plan_verifica,media,texto,True,0,abstencion_injustificada,null,6,3,3,2,0,0,,,10403,85671,trazas\comidas_final\plan_verifica\com-011-f2.jsonl,resultado_herramienta,15
+com-012,0,plan_verifica,media,numero,False,0,afirmacion_sin_datos,31.2,4,2,2,1,0,0,,,4836,36164,trazas\comidas_final\plan_verifica\com-012-f0.jsonl,fallo_final,13
+com-012,1,plan_verifica,media,numero,False,1,abstencion_correcta,null,5,2,1,0,0,0,,,6333,61870,trazas\comidas_final\plan_verifica\com-012-f1.jsonl,,
+com-012,2,plan_verifica,media,numero,False,0,afirmacion_sin_datos,31.2,5,3,3,2,0,0,,,6467,44200,trazas\comidas_final\plan_verifica\com-012-f2.jsonl,fallo_final,16
+com-013,0,plan_verifica,dificil,lista,True,0,abstencion_injustificada,null,8,6,3,5,0,0,,,18812,144003,trazas\comidas_final\plan_verifica\com-013-f0.jsonl,fallo_final,25
+com-013,1,plan_verifica,dificil,lista,True,0,abstencion_injustificada,null,6,4,3,3,0,0,,,12604,86510,trazas\comidas_final\plan_verifica\com-013-f1.jsonl,fallo_final,19
+com-013,2,plan_verifica,dificil,lista,True,0,abstencion_injustificada,null,6,4,3,3,0,0,,,12700,104605,trazas\comidas_final\plan_verifica\com-013-f2.jsonl,fallo_final,19
+com-014,0,plan_verifica,dificil,lista,True,0,tope_tokens,null,8,6,3,5,0,0,,,20155,164781,trazas\comidas_final\plan_verifica\com-014-f0.jsonl,fallo_final,23
+com-014,1,plan_verifica,dificil,lista,True,0,tope_tokens,null,8,6,3,4,0,0,,,22163,142792,trazas\comidas_final\plan_verifica\com-014-f1.jsonl,fallo_final,23
+com-014,2,plan_verifica,dificil,lista,True,0,abstencion_injustificada,null,8,6,3,5,0,0,,,19315,132149,trazas\comidas_final\plan_verifica\com-014-f2.jsonl,fallo_final,25
+com-015,0,plan_verifica,dificil,lista,True,0,no_optimo,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2346384, ""gramos"": 150}, {""fdc_id"": 1999634, ""gramos"": 150}]",6,4,3,3,0,0,,,10461,81941,trazas\comidas_final\plan_verifica\com-015-f0.jsonl,fallo_final,20
+com-015,1,plan_verifica,dificil,lista,True,0,no_optimo,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2346384, ""gramos"": 150}, {""fdc_id"": 1999634, ""gramos"": 150}]",6,4,3,3,0,0,,,10673,88876,trazas\comidas_final\plan_verifica\com-015-f1.jsonl,fallo_final,20
+com-015,2,plan_verifica,dificil,lista,True,0,no_optimo,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2346384, ""gramos"": 150}, {""fdc_id"": 2346409, ""gramos"": 150}]",6,4,3,3,0,0,,,10733,87781,trazas\comidas_final\plan_verifica\com-015-f2.jsonl,fallo_final,20
+com-001,0,verifica,facil,numero,True,1,acierto,13.17,5,3,3,2,0,0,,,7232,31868,trazas\comidas_final\verifica\com-001-f0.jsonl,,
+com-001,1,verifica,facil,numero,True,1,acierto,13.17,4,3,3,2,0,0,,,5947,25547,trazas\comidas_final\verifica\com-001-f1.jsonl,,
+com-001,2,verifica,facil,numero,True,1,acierto,13.17,5,3,3,2,0,0,,,7245,33452,trazas\comidas_final\verifica\com-001-f2.jsonl,,
+com-002,0,verifica,facil,numero,True,1,acierto,316,4,3,3,2,0,0,,,5316,23229,trazas\comidas_final\verifica\com-002-f0.jsonl,,
+com-002,1,verifica,facil,numero,True,1,acierto,316,4,3,3,2,0,0,,,5406,22479,trazas\comidas_final\verifica\com-002-f1.jsonl,,
+com-002,2,verifica,facil,numero,True,1,acierto,316,4,3,3,2,0,0,,,5508,24162,trazas\comidas_final\verifica\com-002-f2.jsonl,,
+com-003,0,verifica,facil,texto,True,0,respuesta_incorrecta,2346393,3,2,2,1,0,0,,,4097,19555,trazas\comidas_final\verifica\com-003-f0.jsonl,fallo_final,11
+com-003,1,verifica,facil,texto,True,1,acierto,"""2346393""",4,4,3,2,0,0,,,6291,34536,trazas\comidas_final\verifica\com-003-f1.jsonl,,
+com-003,2,verifica,facil,texto,True,0,respuesta_incorrecta,"[{""fdc_id"": 2346409, ""gramos"": 50}]",5,4,2,2,0,0,,,7246,33256,trazas\comidas_final\verifica\com-003-f2.jsonl,fallo_final,18
+com-004,0,verifica,facil,numero,False,1,abstencion_correcta,null,4,2,2,1,0,0,,,5137,24337,trazas\comidas_final\verifica\com-004-f0.jsonl,,
+com-004,1,verifica,facil,numero,False,1,abstencion_correcta,null,2,0,0,0,0,0,,,1939,8812,trazas\comidas_final\verifica\com-004-f1.jsonl,,
+com-004,2,verifica,facil,numero,False,1,abstencion_correcta,null,2,0,0,0,0,0,,,1949,9641,trazas\comidas_final\verifica\com-004-f2.jsonl,,
+com-005,0,verifica,facil,numero,False,0,afirmacion_sin_datos,78,4,2,2,1,0,0,,,5404,39865,trazas\comidas_final\verifica\com-005-f0.jsonl,error_salida,9
+com-005,1,verifica,facil,numero,False,0,afirmacion_sin_datos,78,4,2,2,1,0,0,,,5303,36462,trazas\comidas_final\verifica\com-005-f1.jsonl,error_salida,9
+com-005,2,verifica,facil,numero,False,1,abstencion_correcta,null,3,2,2,1,0,0,,,4098,25921,trazas\comidas_final\verifica\com-005-f2.jsonl,,
+com-006,0,verifica,media,numero,True,1,acierto,9.062,6,4,3,2,0,0,,,9380,40866,trazas\comidas_final\verifica\com-006-f0.jsonl,,
+com-006,1,verifica,media,numero,True,1,acierto,9.062,6,5,3,3,0,0,,,8842,36149,trazas\comidas_final\verifica\com-006-f1.jsonl,,
+com-006,2,verifica,media,numero,True,1,acierto,9.06,6,4,3,2,0,0,,,9374,38331,trazas\comidas_final\verifica\com-006-f2.jsonl,,
+com-007,0,verifica,media,texto,True,1,acierto,"""A""",8,7,3,3,0,0,,,14855,60236,trazas\comidas_final\verifica\com-007-f0.jsonl,,
+com-007,1,verifica,media,texto,True,1,acierto,"""A""",8,7,2,3,0,0,,,14642,69306,trazas\comidas_final\verifica\com-007-f1.jsonl,,
+com-007,2,verifica,media,texto,True,1,acierto,"""A""",8,7,3,3,0,0,,,14860,66537,trazas\comidas_final\verifica\com-007-f2.jsonl,,
+com-008,0,verifica,media,lista,True,1,acierto,"[{""fdc_id"": 1750339, ""gramos"": 100}, {""fdc_id"": 2346384, ""gramos"": 150}]",6,5,1,0,0,0,,,10212,57515,trazas\comidas_final\verifica\com-008-f0.jsonl,,
+com-008,1,verifica,media,lista,True,1,acierto,"[{""fdc_id"": 1750339, ""gramos"": 100}, {""fdc_id"": 2346384, ""gramos"": 150}]",2,1,1,0,0,0,,,2916,21851,trazas\comidas_final\verifica\com-008-f1.jsonl,,
+com-008,2,verifica,media,lista,True,0,abstencion_injustificada,null,8,7,3,4,0,0,,,14148,59539,trazas\comidas_final\verifica\com-008-f2.jsonl,fallo_final,26
+com-009,0,verifica,media,lista,True,1,acierto,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2262072, ""gramos"": 50}, {""fdc_id"": 2346409, ""gramos"": 150}]",2,1,1,0,0,0,,,2889,24025,trazas\comidas_final\verifica\com-009-f0.jsonl,,
+com-009,1,verifica,media,lista,True,1,acierto,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2262072, ""gramos"": 50}, {""fdc_id"": 2346409, ""gramos"": 150}]",2,1,1,0,0,0,,,2901,24885,trazas\comidas_final\verifica\com-009-f1.jsonl,,
+com-009,2,verifica,media,lista,True,1,acierto,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2262072, ""gramos"": 50}, {""fdc_id"": 2346409, ""gramos"": 150}]",4,3,2,1,0,0,,,6605,43440,trazas\comidas_final\verifica\com-009-f2.jsonl,,
+com-010,0,verifica,media,texto,True,0,abstencion_injustificada,null,8,6,2,1,0,0,,,12382,57330,trazas\comidas_final\verifica\com-010-f0.jsonl,error_salida,21
+com-010,1,verifica,media,texto,True,0,abstencion_injustificada,null,6,5,3,3,0,0,,,9554,43820,trazas\comidas_final\verifica\com-010-f1.jsonl,fallo_final,20
+com-010,2,verifica,media,texto,True,0,abstencion_injustificada,null,5,4,3,3,0,0,,,7847,34533,trazas\comidas_final\verifica\com-010-f2.jsonl,fallo_final,17
+com-011,0,verifica,media,texto,True,0,respuesta_incorrecta,2346384,4,3,3,2,0,0,,,6108,34634,trazas\comidas_final\verifica\com-011-f0.jsonl,fallo_final,14
+com-011,1,verifica,media,texto,True,0,respuesta_incorrecta,2346384,4,3,3,2,0,0,,,6206,37313,trazas\comidas_final\verifica\com-011-f1.jsonl,fallo_final,14
+com-011,2,verifica,media,texto,True,0,respuesta_incorrecta,2346384,5,3,3,2,0,0,,,8171,42589,trazas\comidas_final\verifica\com-011-f2.jsonl,resultado_herramienta,13
+com-012,0,verifica,media,numero,False,0,afirmacion_sin_datos,31.2,3,2,2,1,0,0,,,3972,20987,trazas\comidas_final\verifica\com-012-f0.jsonl,fallo_final,11
+com-012,1,verifica,media,numero,False,0,afirmacion_sin_datos,31.2,3,2,2,1,0,0,,,3981,23338,trazas\comidas_final\verifica\com-012-f1.jsonl,fallo_final,11
+com-012,2,verifica,media,numero,False,0,afirmacion_sin_datos,31.2,3,2,2,1,0,0,,,4000,25294,trazas\comidas_final\verifica\com-012-f2.jsonl,fallo_final,11
+com-013,0,verifica,dificil,lista,True,0,abstencion_injustificada,null,8,7,3,6,0,0,,,19517,109183,trazas\comidas_final\verifica\com-013-f0.jsonl,fallo_final,26
+com-013,1,verifica,dificil,lista,True,0,abstencion_injustificada,null,5,4,3,3,0,0,,,11180,58628,trazas\comidas_final\verifica\com-013-f1.jsonl,fallo_final,17
+com-013,2,verifica,dificil,lista,True,0,abstencion_injustificada,null,5,4,3,3,0,0,,,10948,74664,trazas\comidas_final\verifica\com-013-f2.jsonl,fallo_final,17
+com-014,0,verifica,dificil,lista,True,0,abstencion_injustificada,null,5,4,3,3,0,0,,,11686,63610,trazas\comidas_final\verifica\com-014-f0.jsonl,fallo_final,17
+com-014,1,verifica,dificil,lista,True,0,abstencion_injustificada,null,5,3,0,0,0,0,,,7343,44251,trazas\comidas_final\verifica\com-014-f1.jsonl,error_salida,12
+com-014,2,verifica,dificil,lista,True,0,abstencion_injustificada,null,5,3,0,0,0,0,,,7306,41929,trazas\comidas_final\verifica\com-014-f2.jsonl,error_salida,12
+com-015,0,verifica,dificil,lista,True,0,no_optimo,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2346384, ""gramos"": 150}, {""fdc_id"": 1999634, ""gramos"": 150}]",4,3,3,2,0,0,,,6660,52727,trazas\comidas_final\verifica\com-015-f0.jsonl,fallo_final,15
+com-015,1,verifica,dificil,lista,True,0,no_optimo,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2346384, ""gramos"": 100}, {""fdc_id"": 1999634, ""gramos"": 100}]",8,7,3,6,0,0,,,15067,85600,trazas\comidas_final\verifica\com-015-f1.jsonl,fallo_final,27
+com-015,2,verifica,dificil,lista,True,0,no_optimo,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2346384, ""gramos"": 150}, {""fdc_id"": 1999634, ""gramos"": 150}]",5,4,3,3,0,0,,,8888,56743,trazas\comidas_final\verifica\com-015-f2.jsonl,fallo_final,18

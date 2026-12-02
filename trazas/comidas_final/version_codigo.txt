@@ -1,0 +1,6 @@
+﻿commit_base: 139beefa1fa62f213655afe92bb590d9407ada67
+archivos_modificados_sin_commit:
+ M comidas.py
+ M harness_comidas.py
+?? tests/test_harness_comidas.py
+equivale_al_commit: da885d1 (los cambios sin commitear de arriba se commitearon sin modificaciones)
