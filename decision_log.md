@@ -90,3 +90,15 @@ Segunda falla: con solo `terminar` disponible, el modelo pasaba la lista de porc
 Observación sobre B: en el piloto, verifica empata con base en las 5 tareas. En P3 y P4, base se niega a responder después de que `validar_comida` le marca el menú como inválido. Como no propone un menú final, la validación de B no llega a actuar.
 
 Escala: se eligió el catálogo de 50, porque libro abierto no igualó a base en el diagnóstico. Se congeló en `tareas/congelado.json` (16:42 UTC, 45 preguntas). Lo decidió Juan Ignacio para correr la medición durante la noche. Las 15 referencias y las paráfrasis no tuvieron la revisión completa del grupo antes del congelamiento. La corrida final está en `trazas/comidas_final`. Los cambios 1 y 2 no estaban commiteados al lanzarla, así que el commit base y el diff quedaron en `version_codigo.txt` y `codigo_sin_commit.diff`.
+
+## 02/12/2026 - Bloque 2: corrida final y revisión del banco
+
+Corrida final: 7 condiciones × 45 preguntas, local, 3 h 24 min y 1.135 llamadas. Aciertos: base 23, verifica 22, plan_verifica 22, plan 21, camino fijo 14, libro abierto 11 y libro cerrado 9. Las 315 trazas son válidas. El análisis completo está en el informe, sección 5.
+
+Lo que se aprendió de las trazas:
+- B no se activó nunca: 0 rechazos. Como `validar_comida` está disponible en todas las condiciones, el agente valida por su cuenta y se abstiene antes de proponer un menú inválido. Para medir B habría que sacar `validar_comida` de base. No se hizo después de medir.
+- Las difíciles dan 0/9 en todas las condiciones. El agente busca por menor energía cuando la tarea pide un mínimo de energía y proteína, y después niega que exista combinación.
+- El buscador del camino fijo encontró un menú válido en las 15 preguntas de menú. La llamada final al modelo lo descartó o lo escribió en prosa. Tomando el menú del buscador, el camino fijo habría sacado 29/45. Se reporta como contrafáctico y el control no se modificó.
+- El evaluador rechazó 6 abstenciones razonables porque no reconoce «no se encontró». No se cambió la puntuación después de ver los resultados. El informe muestra el efecto: ninguna condición del agente cambia.
+
+Revisión del banco congelado, hecha por el asistente a pedido de Juan Ignacio. `verificar_tareas_comidas.py` recalcula las 15 referencias sin usar `preparar_anexo.py`, con restricciones transcriptas a mano desde el texto de cada pregunta. Coinciden las 15, incluidas la cantidad de menús válidos (1, 4, 0, 2.824, 10 y 18) y el óptimo de com-015 (254,55 kcal). El evaluador acepta las 45 referencias. Se leyeron las tres redacciones de cada tarea: piden lo mismo, con iguales cantidades, restricciones, inventario y formato de respuesta. Los nombres de alimentos de las preguntas corresponden a un único registro del catálogo. El catálogo no tiene aceite, lo que justifica la abstención en com-012. No se encontraron errores. Después, un integrante del grupo revisó las tareas redactadas y las confirmó sin cambios.
