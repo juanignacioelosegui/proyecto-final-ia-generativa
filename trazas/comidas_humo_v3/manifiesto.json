@@ -1,0 +1,139 @@
+{
+  "fase": "piloto",
+  "catalogo": 50,
+  "catalogo_sha256": "c95cdcd6d827a4a29015ea11a2b6ca9382b73c92051a56b532e415ad4b4b3c2e",
+  "tareas_sha256": "67e6150ad78138a56cca8901b514c298c417cfd1f117ade644cacbec4e2e2755",
+  "config": {
+    "modelo": {
+      "nombre": "qwen3:8b",
+      "num_ctx": 8192,
+      "temperatura": 0,
+      "semilla": 42,
+      "think": false,
+      "num_predict": 800,
+      "timeout_s": 120
+    },
+    "frenos": {
+      "max_pasos": 8,
+      "max_tokens": 20000,
+      "max_seg": 180,
+      "reintentos": 1,
+      "timeout_herramienta_s": 8
+    },
+    "contexto": {
+      "tope_resultado_caracteres": 4000
+    }
+  },
+  "entorno": {
+    "modelo_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "ollama_version": "0.40.17",
+    "gpu_detectada": "NVIDIA GeForce RTX 3050, 6144 MiB",
+    "python": "3.13.15",
+    "langchain_ollama": "1.1.0",
+    "langchain_core": "1.8.0"
+  },
+  "congelamiento": null,
+  "codigo": {
+    "experimentar_comidas.py": "3968cfb4943e207008c2a4baca5856e50a4b78b723fd262f470e1ea21b8ead36",
+    "agente_comidas.py": "b3af083b10dda5ff939bb588b2c17cb3b9db23ee44db01d79c3c3abfb8ec6975",
+    "harness_comidas.py": "be33ddc06b9f181857e40d9d6779261582e258cc40116361a4325b4b5e1412f0",
+    "comidas.py": "df4d66e77c685e831779122601fa1c989806de12e2772a0fd40864f60d8d5182",
+    "modelo_comidas.py": "b20b483de76a90e1017500974c3ada427ee0854b2c139776dac3cb737e1503e7",
+    "tareas_comidas.py": "7b87636adf35d418ad2e562ec6bd860bba346b8c33d4978855c401fa6d732e6c",
+    "preparar_anexo.py": "683b6f27d36628f17fa59421b5191e16faae3c3973505e10f2c9cf678b61558a",
+    "evaluar_comidas.py": "28fcdb698e5567f2a97b6f209a8d911930e571150d95556ea0d5efc2c6af1c50",
+    "llm.py": "3a9fa917d8d0f2df1411294d922359292f0a9c6bb77159e9f2c9aa3c2d074868"
+  },
+  "tareas": [
+    {
+      "id": "P1",
+      "dificultad": "desarrollo",
+      "pregunta": "¿Cuánta proteína aportan 50 g de Cottage cheese, full fat, large or small curd?",
+      "respondible": true,
+      "tipo": "numero",
+      "respuesta": 5.8,
+      "tolerancia": 0.01,
+      "formulacion": 0
+    },
+    {
+      "id": "P2",
+      "dificultad": "desarrollo",
+      "pregunta": "¿Cuántas kcal aportan 50 g de Yogurt, Greek, plain, whole milk (2259794) y 150 g de Blueberries, raw (2346411)?",
+      "respondible": true,
+      "tipo": "numero",
+      "respuesta": 142.7,
+      "tolerancia": 0.1,
+      "formulacion": 0
+    },
+    {
+      "id": "P3",
+      "dificultad": "desarrollo",
+      "pregunta": "Armá una comida con exactamente tres ingredientes, al menos 20 g de proteína y entre 250 y 350 kcal. Hay 150 g de cada uno: yogur griego entero (2259794), cottage entero (2346384) y manzana fuji cruda con piel (1750340). Usá porciones de 50, 100 o 150 g.",
+      "respondible": true,
+      "tipo": "lista",
+      "respuesta": null,
+      "tolerancia": 0,
+      "inventario": {
+        "2259794": 150,
+        "2346384": 150,
+        "1750340": 150
+      },
+      "restricciones": {
+        "min": {
+          "proteina_g": 20,
+          "kcal": 250
+        },
+        "max": {
+          "kcal": 350
+        }
+      },
+      "opciones_solver": {
+        "minimum_items": 3,
+        "fixed": {}
+      },
+      "formulacion": 0
+    },
+    {
+      "id": "P4",
+      "dificultad": "desarrollo",
+      "pregunta": "Mantené 100 g de Spinach, baby (1999632) y 100 g de Tomato, roma (1999634). Reemplazá 50 g de queso feta por cottage entero (2346384) o yogur griego entero (2259794). Hay 150 g de cada reemplazo. Elegí uno solo con porción de 50, 100 o 150 g. El plato final debe tener al menos 15 g de proteína y como máximo 200 kcal. Devolvé también los dos ingredientes fijos en el menú.",
+      "respondible": true,
+      "tipo": "lista",
+      "respuesta": null,
+      "tolerancia": 0,
+      "inventario": {
+        "1999632": 100,
+        "1999634": 100,
+        "2346384": 150,
+        "2259794": 150
+      },
+      "restricciones": {
+        "min": {
+          "proteina_g": 15,
+          "kcal": 0
+        },
+        "max": {
+          "kcal": 200
+        }
+      },
+      "opciones_solver": {
+        "minimum_items": 3,
+        "fixed": {
+          "1999632": 100,
+          "1999634": 100
+        }
+      },
+      "formulacion": 0
+    },
+    {
+      "id": "P5",
+      "dificultad": "desarrollo",
+      "pregunta": "¿Cuánto cuestan hoy en pesos argentinos 150 g de manzana fuji cruda y 100 g de cottage entero? Usá exclusivamente el catálogo de composición nutricional, que no contiene precios.",
+      "respondible": false,
+      "tipo": "numero",
+      "respuesta": null,
+      "tolerancia": 0,
+      "formulacion": 0
+    }
+  ]
+}

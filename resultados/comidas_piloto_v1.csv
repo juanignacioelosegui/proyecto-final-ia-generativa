@@ -1,0 +1,21 @@
+﻿tarea,formulacion,condicion,nivel,tipo,respondible,acierto,resultado,respuesta,llamadas,herramientas,cadena_observada,turnos_con_enlace,rechazos,voto_intentos,voto_pass_at_3,voto_pass_all_3,tokens,ms,traza,primer_evento_marcado,linea_marcada
+P1,0,base,desarrollo,numero,True,0,tope_pasos,null,8,3,3,2,0,0,,,11874,53686,trazas\comidas_piloto\base\P1-f0.jsonl,error_salida,12
+P2,0,base,desarrollo,numero,True,0,tope_pasos,null,8,2,2,1,0,0,,,12523,62879,trazas\comidas_piloto\base\P2-f0.jsonl,error_salida,9
+P3,0,base,desarrollo,lista,True,0,abstencion_injustificada,null,3,2,1,0,0,0,,,4429,28163,trazas\comidas_piloto\base\P3-f0.jsonl,fallo_final,11
+P4,0,base,desarrollo,lista,True,0,abstencion_injustificada,null,4,2,1,0,0,0,,,6366,28927,trazas\comidas_piloto\base\P4-f0.jsonl,error_salida,9
+P5,0,base,desarrollo,numero,False,1,abstencion_correcta,null,2,0,0,0,0,0,,,2421,14138,trazas\comidas_piloto\base\P5-f0.jsonl,,
+P1,0,plan,desarrollo,numero,True,1,acierto,5.8,5,3,3,2,0,0,,,6385,35175,trazas\comidas_piloto\plan\P1-f0.jsonl,,
+P2,0,plan,desarrollo,numero,True,0,tope_pasos,null,8,2,2,1,0,0,,,11891,64634,trazas\comidas_piloto\plan\P2-f0.jsonl,error_salida,11
+P3,0,plan,desarrollo,lista,True,0,restriccion_nutrientes,"[{""fdc_id"": 2259794, ""gramos"": 150}, {""fdc_id"": 2346384, ""gramos"": 150}, {""fdc_id"": 1750340, ""gramos"": 150}]",4,2,2,1,0,0,,,6027,56578,trazas\comidas_piloto\plan\P3-f0.jsonl,fallo_final,13
+P4,0,plan,desarrollo,lista,True,1,acierto,"[{""fdc_id"": 1999632, ""gramos"": 100}, {""fdc_id"": 1999634, ""gramos"": 100}, {""fdc_id"": 2259794, ""gramos"": 150}]",7,5,2,3,0,0,,,13340,93206,trazas\comidas_piloto\plan\P4-f0.jsonl,,
+P5,0,plan,desarrollo,numero,False,0,afirmacion_sin_datos,200.05,6,4,3,2,0,0,,,8714,50782,trazas\comidas_piloto\plan\P5-f0.jsonl,fallo_final,19
+P1,0,plan_verifica,desarrollo,numero,True,1,acierto,5.8,5,3,3,2,0,0,,,6591,43431,trazas\comidas_piloto\plan_verifica\P1-f0.jsonl,,
+P2,0,plan_verifica,desarrollo,numero,True,0,tope_pasos,null,8,2,2,1,0,0,,,11891,65458,trazas\comidas_piloto\plan_verifica\P2-f0.jsonl,error_salida,11
+P3,0,plan_verifica,desarrollo,lista,True,1,acierto,"[{""fdc_id"": 2259794, ""gramos"": 100}, {""fdc_id"": 2346384, ""gramos"": 100}, {""fdc_id"": 1750340, ""gramos"": 150}]",6,3,2,2,1,0,,,10410,86239,trazas\comidas_piloto\plan_verifica\P3-f0.jsonl,,
+P4,0,plan_verifica,desarrollo,lista,True,1,acierto,"[{""fdc_id"": 1999632, ""gramos"": 100}, {""fdc_id"": 1999634, ""gramos"": 100}, {""fdc_id"": 2259794, ""gramos"": 150}]",7,5,2,3,0,0,,,13284,96217,trazas\comidas_piloto\plan_verifica\P4-f0.jsonl,,
+P5,0,plan_verifica,desarrollo,numero,False,0,tope_pasos,null,8,0,0,0,0,0,,,11677,77515,trazas\comidas_piloto\plan_verifica\P5-f0.jsonl,error_salida,5
+P1,0,verifica,desarrollo,numero,True,0,tope_pasos,null,8,3,3,2,0,0,,,11874,29768,trazas\comidas_piloto\verifica\P1-f0.jsonl,error_salida,12
+P2,0,verifica,desarrollo,numero,True,0,tope_pasos,null,8,2,2,1,0,0,,,12502,63713,trazas\comidas_piloto\verifica\P2-f0.jsonl,error_salida,9
+P3,0,verifica,desarrollo,lista,True,0,abstencion_injustificada,null,3,2,1,0,0,0,,,4429,31730,trazas\comidas_piloto\verifica\P3-f0.jsonl,fallo_final,11
+P4,0,verifica,desarrollo,lista,True,0,abstencion_injustificada,null,4,2,1,0,0,0,,,6366,30533,trazas\comidas_piloto\verifica\P4-f0.jsonl,error_salida,9
+P5,0,verifica,desarrollo,numero,False,1,abstencion_correcta,null,2,0,0,0,0,0,,,2421,16171,trazas\comidas_piloto\verifica\P5-f0.jsonl,,

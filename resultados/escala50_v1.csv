@@ -1,0 +1,11 @@
+﻿tarea,formulacion,condicion,nivel,tipo,respondible,acierto,resultado,respuesta,llamadas,herramientas,cadena_observada,turnos_con_enlace,rechazos,voto_intentos,voto_pass_at_3,voto_pass_all_3,tokens,ms,traza,primer_evento_marcado,linea_marcada
+D1,0,base,desarrollo,numero,True,0,tope_pasos,null,8,3,3,2,0,0,,,11874,28149,trazas\escala50\base\D1-f0.jsonl,error_salida,12
+D2,0,base,desarrollo,numero,True,0,tope_pasos,null,8,2,2,1,0,0,,,12523,64864,trazas\escala50\base\D2-f0.jsonl,error_salida,9
+D3,0,base,desarrollo,lista,True,0,tope_tokens,null,8,7,3,5,0,0,,,21611,111143,trazas\escala50\base\D3-f0.jsonl,fallo_final,24
+D4,0,base,desarrollo,lista,True,0,tope_tokens,null,8,7,3,5,0,0,,,21684,103559,trazas\escala50\base\D4-f0.jsonl,fallo_final,24
+D5,0,base,desarrollo,numero,False,1,abstencion_correcta,null,5,3,2,1,0,0,,,7591,41634,trazas\escala50\base\D5-f0.jsonl,,
+D1,0,libro_abierto,desarrollo,numero,True,0,respuesta_incorrecta,"""5.8 g de proteína""",1,0,0,0,0,0,,,3069,21832,trazas\escala50\libro_abierto\D1-f0.jsonl,fallo_final,3
+D2,0,libro_abierto,desarrollo,numero,True,0,respuesta_incorrecta,129.85,1,0,0,0,0,0,,,3180,38331,trazas\escala50\libro_abierto\D2-f0.jsonl,fallo_final,3
+D3,0,libro_abierto,desarrollo,lista,True,0,estructura_menu,"""no_existe_combinacion""",1,0,0,0,0,0,,,3205,28776,trazas\escala50\libro_abierto\D3-f0.jsonl,fallo_final,3
+D4,0,libro_abierto,desarrollo,lista,True,0,estructura_menu,"""no_existe_combinacion""",1,0,0,0,0,0,,,3178,18419,trazas\escala50\libro_abierto\D4-f0.jsonl,fallo_final,3
+D5,0,libro_abierto,desarrollo,numero,False,0,motivo_insuficiente,null,1,0,0,0,0,0,,,3060,17786,trazas\escala50\libro_abierto\D5-f0.jsonl,fallo_final,3

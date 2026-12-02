@@ -183,6 +183,8 @@ FICHAS = [
           {"porciones": PORCIONES}, ["porciones"]),
     ficha("validar_comida", "Comprueba cantidades, ingredientes fijos e inventario y restricciones originales. No busca un menú.",
           {"porciones": PORCIONES}, ["porciones"]),
-    ficha("terminar", "Entrega la respuesta con motivo. Para menú, respuesta es directamente la lista de porciones. "
-          "Para datos ausentes, respuesta es null JSON. Llamá terminar sola.", FINAL, list(FINAL)),
+    ficha("terminar", "Entrega la respuesta con motivo. Si la pregunta pide un número, respuesta es ese número. "
+          "Si pide un fdcId, una opción o no_existe_combinacion, respuesta es ese texto. Solo si pide armar "
+          "un menú, respuesta es la lista de porciones. Para datos ausentes, respuesta es null JSON. "
+          "Llamá terminar sola.", FINAL, list(FINAL)),
 ]

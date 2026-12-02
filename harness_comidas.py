@@ -6,6 +6,13 @@ import threading
 import time
 
 import llm
+from harness.loop import llamadas_en_texto
+
+RECORDATORIO = ("No llamaste a ninguna herramienta. Si ya tenés la respuesta, llamá a terminar con "
+                "respuesta y motivo: un número si la pregunta pide un número, la lista de porciones solo "
+                "si pide un menú. Si los datos no alcanzan, llamá a terminar con respuesta null.")
+ULTIMO_PASO = ("Este es tu último paso: llamá ahora a terminar con lo que sabés, o con respuesta null "
+               "si los datos que juntaste no alcanzan.")
 
 
 def json_text(value):
@@ -166,8 +173,16 @@ def terminar(args):
 def ciclo(corrida, mensajes, fichas, herramientas, validar_final=None):
     schemas = {f["function"]["name"]: f["function"]["parameters"] for f in fichas}
     ids_usados = set()
+    # Después de un turno sin llamada, o en el último paso, solo se ofrece terminar. Igual que en el
+    # loop del Mundial: el modelo suele tener la respuesta y la escribe en prosa.
+    solo_terminar = [f for f in fichas if f["function"]["name"] == "terminar"]
+    forzar_terminar = False
     while True:
-        mensaje, estado = corrida.llamar(mensajes, fichas)
+        ultimo = corrida.pasos + 1 >= corrida.config["frenos"]["max_pasos"]
+        if ultimo and solo_terminar and not forzar_terminar:
+            mensajes.append({"role": "user", "content": ULTIMO_PASO})
+        disponibles = solo_terminar if solo_terminar and (forzar_terminar or ultimo) else fichas
+        mensaje, estado = corrida.llamar(mensajes, disponibles)
         if estado:
             return estado, None, None
         if corrida.razon_fin == "length":
@@ -176,11 +191,16 @@ def ciclo(corrida, mensajes, fichas, herramientas, validar_final=None):
                              "La salida anterior se cortó. Intentá una llamada más breve."})
             continue
         calls = mensaje.get("tool_calls") or []
+        if not calls and (calls := llamadas_en_texto(str(mensaje.get("content") or ""))):
+            corrida.log("llamadas_rescatadas", paso=corrida.pasos, cantidad=len(calls),
+                        nombres=[str((c.get("function") or {}).get("name")) for c in calls])
         if not isinstance(calls, list) or not calls:
             corrida.log("error_salida", paso=corrida.pasos, motivo="Sin llamada a herramienta")
             mensajes.extend([{"role": "assistant", "content": str(mensaje.get("content", ""))},
-                             {"role": "user", "content": "Usá una herramienta o llamá terminar para responder."}])
+                             {"role": "user", "content": RECORDATORIO}])
+            forzar_terminar = True
             continue
+        forzar_terminar = False
         preparados = []
         for index, raw in enumerate(calls):
             raw = raw if isinstance(raw, dict) else {}

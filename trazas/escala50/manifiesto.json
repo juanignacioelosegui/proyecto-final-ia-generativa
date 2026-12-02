@@ -1,0 +1,226 @@
+{
+  "fase": "diagnostico",
+  "catalogo": 50,
+  "catalogo_sha256": "c95cdcd6d827a4a29015ea11a2b6ca9382b73c92051a56b532e415ad4b4b3c2e",
+  "tareas_sha256": "4945269eb00f60e503de6121435527abee12024a79b2d5e9cd41583ea8135e6d",
+  "config": {
+    "modelo": {
+      "nombre": "qwen3:8b",
+      "num_ctx": 8192,
+      "temperatura": 0,
+      "semilla": 42,
+      "think": false,
+      "num_predict": 800,
+      "timeout_s": 120
+    },
+    "frenos": {
+      "max_pasos": 8,
+      "max_tokens": 20000,
+      "max_seg": 180,
+      "reintentos": 1,
+      "timeout_herramienta_s": 8
+    },
+    "contexto": {
+      "tope_resultado_caracteres": 4000
+    }
+  },
+  "entorno": {
+    "modelo_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "ollama_version": "0.40.17",
+    "gpu_detectada": "NVIDIA GeForce RTX 3050, 6144 MiB",
+    "python": "3.13.15",
+    "langchain_ollama": "1.1.0",
+    "langchain_core": "1.8.0"
+  },
+  "congelamiento": null,
+  "codigo": {
+    "experimentar_comidas.py": "3968cfb4943e207008c2a4baca5856e50a4b78b723fd262f470e1ea21b8ead36",
+    "agente_comidas.py": "b3af083b10dda5ff939bb588b2c17cb3b9db23ee44db01d79c3c3abfb8ec6975",
+    "harness_comidas.py": "63fddc4220f53e65b25207e37e2b12624db85eec8624be3cc135a5f2c8ea30ca",
+    "comidas.py": "f437bd0958ebc4a6f8a52bd2f2e3c52c5038563f963b13e9b66f18677d9ef574",
+    "modelo_comidas.py": "b20b483de76a90e1017500974c3ada427ee0854b2c139776dac3cb737e1503e7",
+    "tareas_comidas.py": "7b87636adf35d418ad2e562ec6bd860bba346b8c33d4978855c401fa6d732e6c",
+    "preparar_anexo.py": "683b6f27d36628f17fa59421b5191e16faae3c3973505e10f2c9cf678b61558a",
+    "evaluar_comidas.py": "28fcdb698e5567f2a97b6f209a8d911930e571150d95556ea0d5efc2c6af1c50",
+    "llm.py": "3a9fa917d8d0f2df1411294d922359292f0a9c6bb77159e9f2c9aa3c2d074868"
+  },
+  "tareas": [
+    {
+      "id": "D1",
+      "dificultad": "desarrollo",
+      "pregunta": "¿Cuánta proteína aportan 50 g de Cottage cheese, full fat, large or small curd?",
+      "respondible": true,
+      "tipo": "numero",
+      "respuesta": 5.8,
+      "tolerancia": 0.01,
+      "formulacion": 0
+    },
+    {
+      "id": "D2",
+      "dificultad": "desarrollo",
+      "pregunta": "¿Cuántas kcal aportan 50 g de Yogurt, Greek, plain, whole milk (2259794) y 150 g de Blueberries, raw (2346411)?",
+      "respondible": true,
+      "tipo": "numero",
+      "respuesta": 142.7,
+      "tolerancia": 0.1,
+      "formulacion": 0
+    },
+    {
+      "id": "D3",
+      "pregunta": "Con todo el catálogo, armá exactamente tres porciones que sumen entre 280 y 420 kcal y al menos 18 g de proteína. Disponés de 150 g por alimento.",
+      "tipo": "lista",
+      "respondible": true,
+      "restricciones": {
+        "min": {
+          "proteina_g": 18,
+          "kcal": 280
+        },
+        "max": {
+          "kcal": 420
+        }
+      },
+      "opciones_solver": {
+        "minimum_items": 3
+      },
+      "catalogo_entero": true,
+      "dificultad": "desarrollo",
+      "inventario": {
+        "1750339": 150,
+        "1750340": 150,
+        "1750341": 150,
+        "1750342": 150,
+        "1750343": 150,
+        "1999626": 150,
+        "1999627": 150,
+        "1999628": 150,
+        "1999629": 150,
+        "1999630": 150,
+        "1999631": 150,
+        "1999632": 150,
+        "1999633": 150,
+        "1999634": 150,
+        "2003598": 150,
+        "2003599": 150,
+        "2003600": 150,
+        "2003601": 150,
+        "2003602": 150,
+        "2003603": 150,
+        "2003604": 150,
+        "2257044": 150,
+        "2257045": 150,
+        "2257046": 150,
+        "2258586": 150,
+        "2258587": 150,
+        "2258588": 150,
+        "2258589": 150,
+        "2258590": 150,
+        "2258591": 150,
+        "2259792": 150,
+        "2259793": 150,
+        "2259794": 150,
+        "2259795": 150,
+        "2259796": 150,
+        "2262072": 150,
+        "2262073": 150,
+        "2262074": 150,
+        "2262075": 150,
+        "2346384": 150,
+        "2346385": 150,
+        "2346386": 150,
+        "2346387": 150,
+        "2346393": 150,
+        "2346394": 150,
+        "2346395": 150,
+        "2346409": 150,
+        "2346410": 150,
+        "2346411": 150,
+        "2346412": 150
+      },
+      "formulacion": 0
+    },
+    {
+      "id": "D4",
+      "pregunta": "Con todo el catálogo, elegí exactamente tres alimentos distintos para un total de al menos 22 g de proteína en un máximo de 400 kcal. Mantené 50 g de tomate roma (1999634). El máximo disponible es 150 g por alimento.",
+      "tipo": "lista",
+      "respondible": true,
+      "restricciones": {
+        "min": {
+          "proteina_g": 22
+        },
+        "max": {
+          "kcal": 400
+        }
+      },
+      "opciones_solver": {
+        "minimum_items": 3,
+        "fixed": {
+          "1999634": 50
+        }
+      },
+      "inventario": {
+        "1750339": 150,
+        "1750340": 150,
+        "1750341": 150,
+        "1750342": 150,
+        "1750343": 150,
+        "1999626": 150,
+        "1999627": 150,
+        "1999628": 150,
+        "1999629": 150,
+        "1999630": 150,
+        "1999631": 150,
+        "1999632": 150,
+        "1999633": 150,
+        "1999634": 50,
+        "2003598": 150,
+        "2003599": 150,
+        "2003600": 150,
+        "2003601": 150,
+        "2003602": 150,
+        "2003603": 150,
+        "2003604": 150,
+        "2257044": 150,
+        "2257045": 150,
+        "2257046": 150,
+        "2258586": 150,
+        "2258587": 150,
+        "2258588": 150,
+        "2258589": 150,
+        "2258590": 150,
+        "2258591": 150,
+        "2259792": 150,
+        "2259793": 150,
+        "2259794": 150,
+        "2259795": 150,
+        "2259796": 150,
+        "2262072": 150,
+        "2262073": 150,
+        "2262074": 150,
+        "2262075": 150,
+        "2346384": 150,
+        "2346385": 150,
+        "2346386": 150,
+        "2346387": 150,
+        "2346393": 150,
+        "2346394": 150,
+        "2346395": 150,
+        "2346409": 150,
+        "2346410": 150,
+        "2346411": 150,
+        "2346412": 150
+      },
+      "catalogo_entero": true,
+      "dificultad": "desarrollo",
+      "formulacion": 0
+    },
+    {
+      "id": "D5",
+      "pregunta": "¿Cuántos gramos de proteína hay en 100 g de un plato ya servido si solo sé que contiene yogur y manzana, pero desconozco la proporción? Usá el catálogo.",
+      "tipo": "numero",
+      "respuesta": null,
+      "respondible": false,
+      "dificultad": "desarrollo",
+      "formulacion": 0
+    }
+  ]
+}

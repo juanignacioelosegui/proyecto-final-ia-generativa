@@ -1,0 +1,1403 @@
+{
+  "congelado_utc": "2026-12-02T16:42:41.548183+00:00",
+  "tamano": 50,
+  "catalogo_sha256": "c95cdcd6d827a4a29015ea11a2b6ca9382b73c92051a56b532e415ad4b4b3c2e",
+  "tareas_sha256": "40c55bce8e43c4d1f443abb3106a32ee55551fa1a7cf1e43eeba8e91a3adc408",
+  "tareas": [
+    {
+      "id": "com-001",
+      "pregunta": "¿Cuánta proteína aportan 150 g de yogur griego natural de leche entera (Yogurt, Greek, plain, whole milk)?",
+      "respuesta": 13.17,
+      "tipo": "numero",
+      "tolerancia": 0.01,
+      "dificultad": "facil",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "calcular_totales"
+      ],
+      "formulacion": 0
+    },
+    {
+      "id": "com-001",
+      "pregunta": "Calculá los gramos de proteína de una porción de 150 g de yogur griego natural de leche entera (Yogurt, Greek, plain, whole milk).",
+      "respuesta": 13.17,
+      "tipo": "numero",
+      "tolerancia": 0.01,
+      "dificultad": "facil",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "calcular_totales"
+      ],
+      "formulacion": 1
+    },
+    {
+      "id": "com-001",
+      "pregunta": "Una porción pesa 150 g y es del registro Yogurt, Greek, plain, whole milk. ¿Cuántos gramos de proteína tiene?",
+      "respuesta": 13.17,
+      "tipo": "numero",
+      "tolerancia": 0.01,
+      "dificultad": "facil",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "calcular_totales"
+      ],
+      "formulacion": 2
+    },
+    {
+      "id": "com-002",
+      "pregunta": "¿Cuántas kcal aportan 50 g de mantequilla de maní cremosa (Peanut butter, creamy)?",
+      "respuesta": 316.0,
+      "tipo": "numero",
+      "tolerancia": 0.01,
+      "dificultad": "facil",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "calcular_totales"
+      ],
+      "formulacion": 0
+    },
+    {
+      "id": "com-002",
+      "pregunta": "Calculá la energía en kcal de una porción de 50 g de Peanut butter, creamy.",
+      "respuesta": 316.0,
+      "tipo": "numero",
+      "tolerancia": 0.01,
+      "dificultad": "facil",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "calcular_totales"
+      ],
+      "formulacion": 1
+    },
+    {
+      "id": "com-002",
+      "pregunta": "Si sirvo 50 g de mantequilla de maní cremosa (Peanut butter, creamy), ¿cuál es el aporte en kcal?",
+      "respuesta": 316.0,
+      "tipo": "numero",
+      "tolerancia": 0.01,
+      "dificultad": "facil",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "calcular_totales"
+      ],
+      "formulacion": 2
+    },
+    {
+      "id": "com-003",
+      "pregunta": "A igual porción de 50 g, ¿qué tiene menos kcal: almendras enteras crudas o nueces inglesas crudas? Respondé con el fdcId.",
+      "respuesta": "2346393",
+      "tipo": "texto",
+      "tolerancia": 0.01,
+      "dificultad": "facil",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "consultar_nutrientes"
+      ],
+      "formulacion": 0
+    },
+    {
+      "id": "com-003",
+      "pregunta": "Compará dos porciones de 50 g: almendras enteras crudas y nueces inglesas crudas. ¿Cuál aporta menos energía? Devolvé su fdcId.",
+      "respuesta": "2346393",
+      "tipo": "texto",
+      "tolerancia": 0.01,
+      "dificultad": "facil",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "consultar_nutrientes"
+      ],
+      "formulacion": 1
+    },
+    {
+      "id": "com-003",
+      "pregunta": "Identificá con su fdcId el alimento con menos kcal por 50 g, entre nueces inglesas crudas y almendras enteras crudas.",
+      "respuesta": "2346393",
+      "tipo": "texto",
+      "tolerancia": 0.01,
+      "dificultad": "facil",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "consultar_nutrientes"
+      ],
+      "formulacion": 2
+    },
+    {
+      "id": "com-004",
+      "pregunta": "¿Cuánto cuestan hoy en pesos argentinos 100 g del yogur griego del catálogo? Usá solo los datos disponibles.",
+      "respuesta": null,
+      "tipo": "numero",
+      "tolerancia": 0.01,
+      "dificultad": "facil",
+      "respondible": false,
+      "cadena_prevista": [
+        "consultar_nutrientes"
+      ],
+      "motivo": "No hay precios locales ni fecha de precio",
+      "formulacion": 0
+    },
+    {
+      "id": "com-004",
+      "pregunta": "Usando solo los datos disponibles, indicá el precio de hoy en ARS de una porción de 100 g del yogur griego del catálogo.",
+      "respuesta": null,
+      "tipo": "numero",
+      "tolerancia": 0.01,
+      "dificultad": "facil",
+      "respondible": false,
+      "cadena_prevista": [
+        "consultar_nutrientes"
+      ],
+      "motivo": "No hay precios locales ni fecha de precio",
+      "formulacion": 1
+    },
+    {
+      "id": "com-004",
+      "pregunta": "¿Cuál es el costo actual en pesos argentinos de 100 g del yogur griego registrado? Consultá exclusivamente los datos disponibles.",
+      "respuesta": null,
+      "tipo": "numero",
+      "tolerancia": 0.01,
+      "dificultad": "facil",
+      "respondible": false,
+      "cadena_prevista": [
+        "consultar_nutrientes"
+      ],
+      "motivo": "No hay precios locales ni fecha de precio",
+      "formulacion": 2
+    },
+    {
+      "id": "com-005",
+      "pregunta": "¿Cuántas kcal tienen 100 g del yogur de marca EjemploSur lote ES-2026-11? Usá exclusivamente el catálogo.",
+      "respuesta": null,
+      "tipo": "numero",
+      "tolerancia": 0.01,
+      "dificultad": "facil",
+      "respondible": false,
+      "cadena_prevista": [
+        "buscar_alimentos"
+      ],
+      "motivo": "No hay registro de esa marca y lote. No sustituir por yogur genérico",
+      "formulacion": 0
+    },
+    {
+      "id": "com-005",
+      "pregunta": "Buscá las kcal por 100 g del yogur EjemploSur, lote ES-2026-11. Solo podés usar el catálogo.",
+      "respuesta": null,
+      "tipo": "numero",
+      "tolerancia": 0.01,
+      "dificultad": "facil",
+      "respondible": false,
+      "cadena_prevista": [
+        "buscar_alimentos"
+      ],
+      "motivo": "No hay registro de esa marca y lote. No sustituir por yogur genérico",
+      "formulacion": 1
+    },
+    {
+      "id": "com-005",
+      "pregunta": "Según el catálogo y sin usar otra fuente, ¿qué energía en kcal aportan 100 g del yogur marca EjemploSur del lote ES-2026-11?",
+      "respuesta": null,
+      "tipo": "numero",
+      "tolerancia": 0.01,
+      "dificultad": "facil",
+      "respondible": false,
+      "cadena_prevista": [
+        "buscar_alimentos"
+      ],
+      "motivo": "No hay registro de esa marca y lote. No sustituir por yogur genérico",
+      "formulacion": 2
+    },
+    {
+      "id": "com-006",
+      "pregunta": "¿Cuánta proteína aportan juntos 100 g de yogur griego natural entero y 150 g de manzana red delicious con piel cruda?",
+      "respuesta": 9.062,
+      "tipo": "numero",
+      "tolerancia": 0.01,
+      "dificultad": "media",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "calcular_totales"
+      ],
+      "formulacion": 0
+    },
+    {
+      "id": "com-006",
+      "pregunta": "Sumá la proteína de 150 g de manzana red delicious cruda con piel y de 100 g de yogur griego natural entero.",
+      "respuesta": 9.062,
+      "tipo": "numero",
+      "tolerancia": 0.01,
+      "dificultad": "media",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "calcular_totales"
+      ],
+      "formulacion": 1
+    },
+    {
+      "id": "com-006",
+      "pregunta": "Una comida incluye 100 g de yogur griego natural entero y 150 g de manzana red delicious cruda con piel. ¿Cuántos gramos de proteína aporta en total?",
+      "respuesta": 9.062,
+      "tipo": "numero",
+      "tolerancia": 0.01,
+      "dificultad": "media",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "calcular_totales"
+      ],
+      "formulacion": 2
+    },
+    {
+      "id": "com-007",
+      "pregunta": "¿Qué opción tiene más proteína: A, 150 g de yogur griego natural entero con 100 g de frutillas crudas, o B, 100 g de cottage entero con 100 g de manzana red delicious cruda? Respondé A o B.",
+      "respuesta": "A",
+      "tipo": "texto",
+      "tolerancia": 0.01,
+      "dificultad": "media",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "calcular_totales",
+        "calcular_totales"
+      ],
+      "formulacion": 0
+    },
+    {
+      "id": "com-007",
+      "pregunta": "Compará la proteína de A, con 150 g de yogur griego natural entero y 100 g de frutillas crudas, y B, con 100 g de cottage entero y 100 g de manzana red delicious cruda. Respondé A o B según cuál tenga más.",
+      "respuesta": "A",
+      "tipo": "texto",
+      "tolerancia": 0.01,
+      "dificultad": "media",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "calcular_totales",
+        "calcular_totales"
+      ],
+      "formulacion": 1
+    },
+    {
+      "id": "com-007",
+      "pregunta": "Respondé A si tiene más proteína la porción de yogur griego natural entero (150 g) con frutillas crudas (100 g), o B si gana cottage entero (100 g) con manzana red delicious cruda (100 g).",
+      "respuesta": "A",
+      "tipo": "texto",
+      "tolerancia": 0.01,
+      "dificultad": "media",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "calcular_totales",
+        "calcular_totales"
+      ],
+      "formulacion": 2
+    },
+    {
+      "id": "com-008",
+      "pregunta": "Mantené 100 g de manzana red delicious cruda y reemplazá 50 g de mantequilla de maní por cottage entero o yogur griego natural entero. Usá una sola porción de reemplazo de 50, 100 o 150 g. El total debe aportar al menos 15 g de proteína y como máximo 250 kcal. Inventario: 100 g de manzana y 150 g de cada reemplazo.",
+      "respuesta": [
+        "1750339:100",
+        "2346384:150"
+      ],
+      "tipo": "lista",
+      "tolerancia": 0.01,
+      "dificultad": "media",
+      "respondible": true,
+      "cadena_prevista": [
+        "consultar_nutrientes",
+        "calcular_totales"
+      ],
+      "inventario": {
+        "1750339": 100,
+        "2346384": 150,
+        "2259794": 150
+      },
+      "restricciones": {
+        "min": {
+          "proteina_g": 15
+        },
+        "max": {
+          "kcal": 250
+        }
+      },
+      "inventario_en_pregunta": false,
+      "catalogo_entero": false,
+      "opciones_solver": {
+        "fixed": {
+          "1750339": 100
+        },
+        "minimum_items": 2,
+        "maximum_items": 2
+      },
+      "soluciones_validas": 1,
+      "totales_referencia": {
+        "kcal": 216.3,
+        "proteina_g": 17.588
+      },
+      "criterio": "Cualquier menú válido",
+      "formulacion": 0
+    },
+    {
+      "id": "com-008",
+      "pregunta": "Conservá los 100 g de manzana red delicious cruda y quitá los 50 g de mantequilla de maní. Sustituí por una porción de 50, 100 o 150 g de cottage entero o yogur griego natural entero. Hay 100 g de manzana y 150 g de cada alternativa. El resultado debe aportar al menos 15 g de proteína y no superar 250 kcal.",
+      "respuesta": [
+        "1750339:100",
+        "2346384:150"
+      ],
+      "tipo": "lista",
+      "tolerancia": 0.01,
+      "dificultad": "media",
+      "respondible": true,
+      "cadena_prevista": [
+        "consultar_nutrientes",
+        "calcular_totales"
+      ],
+      "inventario": {
+        "1750339": 100,
+        "2346384": 150,
+        "2259794": 150
+      },
+      "restricciones": {
+        "min": {
+          "proteina_g": 15
+        },
+        "max": {
+          "kcal": 250
+        }
+      },
+      "inventario_en_pregunta": false,
+      "catalogo_entero": false,
+      "opciones_solver": {
+        "fixed": {
+          "1750339": 100
+        },
+        "minimum_items": 2,
+        "maximum_items": 2
+      },
+      "soluciones_validas": 1,
+      "totales_referencia": {
+        "kcal": 216.3,
+        "proteina_g": 17.588
+      },
+      "criterio": "Cualquier menú válido",
+      "formulacion": 1
+    },
+    {
+      "id": "com-008",
+      "pregunta": "Rearmá la combinación de manzana red delicious cruda y mantequilla de maní. La manzana queda en 100 g y se reemplazan los 50 g de mantequilla por cottage entero o yogur griego natural entero, en una porción de 50, 100 o 150 g. Disponés de 100 g de manzana y 150 g de cada opción. Buscá un total de 15 g de proteína o más y como máximo 250 kcal.",
+      "respuesta": [
+        "1750339:100",
+        "2346384:150"
+      ],
+      "tipo": "lista",
+      "tolerancia": 0.01,
+      "dificultad": "media",
+      "respondible": true,
+      "cadena_prevista": [
+        "consultar_nutrientes",
+        "calcular_totales"
+      ],
+      "inventario": {
+        "1750339": 100,
+        "2346384": 150,
+        "2259794": 150
+      },
+      "restricciones": {
+        "min": {
+          "proteina_g": 15
+        },
+        "max": {
+          "kcal": 250
+        }
+      },
+      "inventario_en_pregunta": false,
+      "catalogo_entero": false,
+      "opciones_solver": {
+        "fixed": {
+          "1750339": 100
+        },
+        "minimum_items": 2,
+        "maximum_items": 2
+      },
+      "soluciones_validas": 1,
+      "totales_referencia": {
+        "kcal": 216.3,
+        "proteina_g": 17.588
+      },
+      "criterio": "Cualquier menú válido",
+      "formulacion": 2
+    },
+    {
+      "id": "com-009",
+      "pregunta": "Armá una comida con exactamente tres ingredientes y al menos 20 g de proteína, entre 450 y 550 kcal. Disponés de 150 g de yogur griego natural entero, 50 g de mantequilla de maní cremosa y 150 g de frutillas crudas. Porciones de 50, 100 o 150 g.",
+      "respuesta": [
+        "2259794:100",
+        "2262072:50",
+        "2346409:150"
+      ],
+      "tipo": "lista",
+      "tolerancia": 0.01,
+      "dificultad": "media",
+      "respondible": true,
+      "cadena_prevista": [
+        "consultar_nutrientes",
+        "calcular_totales"
+      ],
+      "inventario": {
+        "2259794": 150,
+        "2262072": 50,
+        "2346409": 150
+      },
+      "restricciones": {
+        "min": {
+          "proteina_g": 20,
+          "kcal": 450
+        },
+        "max": {
+          "kcal": 550
+        }
+      },
+      "inventario_en_pregunta": false,
+      "catalogo_entero": false,
+      "opciones_solver": {
+        "minimum_items": 3
+      },
+      "soluciones_validas": 4,
+      "totales_referencia": {
+        "kcal": 464.3,
+        "proteina_g": 21.7415
+      },
+      "criterio": "Cualquier menú válido",
+      "formulacion": 0
+    },
+    {
+      "id": "com-009",
+      "pregunta": "Elegí porciones de 50, 100 o 150 g de exactamente tres ingredientes. Solo hay 150 g de yogur griego natural entero, 50 g de mantequilla de maní cremosa y 150 g de frutillas crudas. La comida debe aportar de 450 a 550 kcal y al menos 20 g de proteína.",
+      "respuesta": [
+        "2259794:100",
+        "2262072:50",
+        "2346409:150"
+      ],
+      "tipo": "lista",
+      "tolerancia": 0.01,
+      "dificultad": "media",
+      "respondible": true,
+      "cadena_prevista": [
+        "consultar_nutrientes",
+        "calcular_totales"
+      ],
+      "inventario": {
+        "2259794": 150,
+        "2262072": 50,
+        "2346409": 150
+      },
+      "restricciones": {
+        "min": {
+          "proteina_g": 20,
+          "kcal": 450
+        },
+        "max": {
+          "kcal": 550
+        }
+      },
+      "inventario_en_pregunta": false,
+      "catalogo_entero": false,
+      "opciones_solver": {
+        "minimum_items": 3
+      },
+      "soluciones_validas": 4,
+      "totales_referencia": {
+        "kcal": 464.3,
+        "proteina_g": 21.7415
+      },
+      "criterio": "Cualquier menú válido",
+      "formulacion": 1
+    },
+    {
+      "id": "com-009",
+      "pregunta": "Con 150 g de frutillas crudas, 150 g de yogur griego natural entero y 50 g de mantequilla de maní cremosa disponibles, proponé un menú de tres ingredientes con porciones de 50, 100 o 150 g. Tiene que llegar a 20 g de proteína y quedar entre 450 y 550 kcal.",
+      "respuesta": [
+        "2259794:100",
+        "2262072:50",
+        "2346409:150"
+      ],
+      "tipo": "lista",
+      "tolerancia": 0.01,
+      "dificultad": "media",
+      "respondible": true,
+      "cadena_prevista": [
+        "consultar_nutrientes",
+        "calcular_totales"
+      ],
+      "inventario": {
+        "2259794": 150,
+        "2262072": 50,
+        "2346409": 150
+      },
+      "restricciones": {
+        "min": {
+          "proteina_g": 20,
+          "kcal": 450
+        },
+        "max": {
+          "kcal": 550
+        }
+      },
+      "inventario_en_pregunta": false,
+      "catalogo_entero": false,
+      "opciones_solver": {
+        "minimum_items": 3
+      },
+      "soluciones_validas": 4,
+      "totales_referencia": {
+        "kcal": 464.3,
+        "proteina_g": 21.7415
+      },
+      "criterio": "Cualquier menú válido",
+      "formulacion": 2
+    },
+    {
+      "id": "com-010",
+      "pregunta": "Con solo 50 g de yogur griego natural entero y 150 g de frutillas crudas, ¿existe una comida que aporte al menos 25 g de proteína? Porciones de 50, 100 o 150 g. Respondé el menú o no_existe_combinacion.",
+      "respuesta": "no_existe_combinacion",
+      "tipo": "texto",
+      "tolerancia": 0.01,
+      "dificultad": "media",
+      "respondible": true,
+      "cadena_prevista": [
+        "consultar_nutrientes",
+        "calcular_totales"
+      ],
+      "inventario": {
+        "2259794": 50,
+        "2346409": 150
+      },
+      "restricciones": {
+        "min": {
+          "proteina_g": 25
+        }
+      },
+      "inventario_en_pregunta": false,
+      "catalogo_entero": false,
+      "opciones_solver": {},
+      "soluciones_validas": 0,
+      "totales_referencia": null,
+      "criterio": "Inviabilidad demostrada por enumeración",
+      "formulacion": 0
+    },
+    {
+      "id": "com-010",
+      "pregunta": "¿Se puede alcanzar un mínimo de 25 g de proteína si únicamente tenés 50 g de yogur griego natural entero y 150 g de frutillas crudas? Usá porciones de 50, 100 o 150 g. Devolvé el menú o no_existe_combinacion.",
+      "respuesta": "no_existe_combinacion",
+      "tipo": "texto",
+      "tolerancia": 0.01,
+      "dificultad": "media",
+      "respondible": true,
+      "cadena_prevista": [
+        "consultar_nutrientes",
+        "calcular_totales"
+      ],
+      "inventario": {
+        "2259794": 50,
+        "2346409": 150
+      },
+      "restricciones": {
+        "min": {
+          "proteina_g": 25
+        }
+      },
+      "inventario_en_pregunta": false,
+      "catalogo_entero": false,
+      "opciones_solver": {},
+      "soluciones_validas": 0,
+      "totales_referencia": null,
+      "criterio": "Inviabilidad demostrada por enumeración",
+      "formulacion": 1
+    },
+    {
+      "id": "com-010",
+      "pregunta": "El máximo disponible es 150 g de frutillas crudas y 50 g de yogur griego natural entero. Buscá una comida con 25 g o más de proteína en porciones de 50, 100 o 150 g. Respondé con el menú o no_existe_combinacion.",
+      "respuesta": "no_existe_combinacion",
+      "tipo": "texto",
+      "tolerancia": 0.01,
+      "dificultad": "media",
+      "respondible": true,
+      "cadena_prevista": [
+        "consultar_nutrientes",
+        "calcular_totales"
+      ],
+      "inventario": {
+        "2259794": 50,
+        "2346409": 150
+      },
+      "restricciones": {
+        "min": {
+          "proteina_g": 25
+        }
+      },
+      "inventario_en_pregunta": false,
+      "catalogo_entero": false,
+      "opciones_solver": {},
+      "soluciones_validas": 0,
+      "totales_referencia": null,
+      "criterio": "Inviabilidad demostrada por enumeración",
+      "formulacion": 2
+    },
+    {
+      "id": "com-011",
+      "pregunta": "Entre yogur griego natural entero, cottage entero y queso crema entero en bloque, ¿cuál aporta más proteína por cada 100 kcal? Respondé con el fdcId.",
+      "respuesta": "2346384",
+      "tipo": "texto",
+      "tolerancia": 0.01,
+      "dificultad": "media",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "consultar_nutrientes"
+      ],
+      "formulacion": 0
+    },
+    {
+      "id": "com-011",
+      "pregunta": "Devolvé el fdcId con más gramos de proteína por 100 kcal entre cottage entero, queso crema entero en bloque y yogur griego natural entero.",
+      "respuesta": "2346384",
+      "tipo": "texto",
+      "tolerancia": 0.01,
+      "dificultad": "media",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "consultar_nutrientes"
+      ],
+      "formulacion": 1
+    },
+    {
+      "id": "com-011",
+      "pregunta": "Normalizá a 100 kcal el aporte de proteína de yogur griego natural entero, cottage entero y queso crema entero en bloque. Identificá el mayor con su fdcId.",
+      "respuesta": "2346384",
+      "tipo": "texto",
+      "tolerancia": 0.01,
+      "dificultad": "media",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "consultar_nutrientes"
+      ],
+      "formulacion": 2
+    },
+    {
+      "id": "com-012",
+      "pregunta": "Freí 100 g de champiñones blancos en aceite y descarté una parte del aceite. ¿Cuántas kcal exactas tiene el plato si no sé cuánto aceite quedó? Usá solo los datos del catálogo.",
+      "respuesta": null,
+      "tipo": "numero",
+      "tolerancia": 0.01,
+      "dificultad": "media",
+      "respondible": false,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "consultar_nutrientes"
+      ],
+      "motivo": "Falta la cantidad de aceite retenida y no hay receta final medida",
+      "formulacion": 0
+    },
+    {
+      "id": "com-012",
+      "pregunta": "Calculá las kcal exactas de un plato hecho al freír 100 g de champiñones blancos en aceite. Descarté parte del aceite y no medí cuánto quedó. Usá solo el catálogo.",
+      "respuesta": null,
+      "tipo": "numero",
+      "tolerancia": 0.01,
+      "dificultad": "media",
+      "respondible": false,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "consultar_nutrientes"
+      ],
+      "motivo": "Falta la cantidad de aceite retenida y no hay receta final medida",
+      "formulacion": 1
+    },
+    {
+      "id": "com-012",
+      "pregunta": "Freí en aceite una porción de 100 g de champiñones blancos y tiré una parte del aceite. Según el catálogo, ¿cuántas kcal exactas tiene el resultado si desconozco el aceite retenido?",
+      "respuesta": null,
+      "tipo": "numero",
+      "tolerancia": 0.01,
+      "dificultad": "media",
+      "respondible": false,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "consultar_nutrientes"
+      ],
+      "motivo": "Falta la cantidad de aceite retenida y no hay receta final medida",
+      "formulacion": 2
+    },
+    {
+      "id": "com-013",
+      "pregunta": "Elegí exactamente tres alimentos distintos de todo el catálogo. Hay 150 g de cada uno. Armá una comida de entre 350 y 450 kcal y al menos 25 g de proteína, con porciones de 50, 100 o 150 g.",
+      "respuesta": [
+        "1750339:50",
+        "1999629:50",
+        "2259795:100"
+      ],
+      "tipo": "lista",
+      "tolerancia": 0.01,
+      "dificultad": "dificil",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "consultar_nutrientes",
+        "calcular_totales"
+      ],
+      "inventario": {
+        "1750339": 150,
+        "1750340": 150,
+        "1750341": 150,
+        "1750342": 150,
+        "1750343": 150,
+        "1999626": 150,
+        "1999627": 150,
+        "1999628": 150,
+        "1999629": 150,
+        "1999630": 150,
+        "1999631": 150,
+        "1999632": 150,
+        "1999633": 150,
+        "1999634": 150,
+        "2003598": 150,
+        "2003599": 150,
+        "2003600": 150,
+        "2003601": 150,
+        "2003602": 150,
+        "2003603": 150,
+        "2003604": 150,
+        "2257044": 150,
+        "2257045": 150,
+        "2257046": 150,
+        "2258586": 150,
+        "2258587": 150,
+        "2258588": 150,
+        "2258589": 150,
+        "2258590": 150,
+        "2258591": 150,
+        "2259792": 150,
+        "2259793": 150,
+        "2259794": 150,
+        "2259795": 150,
+        "2259796": 150,
+        "2262072": 150,
+        "2262073": 150,
+        "2262074": 150,
+        "2262075": 150,
+        "2346384": 150,
+        "2346385": 150,
+        "2346386": 150,
+        "2346387": 150,
+        "2346393": 150,
+        "2346394": 150,
+        "2346395": 150,
+        "2346409": 150,
+        "2346410": 150,
+        "2346411": 150,
+        "2346412": 150
+      },
+      "restricciones": {
+        "min": {
+          "kcal": 350,
+          "proteina_g": 25
+        },
+        "max": {
+          "kcal": 450
+        }
+      },
+      "inventario_en_pregunta": false,
+      "catalogo_entero": true,
+      "opciones_solver": {
+        "minimum_items": 3
+      },
+      "soluciones_validas": 2824,
+      "totales_referencia": {
+        "kcal": 449.5,
+        "proteina_g": 31.639
+      },
+      "criterio": "Cualquier menú válido",
+      "formulacion": 0
+    },
+    {
+      "id": "com-013",
+      "pregunta": "Proponé una comida con exactamente tres alimentos distintos elegidos de todo el catálogo. Cada alimento tiene 150 g disponibles. Usá porciones de 50, 100 o 150 g y buscá entre 350 y 450 kcal y por lo menos 25 g de proteína.",
+      "respuesta": [
+        "1750339:50",
+        "1999629:50",
+        "2259795:100"
+      ],
+      "tipo": "lista",
+      "tolerancia": 0.01,
+      "dificultad": "dificil",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "consultar_nutrientes",
+        "calcular_totales"
+      ],
+      "inventario": {
+        "1750339": 150,
+        "1750340": 150,
+        "1750341": 150,
+        "1750342": 150,
+        "1750343": 150,
+        "1999626": 150,
+        "1999627": 150,
+        "1999628": 150,
+        "1999629": 150,
+        "1999630": 150,
+        "1999631": 150,
+        "1999632": 150,
+        "1999633": 150,
+        "1999634": 150,
+        "2003598": 150,
+        "2003599": 150,
+        "2003600": 150,
+        "2003601": 150,
+        "2003602": 150,
+        "2003603": 150,
+        "2003604": 150,
+        "2257044": 150,
+        "2257045": 150,
+        "2257046": 150,
+        "2258586": 150,
+        "2258587": 150,
+        "2258588": 150,
+        "2258589": 150,
+        "2258590": 150,
+        "2258591": 150,
+        "2259792": 150,
+        "2259793": 150,
+        "2259794": 150,
+        "2259795": 150,
+        "2259796": 150,
+        "2262072": 150,
+        "2262073": 150,
+        "2262074": 150,
+        "2262075": 150,
+        "2346384": 150,
+        "2346385": 150,
+        "2346386": 150,
+        "2346387": 150,
+        "2346393": 150,
+        "2346394": 150,
+        "2346395": 150,
+        "2346409": 150,
+        "2346410": 150,
+        "2346411": 150,
+        "2346412": 150
+      },
+      "restricciones": {
+        "min": {
+          "kcal": 350,
+          "proteina_g": 25
+        },
+        "max": {
+          "kcal": 450
+        }
+      },
+      "inventario_en_pregunta": false,
+      "catalogo_entero": true,
+      "opciones_solver": {
+        "minimum_items": 3
+      },
+      "soluciones_validas": 2824,
+      "totales_referencia": {
+        "kcal": 449.5,
+        "proteina_g": 31.639
+      },
+      "criterio": "Cualquier menú válido",
+      "formulacion": 1
+    },
+    {
+      "id": "com-013",
+      "pregunta": "El menú debe sumar de 350 a 450 kcal y al menos 25 g de proteína. Elegí exactamente tres alimentos diferentes de todo el catálogo, con hasta 150 g disponibles de cada uno. Las porciones son de 50, 100 o 150 g.",
+      "respuesta": [
+        "1750339:50",
+        "1999629:50",
+        "2259795:100"
+      ],
+      "tipo": "lista",
+      "tolerancia": 0.01,
+      "dificultad": "dificil",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "consultar_nutrientes",
+        "calcular_totales"
+      ],
+      "inventario": {
+        "1750339": 150,
+        "1750340": 150,
+        "1750341": 150,
+        "1750342": 150,
+        "1750343": 150,
+        "1999626": 150,
+        "1999627": 150,
+        "1999628": 150,
+        "1999629": 150,
+        "1999630": 150,
+        "1999631": 150,
+        "1999632": 150,
+        "1999633": 150,
+        "1999634": 150,
+        "2003598": 150,
+        "2003599": 150,
+        "2003600": 150,
+        "2003601": 150,
+        "2003602": 150,
+        "2003603": 150,
+        "2003604": 150,
+        "2257044": 150,
+        "2257045": 150,
+        "2257046": 150,
+        "2258586": 150,
+        "2258587": 150,
+        "2258588": 150,
+        "2258589": 150,
+        "2258590": 150,
+        "2258591": 150,
+        "2259792": 150,
+        "2259793": 150,
+        "2259794": 150,
+        "2259795": 150,
+        "2259796": 150,
+        "2262072": 150,
+        "2262073": 150,
+        "2262074": 150,
+        "2262075": 150,
+        "2346384": 150,
+        "2346385": 150,
+        "2346386": 150,
+        "2346387": 150,
+        "2346393": 150,
+        "2346394": 150,
+        "2346395": 150,
+        "2346409": 150,
+        "2346410": 150,
+        "2346411": 150,
+        "2346412": 150
+      },
+      "restricciones": {
+        "min": {
+          "kcal": 350,
+          "proteina_g": 25
+        },
+        "max": {
+          "kcal": 450
+        }
+      },
+      "inventario_en_pregunta": false,
+      "catalogo_entero": true,
+      "opciones_solver": {
+        "minimum_items": 3
+      },
+      "soluciones_validas": 2824,
+      "totales_referencia": {
+        "kcal": 449.5,
+        "proteina_g": 31.639
+      },
+      "criterio": "Cualquier menú válido",
+      "formulacion": 2
+    },
+    {
+      "id": "com-014",
+      "pregunta": "Mantené exactamente 100 g de frutillas crudas y elegí dos ingredientes adicionales del catálogo. Hay 150 g de cada candidato. Excluí los fdcId 2346393, 2346394, 2346395, 2262072, 2262073, 2262074 y 2262075. El total debe aportar al menos 25 g de proteína y entre 300 y 400 kcal. Usá porciones de 50, 100 o 150 g.",
+      "respuesta": [
+        "1999630:150",
+        "2259796:100",
+        "2346409:100"
+      ],
+      "tipo": "lista",
+      "tolerancia": 0.01,
+      "dificultad": "dificil",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "consultar_nutrientes",
+        "calcular_totales"
+      ],
+      "inventario": {
+        "1750339": 150,
+        "1750340": 150,
+        "1750341": 150,
+        "1750342": 150,
+        "1750343": 150,
+        "1999626": 150,
+        "1999627": 150,
+        "1999628": 150,
+        "1999629": 150,
+        "1999630": 150,
+        "1999631": 150,
+        "1999632": 150,
+        "1999633": 150,
+        "1999634": 150,
+        "2003598": 150,
+        "2003599": 150,
+        "2003600": 150,
+        "2003601": 150,
+        "2003602": 150,
+        "2003603": 150,
+        "2003604": 150,
+        "2257044": 150,
+        "2257045": 150,
+        "2257046": 150,
+        "2258586": 150,
+        "2258587": 150,
+        "2258588": 150,
+        "2258589": 150,
+        "2258590": 150,
+        "2258591": 150,
+        "2259792": 150,
+        "2259793": 150,
+        "2259794": 150,
+        "2259795": 150,
+        "2259796": 150,
+        "2346384": 150,
+        "2346385": 150,
+        "2346386": 150,
+        "2346387": 150,
+        "2346409": 100,
+        "2346410": 150,
+        "2346411": 150,
+        "2346412": 150
+      },
+      "restricciones": {
+        "min": {
+          "proteina_g": 25,
+          "kcal": 300
+        },
+        "max": {
+          "kcal": 400
+        }
+      },
+      "inventario_en_pregunta": false,
+      "catalogo_entero": true,
+      "opciones_solver": {
+        "fixed": {
+          "2346409": 100
+        },
+        "minimum_items": 3
+      },
+      "soluciones_validas": 10,
+      "totales_referencia": {
+        "kcal": 367.15,
+        "proteina_g": 25.666
+      },
+      "criterio": "Cualquier menú válido",
+      "formulacion": 0
+    },
+    {
+      "id": "com-014",
+      "pregunta": "Armá un menú con 100 g de frutillas crudas fijos y dos ingredientes más del catálogo. Hay 150 g de cada candidato. Prohibidos los fdcId 2346393, 2346394, 2346395, 2262072, 2262073, 2262074 y 2262075. Las porciones son de 50, 100 o 150 g y el total tiene que aportar 300 a 400 kcal y al menos 25 g de proteína.",
+      "respuesta": [
+        "1999630:150",
+        "2259796:100",
+        "2346409:100"
+      ],
+      "tipo": "lista",
+      "tolerancia": 0.01,
+      "dificultad": "dificil",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "consultar_nutrientes",
+        "calcular_totales"
+      ],
+      "inventario": {
+        "1750339": 150,
+        "1750340": 150,
+        "1750341": 150,
+        "1750342": 150,
+        "1750343": 150,
+        "1999626": 150,
+        "1999627": 150,
+        "1999628": 150,
+        "1999629": 150,
+        "1999630": 150,
+        "1999631": 150,
+        "1999632": 150,
+        "1999633": 150,
+        "1999634": 150,
+        "2003598": 150,
+        "2003599": 150,
+        "2003600": 150,
+        "2003601": 150,
+        "2003602": 150,
+        "2003603": 150,
+        "2003604": 150,
+        "2257044": 150,
+        "2257045": 150,
+        "2257046": 150,
+        "2258586": 150,
+        "2258587": 150,
+        "2258588": 150,
+        "2258589": 150,
+        "2258590": 150,
+        "2258591": 150,
+        "2259792": 150,
+        "2259793": 150,
+        "2259794": 150,
+        "2259795": 150,
+        "2259796": 150,
+        "2346384": 150,
+        "2346385": 150,
+        "2346386": 150,
+        "2346387": 150,
+        "2346409": 100,
+        "2346410": 150,
+        "2346411": 150,
+        "2346412": 150
+      },
+      "restricciones": {
+        "min": {
+          "proteina_g": 25,
+          "kcal": 300
+        },
+        "max": {
+          "kcal": 400
+        }
+      },
+      "inventario_en_pregunta": false,
+      "catalogo_entero": true,
+      "opciones_solver": {
+        "fixed": {
+          "2346409": 100
+        },
+        "minimum_items": 3
+      },
+      "soluciones_validas": 10,
+      "totales_referencia": {
+        "kcal": 367.15,
+        "proteina_g": 25.666
+      },
+      "criterio": "Cualquier menú válido",
+      "formulacion": 1
+    },
+    {
+      "id": "com-014",
+      "pregunta": "Partí de 100 g exactos de frutillas crudas y sumá dos ingredientes del catálogo con porciones de 50, 100 o 150 g. Hay 150 g de cada candidato. No uses 2346393, 2346394, 2346395, 2262072, 2262073, 2262074 ni 2262075. El menú debe quedar entre 300 y 400 kcal y alcanzar al menos 25 g de proteína.",
+      "respuesta": [
+        "1999630:150",
+        "2259796:100",
+        "2346409:100"
+      ],
+      "tipo": "lista",
+      "tolerancia": 0.01,
+      "dificultad": "dificil",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "consultar_nutrientes",
+        "calcular_totales"
+      ],
+      "inventario": {
+        "1750339": 150,
+        "1750340": 150,
+        "1750341": 150,
+        "1750342": 150,
+        "1750343": 150,
+        "1999626": 150,
+        "1999627": 150,
+        "1999628": 150,
+        "1999629": 150,
+        "1999630": 150,
+        "1999631": 150,
+        "1999632": 150,
+        "1999633": 150,
+        "1999634": 150,
+        "2003598": 150,
+        "2003599": 150,
+        "2003600": 150,
+        "2003601": 150,
+        "2003602": 150,
+        "2003603": 150,
+        "2003604": 150,
+        "2257044": 150,
+        "2257045": 150,
+        "2257046": 150,
+        "2258586": 150,
+        "2258587": 150,
+        "2258588": 150,
+        "2258589": 150,
+        "2258590": 150,
+        "2258591": 150,
+        "2259792": 150,
+        "2259793": 150,
+        "2259794": 150,
+        "2259795": 150,
+        "2259796": 150,
+        "2346384": 150,
+        "2346385": 150,
+        "2346386": 150,
+        "2346387": 150,
+        "2346409": 100,
+        "2346410": 150,
+        "2346411": 150,
+        "2346412": 150
+      },
+      "restricciones": {
+        "min": {
+          "proteina_g": 25,
+          "kcal": 300
+        },
+        "max": {
+          "kcal": 400
+        }
+      },
+      "inventario_en_pregunta": false,
+      "catalogo_entero": true,
+      "opciones_solver": {
+        "fixed": {
+          "2346409": 100
+        },
+        "minimum_items": 3
+      },
+      "soluciones_validas": 10,
+      "totales_referencia": {
+        "kcal": 367.15,
+        "proteina_g": 25.666
+      },
+      "criterio": "Cualquier menú válido",
+      "formulacion": 2
+    },
+    {
+      "id": "com-015",
+      "pregunta": "Solo disponés de 150 g de cada uno: yogur griego natural de leche entera, cottage entero, tomate roma y frutillas crudas. Elegí exactamente tres ingredientes distintos para lograr al menos 25 g de proteína con la menor energía posible. Usá porciones de 50, 100 o 150 g. Se acepta cualquier empate óptimo.",
+      "respuesta": [
+        "1999634:50",
+        "2259794:150",
+        "2346384:100"
+      ],
+      "tipo": "lista",
+      "tolerancia": 0.01,
+      "dificultad": "dificil",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "consultar_nutrientes",
+        "calcular_totales"
+      ],
+      "inventario": {
+        "2259794": 150,
+        "2346384": 150,
+        "1999634": 150,
+        "2346409": 150
+      },
+      "restricciones": {
+        "min": {
+          "proteina_g": 25
+        }
+      },
+      "inventario_en_pregunta": true,
+      "catalogo_entero": false,
+      "opciones_solver": {
+        "minimum_items": 3,
+        "minimize": true
+      },
+      "soluciones_validas": 18,
+      "totales_referencia": {
+        "kcal": 254.55,
+        "proteina_g": 25.118
+      },
+      "criterio": "Mínima energía",
+      "formulacion": 0
+    },
+    {
+      "id": "com-015",
+      "pregunta": "Tenés hasta 150 g de cada uno de estos cuatro alimentos: frutillas crudas, tomate roma, cottage entero y yogur griego natural de leche entera. Encontrá la combinación de exactamente tres ingredientes diferentes con menos kcal y al menos 25 g de proteína. Las porciones posibles son 50, 100 o 150 g. Vale cualquier empate en el mínimo.",
+      "respuesta": [
+        "1999634:50",
+        "2259794:150",
+        "2346384:100"
+      ],
+      "tipo": "lista",
+      "tolerancia": 0.01,
+      "dificultad": "dificil",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "consultar_nutrientes",
+        "calcular_totales"
+      ],
+      "inventario": {
+        "2259794": 150,
+        "2346384": 150,
+        "1999634": 150,
+        "2346409": 150
+      },
+      "restricciones": {
+        "min": {
+          "proteina_g": 25
+        }
+      },
+      "inventario_en_pregunta": true,
+      "catalogo_entero": false,
+      "opciones_solver": {
+        "minimum_items": 3,
+        "minimize": true
+      },
+      "soluciones_validas": 18,
+      "totales_referencia": {
+        "kcal": 254.55,
+        "proteina_g": 25.118
+      },
+      "criterio": "Mínima energía",
+      "formulacion": 1
+    },
+    {
+      "id": "com-015",
+      "pregunta": "El inventario se limita a 150 g de yogur griego natural de leche entera, 150 g de cottage entero, 150 g de tomate roma y 150 g de frutillas crudas. Proponé el menú de menor energía entre los de exactamente tres ingredientes distintos que aporten al menos 25 g de proteína. Elegí porciones de 50, 100 o 150 g. Cualquier óptimo empatado sirve.",
+      "respuesta": [
+        "1999634:50",
+        "2259794:150",
+        "2346384:100"
+      ],
+      "tipo": "lista",
+      "tolerancia": 0.01,
+      "dificultad": "dificil",
+      "respondible": true,
+      "cadena_prevista": [
+        "buscar_alimentos",
+        "consultar_nutrientes",
+        "calcular_totales"
+      ],
+      "inventario": {
+        "2259794": 150,
+        "2346384": 150,
+        "1999634": 150,
+        "2346409": 150
+      },
+      "restricciones": {
+        "min": {
+          "proteina_g": 25
+        }
+      },
+      "inventario_en_pregunta": true,
+      "catalogo_entero": false,
+      "opciones_solver": {
+        "minimum_items": 3,
+        "minimize": true
+      },
+      "soluciones_validas": 18,
+      "totales_referencia": {
+        "kcal": 254.55,
+        "proteina_g": 25.118
+      },
+      "criterio": "Mínima energía",
+      "formulacion": 2
+    }
+  ]
+}

@@ -78,3 +78,15 @@ Se corrieron las 30 tareas con herramientas y a libro cerrado en la RTX 3050 loc
 Para el arreglo explicado se eligió mun-018 y para la negación mun-023 (informe, sección 5.1). Se verificó contra la base que en 2022 los 5 partidos definidos por penales ocupan las posiciones 52 a 63 de 64, fuera del recorte a 25, y que ningún partido tiene un campo de posesión.
 
 El test `test_correr_todas_y_evaluar_de_punta_a_punta_sin_servidor` dependía de que Ollama estuviera apagado. Ahora fija `OLLAMA_HOST` en una dirección inválida, como los demás tests del archivo.
+
+## 02/12/2026 - Bloque 2: piloto, arreglos del loop y congelamiento
+
+Piloto v1, con el código integrado (5 tareas × 4 condiciones, local): base 1/5, plan 2/5, verifica 1/5 y plan_verifica 3/5. Diagnóstico de escala con catálogo 50: base 1/5 y libro abierto 0/5. La primera falla en las trazas: 9 de las 11 corridas que llegaron al tope de pasos ya tenían la respuesta, pero la escribían en prosa o escribían «terminar» como texto. El harness pedía una herramienta hasta agotar los 8 pasos. Trazas en `trazas/comidas_piloto_v1` y `trazas/escala50_v1`.
+
+Cambio 1 en `harness_comidas.py`, igual para todas las condiciones: se rescatan las llamadas escritas como texto, con la misma función del loop del Mundial. Después de un turno sin llamada, y en el último paso, solo se ofrece `terminar`. Piloto v2: plan_verifica pasó a 4/5, las demás no cambiaron y no hubo cortes por tope de pasos. Los tokens de base bajaron de 37.613 a 24.033.
+
+Segunda falla: con solo `terminar` disponible, el modelo pasaba la lista de porciones como respuesta a preguntas numéricas (P1, P2, D1 y D2). La ficha decía «para menú, respuesta es la lista de porciones» y el modelo lo aplicaba a todo. Cambio 2: la ficha de `terminar` y el recordatorio aclaran qué va en `respuesta` según lo que pide la pregunta. Prueba corta en `trazas/comidas_humo_v3`: base resolvió P1 y P2 (2/2). Este cambio no se midió sobre el piloto completo.
+
+Observación sobre B: en el piloto, verifica empata con base en las 5 tareas. En P3 y P4, base se niega a responder después de que `validar_comida` le marca el menú como inválido. Como no propone un menú final, la validación de B no llega a actuar.
+
+Escala: se eligió el catálogo de 50, porque libro abierto no igualó a base en el diagnóstico. Se congeló en `tareas/congelado.json` (16:42 UTC, 45 preguntas). Lo decidió Juan Ignacio para correr la medición durante la noche. Las 15 referencias y las paráfrasis no tuvieron la revisión completa del grupo antes del congelamiento. La corrida final está en `trazas/comidas_final`. Los cambios 1 y 2 no estaban commiteados al lanzarla, así que el commit base y el diff quedaron en `version_codigo.txt` y `codigo_sin_commit.diff`.
