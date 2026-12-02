@@ -70,3 +70,11 @@ El notebook exporta las rutas del repo y verifica la ejecución en T4 antes de m
 
 Se importó el Bloque 1 desde `0632583` y se conservó el [registro original](registros_desarrollo/mundial_2026-11-23.md) con las trazas y CSV locales. El Bloque 2 mantiene el loop instrumentado de LangChain en `harness_comidas.py`. El cambio de nombre evita que el paquete `harness/` del Mundial oculte el módulo de comidas. Para las corridas nuevas del Mundial se mantuvo la apertura de SQLite por consulta, segura para la ejecución de herramientas en distintos hilos.
 Las trazas nuevas incluyen el contenido devuelto por cada herramienta y los errores del servidor. El loop ignora salidas parciales de Ollama y aplica el tope de tokens antes de aceptar una respuesta. Las trazas locales históricas se conservaron byte por byte.
+
+## 02/12/2026 - Corrida local del Mundial con el código integrado
+
+Se corrieron las 30 tareas con herramientas y a libro cerrado en la RTX 3050 local, con qwen3:8b y Ollama 0.40.17. Con herramientas: 27/30 y 3 de 4 imposibles negadas. A libro cerrado: 5/30. Las carpetas `trazas/mundial_local` y `trazas/mundial_cerrado_local` se separan de `trazas/mundial`, reservada para Colab T4. Siguen fallando mun-016, mun-022 y mun-030, igual que en v2. mun-012 y mun-013, que en v2 inventaban, ahora se niegan.
+
+Para el arreglo explicado se eligió mun-018 y para la negación mun-023 (informe, sección 5.1). Se verificó contra la base que en 2022 los 5 partidos definidos por penales ocupan las posiciones 52 a 63 de 64, fuera del recorte a 25, y que ningún partido tiene un campo de posesión.
+
+El test `test_correr_todas_y_evaluar_de_punta_a_punta_sin_servidor` dependía de que Ollama estuviera apagado. Ahora fija `OLLAMA_HOST` en una dirección inválida, como los demás tests del archivo.
