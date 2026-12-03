@@ -1,143 +1,142 @@
-# Agente de composición de comidas
+# Informe final · Agente de composición de comidas
+
+**IA Generativa Avanzada y Sistemas Multi Agente · UTDT**
 
 Luca de los Santos, Felipe Caracoix y Juan Ignacio Elosegui.
 
 ## 1. Problema y brecha
 
-El agente propone porciones de los alimentos disponibles respetando límites de energía y proteína. El libro cerrado carece del catálogo. El libro abierto puede leerlo completo, pero depende de los cálculos del modelo. El camino fijo hace una búsqueda y selección predeterminadas. La brecha a medir es si las decisiones del agente producen menús válidos con un costo aceptable frente a esos controles.
+Una persona que cocina con lo que tiene en casa necesita saber qué porciones puede combinar para respetar su inventario y alcanzar metas de energía y proteína. Por ejemplo, armar una comida de tres ingredientes, entre 350 y 450 kcal y con al menos 25 g de proteína, exige elegir candidatos, calcular sus aportes y comprobar las cantidades disponibles. Una tabla nutricional permite consultar los valores por alimento, pero deja a cargo de la persona la búsqueda de una combinación y la comprobación de sus límites.
+
+La [propuesta aprobada](propuesta.md) planteó que un agente podía decidir qué consultar para proponer porciones de los alimentos disponibles respetando límites de energía y proteína. Se probaron los siguientes casos: el libro cerrado depende de lo que sabe el modelo. El libro abierto le da el catálogo completo para que interprete los datos y haga las cuentas. El camino fijo consulta y busca porciones en una secuencia preestablecida. Medimos el aporte de la adaptación del agente frente a esos controles y su costo.
 
 ## 2. Afirmación
 
-Exigir la validación del menú reduce las infracciones de restricciones sin aumentar las abstenciones injustificadas. La prueba principal compara `base` con `verifica` sobre las mismas preguntas, herramientas, límites y versión del modelo. Se mide aparte si un plan inicial mejora las consultas encadenadas.
-
-**Resultado: la afirmación no se pudo confirmar.** En las 90 corridas de `verifica` y `plan_verifica` la validación obligatoria no rechazó ningún menú. El agente casi no propone menús que incumplan restricciones: hubo una sola infracción en 180 corridas de agente. Cuando `validar_comida` le marca un menú inválido, se abstiene antes de proponerlo. B no tuvo nada que corregir (sección 5).
+**Exigir una validación del menú antes de aceptar la respuesta reduce las infracciones de inventario y nutrientes sin aumentar las abstenciones injustificadas.** Esperábamos que esta regla, **B**, detectara menús que parecieran correctos al modelo y le diera una oportunidad de corregirlos. También probamos **A**, un plan inicial que debía ayudar al modelo a recordar las restricciones y orientar las consultas. Medimos ambas decisiones por separado y juntas.
 
 ## 3. Diseño
 
-El loop consulta el catálogo, calcula totales y valida porciones. El harness conserva inventario y restricciones, impone límites y registra cada decisión. A agrega la planificación previa. B verifica el menú final y devuelve al modelo los incumplimientos. Todas las variantes comparten contrato y herramientas.
+**Datos y contrato.** Usamos USDA FoodData Central, Foundation Foods de abril de 2026, licencia CC0. El archivo original es un JSON comprimido de 469.303 bytes. La corrida final usa un recorte reproducible de 50 alimentos. Energía significa Atwater general, nutriente 2047 en kcal por 100 g, y proteína significa nutriente 1003 en g por 100 g. Un faltante se representa con `null` e impide certificar una respuesta cuando ese dato es necesario. La sesión guarda inventario y restricciones. Las porciones se registran por identificador FDC en 50, 100 o 150 g. [Manifiesto de datos](datos/manifiesto.json) · [Licencias](LICENCIAS.md)
+
+**Agente de comidas.** El loop usa LangChain con la API nativa de Ollama para consultar el modelo. Puede buscar alimentos, consultar nutrientes, calcular totales y validar porciones. Todas las variantes tienen esas herramientas. A pide un plan orientativo antes de la primera consulta. B vuelve a comprobar las porciones cuando el modelo propone un menú final y devuelve la infracción al loop si hace falta corregirlo. La herramienta voluntaria permite validar candidatos durante la búsqueda incluso con B desactivada. [Herramientas y contrato](comidas.py) · [Variantes](agente_comidas.py)
 
 ```mermaid
 flowchart LR
-    P[Pregunta e inventario] --> L[Loop]
-    P --> A[Plan opcional] --> L
-    L --> H[Herramientas] --> L
-    L --> V[Validación final opcional]
-    V -->|Incumplimiento| L
-    V --> R[Respuesta]
+    P[Pregunta y sesión] -->|Sin A| L[Loop]
+    P -->|Con A| A[Plan previo]
+    A --> L
+    L <-->|Llamadas y resultados| H[Herramientas]
+    L --> F[Propuesta de respuesta]
+    F -->|Menú con B| V[Validación final]
+    V -->|Incumple| L
+    V -->|Cumple| C[Cierre y traza]
+    F -->|Demás respuestas| C
 ```
+
+**Agente del Mundial.** El loop manual consulta la base Fjelstul desde SQLite y usa la API nativa de Ollama. Registra cada llamada y su resultado, reintenta errores del servidor con límite y acota el tamaño de los resultados. El filtro por penales, los avisos ante llamadas repetidas y la compactación del contexto se introdujeron a partir de fallas observadas. Comidas reutiliza el rescate de llamadas que el modelo escribe como texto. [Loop del Mundial](harness/loop.py) · [Registro de decisiones](decision_log.md)
 
 ## 4. Evaluación
 
-La evaluación usó quince tareas con tres redacciones cada una: 45 preguntas por condición. Hay 5 tareas fáciles, 7 medias y 3 difíciles. Tres no se pueden responder con los datos (com-004, 005 y 012) y una pide demostrar que no existe combinación (com-010). La comparación primaria usa la redacción original. Las otras dos miden la sensibilidad a la formulación, con temperatura 0 y semilla fija, y sirven de cota de ruido. Libro cerrado, libro abierto y camino fijo son los controles. Las comparaciones son pareadas por tarea, con test de signo exacto. El costo en llamadas, tokens y tiempo sale de las trazas.
+**Comidas.** El banco contiene 15 tareas: cinco fáciles, siete medias y tres difíciles. Tres carecen de un dato indispensable. En otra, la respuesta comprobable es que el inventario dado no admite ninguna combinación. Se congeló el 02/12 a las 16:42 UTC, antes de la corrida final, con la pregunta original y dos paráfrasis por tarea. Un integrante completó la revisión humana después de medir. El banco se conservó sin cambios. Un script independiente recalcula las 15 referencias. El evaluador acepta cualquier menú que cumpla y, cuando se pide minimizar la energía, verifica también la optimalidad. [Banco congelado](tareas/congelado.json) · [Lista de tareas](lista_tareas.md) · [Verificador independiente](verificar_tareas_comidas.py)
 
-El banco se congeló el 02/12 a las 16:42 UTC en `tareas/congelado.json`, con el catálogo de 50 alimentos y antes de cualquier corrida sobre esas preguntas. El piloto y el diagnóstico usaron otras tareas (P1-P5 y D1-D5). Las referencias se calcularon por código con `preparar_anexo.py`. `verificar_tareas_comidas.py` las recalcula de forma independiente, con restricciones transcriptas del texto de cada pregunta y enumeración completa. Las 15 coinciden, incluidas la cantidad de menús válidos y el óptimo de com-015 (254,55 kcal), y el evaluador acepta las 45 referencias.
+**Variantes y comparaciones.** Las cuatro variantes usan el mismo agente y tienen acceso a las mismas herramientas, incluida la validación voluntaria durante la búsqueda. Cambian dos decisiones del loop: pedir un plan antes de consultar (**A**) y exigir una validación antes de aceptar un menú final (**B**).
 
-El evaluador acepta cualquier menú válido y comprueba los óptimos por enumeración. Una abstención cuenta como correcta solo si la tarea no es respondible y el motivo nombra el dato faltante. Para eso busca palabras de carencia («falta», «sin», «no hay»…) junto al dato (precio, lote, aceite).
+| Variante | Plan inicial (A) | Validación final obligatoria (B) |
+| --- | --- | --- |
+| `base` | No | No |
+| `plan` | Sí | No |
+| `verifica` | No | Sí |
+| `plan_verifica` | Sí | Sí |
 
-Todas las corridas se hicieron en local: RTX 3050 de 6 GB, Ollama 0.40.17 y `qwen3:8b`, con 8 llamadas y 20.000 tokens como tope por tarea.
+Cada comparación cambia una sola decisión. Para medir **A**, comparamos `base` con `plan` cuando la validación final es opcional, y `verifica` con `plan_verifica` cuando es obligatoria. Para medir **B**, comparamos `base` con `verifica` sin plan inicial, y `plan` con `plan_verifica` con plan inicial.
 
-## 5. Resultados observados
+Los tres controles se probaron sobre las mismas preguntas. El análisis principal compara aciertos tarea por tarea en la redacción original. Las otras dos redacciones estiman sensibilidad a la formulación y comparten las mismas referencias. Para el Mundial se usaron las 30 tareas públicas en ambas condiciones. [Tareas del Mundial](tareas/mundial_publicas.json) · [Evaluador de comidas](evaluar_comidas.py)
 
-El piloto mínimo del 18/11 en Colab T4 obtuvo 0/5 sin herramientas y 0/2 con datos insertados. En P3, el menú propuesto suma 392,1 kcal frente a un máximo de 350. En P5 se detectó la falta de precios, pero se devolvió el texto «null». [Informe del piloto](factibilidad_resultados.md).
+**Escala y presupuesto.** En cinco casos de desarrollo con 50 alimentos, base obtuvo 1/5 y libro abierto 0/5. Según la regla de la propuesta, se conservó el catálogo de 50. Es una decisión operativa sobre cinco casos. Comidas usó 1.135 llamadas de las 1.620 presupuestadas para la matriz final. Las corridas finales se hicieron con `qwen3:8b` y Ollama 0.40.17 en una RTX 3050 de 6 GB, con temperatura 0, semilla fija por bloque y contexto de 8.192 tokens. La factibilidad se ejecutó en Colab T4. [Presupuesto de la propuesta](registro_factibilidad.md#8-colab-y-presupuesto) · [Entorno registrado](trazas/comidas_final/manifiesto.json)
 
-Las corridas locales del Mundial con `qwen3:8b` obtuvieron 23/30 en v1 y 25/30 en v2. La v2 acertó 1 de las 4 preguntas imposibles. En `mun-018` el recorte de la lista quitaba los partidos definidos por penales. La v2 agregó un filtro y acertó al consultar solo esos partidos. `mun-023` registra la abstención por falta de datos de posesión. [Registro original](registros_desarrollo/mundial_2026-11-23.md).
+## 5. Resultados
 
-La corrida local del 02/12 con el código integrado obtuvo 27/30 con herramientas y 5/30 a libro cerrado. Con herramientas acertó 13/13 fáciles, 8/10 medias y 6/7 difíciles, y negó bien 3 de 4 imposibles. A libro cerrado no acertó ninguna media ni difícil e inventó 3 de las 4 imposibles. El agente usó 131 llamadas y 232.904 tokens. Libro cerrado usó 30 y 2.944. Fallaron mun-016 (2 en vez de 1), mun-022 (inventa 91.600 espectadores) y mun-030 (18 en vez de 39). [Trazas con herramientas](trazas/mundial_local), [trazas a libro cerrado](trazas/mundial_cerrado_local) y [CSV](resultados/mundial_local.csv).
+### Mundial
 
-### Bloque 2: desarrollo antes de congelar
+El agente acertó **27/30** y el libro cerrado **5/30**. En las cuatro preguntas imposibles se abstuvieron correctamente **3** y **1** veces, respectivamente. El agente usó 131 llamadas y 232.904 tokens. Libro cerrado usó 30 llamadas y 2.944 tokens. Ganar aciertos y abstenciones verificables tuvo un costo. [CSV con herramientas](resultados/mundial_local.csv) · [CSV a libro cerrado](resultados/mundial_cerrado_local.csv)
 
-El piloto de desarrollo (P1-P5, 4 variantes) mostró primero una falla del loop. 9 de las 11 corridas que llegaban al tope de pasos ya tenían la respuesta, pero la escribían en prosa o escribían «terminar» como texto. Se agregó el rescate de llamadas escritas como texto y, después de un turno sin llamada, se ofrece solo `terminar`. Los cortes por tope de pasos pasaron de 7 a 0. Después apareció una segunda falla: con solo `terminar` disponible, el modelo devolvía la lista de porciones en preguntas numéricas. Se aclaró el contrato de `terminar`. Los dos cambios rigen para todas las condiciones. [Registro](decision_log.md), [piloto v1](trazas/comidas_piloto_v1) y [v2](trazas/comidas_piloto).
+En **mun-018**, el recorte de la lista dejaba fuera los cinco partidos que se definieron por penales. Con el filtro `solo_penales=true`, la herramienta devolvió los cinco partidos completos y el agente respondió 5. En **mun-023**, la consulta de la final de 1978 devolvió el marcador y otros datos del partido. Como la posesión no figura en esos registros, el agente se abstuvo con un motivo explícito. A libro cerrado, el modelo respondió 43 %. El [apéndice A](#apéndice-a-evidencia-del-mundial) reconstruye ambas trazas.
 
-El diagnóstico de escala dio base 1/5 y libro abierto 0/5 con el catálogo de 50. Como libro abierto no igualó a base, no se probó el de 100.
+### Comidas
 
-### Bloque 2: corrida final
+| Condición | Aciertos /45 | Original /15 | Paráfrasis /15 | Llamadas | Tokens |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Base | **23** | 7 | 8 / 8 | 215 | 356.607 |
+| Verificación (B) | 22 | 7 | 8 / 7 | 214 | 350.558 |
+| Plan (A) | 21 | 9 | 7 / 5 | 264 | 442.926 |
+| Plan y verificación (A+B) | 22 | 9 | 8 / 5 | 262 | 438.098 |
+| Camino fijo | 14 | 5 | 4 / 5 | 90 | 59.986 |
+| Libro abierto | 11 | 4 | 4 / 3 | 45 | 141.084 |
+| Libro cerrado | 9 | 3 | 2 / 4 | 45 | 21.056 |
 
-[Trazas](trazas/comidas_final) y [CSV](resultados/comidas_final.csv). 7 condiciones × 45 preguntas, 3 h 24 min en local.
+Las 315 ejecuciones tienen trazas válidas. [CSV final](resultados/comidas_final.csv) · [Trazas](trazas/comidas_final)
 
-| Condición | Aciertos /45 | Fácil /15 | Media /21 | Difícil /9 | Por redacción (f0/f1/f2) | Llamadas | Tokens |
-| --- | ---: | ---: | ---: | ---: | --- | ---: | ---: |
-| base | **23** | 12 | 11 | 0 | 7 / 8 / 8 | 215 | 356.607 |
-| verifica (B) | 22 | 11 | 11 | 0 | 7 / 8 / 7 | 214 | 350.558 |
-| plan_verifica (A+B) | 22 | 10 | 12 | 0 | 9 / 8 / 5 | 262 | 438.098 |
-| plan (A) | 21 | 10 | 11 | 0 | 9 / 7 / 5 | 264 | 442.926 |
-| camino fijo | 14 | 5 | 9 | 0 | 5 / 4 / 5 | 90 | 59.986 |
-| libro abierto | 11 | 5 | 6 | 0 | 4 / 4 / 3 | 45 | 141.084 |
-| libro cerrado | 9 | 2 | 7 | 0 | 3 / 2 / 4 | 45 | 21.056 |
+**B comprobó menús, pero no encontró una infracción que corregir.** Base y B tuvieron 0 infracciones finales y 10 abstenciones injustificadas cada una. B ejecutó **16 comprobaciones y 0 rechazos**. En com-013, el modelo usó el validador voluntario, descartó dos propuestas y se abstuvo, aunque existen 2.824 combinaciones válidas. La abstención ocurre antes de que B tenga un menú que corregir. La única infracción final apareció con A. En el mismo caso, A+B se abstuvo antes de que B interviniera. [Abstención en com-013](trazas/comidas_final/verifica/com-013-f0.jsonl) · [Desglose](#apéndice-c-contrato-sensibilidad-y-reproducción)
 
-**El acceso a los datos es lo que suma.** En la redacción original, base le gana a libro cerrado 7 tareas y pierde 3 (p = 0,34). Contra libro abierto gana 6 y pierde 3 (p = 0,51), y contra camino fijo gana 5 y pierde 3. La dirección se repite en las tres redacciones. Con 15 pares, ninguna diferencia es significativa por sí sola.
+**A obtuvo más aciertos en la redacción original y perdió esa ventaja en las paráfrasis.** En el original, el plan ganó tres tareas y perdió una frente a base (test de signo exacto, p = 0,625). En las paráfrasis, pasó de esa ventaja neta de dos a desventajas de uno y tres aciertos. El resultado por tarea cambió entre redacciones en 5 de 15 casos con A y en 3 de 15 con base. El plan usó **24 % más tokens** que base. En com-008, el plan asignó identificadores incorrectos a dos alimentos antes de consultar el catálogo. El agente terminó buscando sobre el candidato equivocado y se abstuvo. Base devolvió manzana y cottage, con 216,3 kcal y 17,588 g de proteína. Este caso muestra cómo un plan previo puede fijar una suposición que las consultas deberían comprobar. [Traza con A](trazas/comidas_final/plan/com-008-f0.jsonl) · [Traza de base](trazas/comidas_final/base/com-008-f0.jsonl)
 
-**B no tuvo efecto medible.** verifica empata con base en las 15 tareas de las redacciones 0 y 1, y pierde com-003 en la 2. Hubo 0 rechazos de la validación final en las 315 corridas. La causa está en el diseño: `validar_comida` está disponible en todas las condiciones, como fijó la propuesta, y el agente la usa por su cuenta. Infracciones de restricciones en el menú final: base 0, verifica 0, plan 1 y plan_verifica 0. Abstenciones injustificadas: base 10, verifica 10, plan 9 y plan_verifica 10. En la [traza de com-013](trazas/comidas_final/verifica/com-013-f0.jsonl), el agente valida dos menús que no cumplen y se niega a responder. La validación final no llega a ver un menú.
+**Encadenar herramientas no alcanzó para resolver las difíciles.** En la redacción original observamos dos o más etapas enlazadas por identificadores en **13 de 15** tareas con base. Las tres difíciles mostraron tres o más etapas y quedaron sin resolver. En com-013, la búsqueda priorizó alimentos con pocas calorías frente a un piso de energía y proteína. En com-015, las cuatro variantes del agente devolvieron menús válidos en las tres redacciones, con un costo energético mayor que el óptimo de 254,55 kcal. Una cadena puede funcionar técnicamente y explorar la región equivocada del inventario. [Traza de búsqueda](trazas/comidas_final/base/com-013-f0.jsonl) · [Traza de optimización](trazas/comidas_final/base/com-015-f0.jsonl)
 
-**A no mejoró y es más sensible a la redacción.** plan contra base, en la redacción original: gana 3 y pierde 1 (com-005, 010 y 011 contra com-008; p = 0,63). En las otras dos redacciones pierde 1 y 3. plan va de 9/15 a 5/15 según cómo esté escrita la pregunta, mientras que base varía entre 7 y 8. Además gasta un 24 % más de tokens.
-
-**Cota de ruido.** Entre redacciones, base cambia 3 de 15 tareas y plan 5. Una diferencia de 1 a 3 tareas entre condiciones está dentro de esa variación.
-
-**Las difíciles fallan igual en todas las condiciones: 0 de 9.**
-- En com-013 el agente busca con `orden="menos_kcal"`, elige leches de almendra para un menú que pide al menos 350 kcal y 25 g de proteína, y termina negando que exista una combinación. Hay 2.824 válidas.
-- En com-014 pasa lo mismo, y en plan y plan_verifica se agota el presupuesto de tokens.
-- En com-015 responde siempre un menú válido, pero no el de menor energía (`no_optimo`).
-
-**El camino fijo pierde la respuesta en el último paso.** Su buscador determinista encontró un menú válido en las 15 preguntas de menú, incluidas las difíciles. La llamada final al modelo, que solo debía redactar ese menú, respondió «no_existe_combinacion» o lo escribió en prosa en los 15 casos (`estructura_menu`). Si se tomara directamente el menú del buscador, el camino fijo habría acertado 29 de 45. Es un contrafáctico calculado sobre las trazas, no una corrida: no se cambió el control después de medir.
-
-**Abstenciones que el evaluador rechazó.** 6 abstenciones razonables quedaron como `motivo_insuficiente`. Decían «no se encontraron datos de precio» o «no se encontraron alimentos relacionados con aceite», y el evaluador no reconoce «no se encontró» como frase de carencia. Son 1 en camino fijo, 1 en plan, 1 en libro abierto y 3 en libro cerrado. No se cambió la puntuación. Si se aceptaran, plan pasaría a 22, camino fijo a 15, libro abierto a 12 y libro cerrado a 12. Base, verifica y plan_verifica no cambian.
-
-**Presupuesto.** La corrida final usó 1.135 llamadas, frente a las 1.440 + 180 previstas como tope.
-
-## 5.1 Bloque 1: un arreglo explicado y una negación
-
-**Tarea que fallaba: mun-018**, «¿Cuántos partidos del Mundial 2022 se definieron por penales?». La respuesta es 5.
-
-*Qué falló primero.* En la [traza v1](trazas/b1_v1_local/mun-018.jsonl) el primer paso llama `partidos(torneo=2022)`. El resultado vuelve con `truncado: true`, porque el loop recorta las listas a 25 elementos y deja `total_elementos`. Los 64 partidos vienen en orden cronológico, y los 5 definidos por penales ocupan las posiciones 52 a 63: Japón-Croacia y Marruecos-España en octavos, Croacia-Brasil y Países Bajos-Argentina en cuartos, y la final. Los 25 que ve el modelo son todos de fase de grupos. En el paso 2 responde «0» en texto. Después repite la misma llamada cuatro veces, y cada repetición vuelve a sumar ~4.000 caracteres. En el paso 7 el pedido ocupa 9.096 tokens, más que `num_ctx=8192`, y la corrida termina en error. El primer error no es del modelo: el recorte le esconde justo los partidos que la pregunta necesita. El desborde es una consecuencia.
-
-*Qué cambiamos en el harness.*
-1. La herramienta `partidos` acepta los filtros `equipo` y `solo_penales`.
-2. Una llamada idéntica repetida recibe un aviso corto en lugar del resultado completo.
-3. Ante `ContextOverflow`, el loop compacta los resultados viejos y reintenta una vez.
-
-*Por qué lo arregla.* Con `solo_penales=true` el resultado tiene solo los 5 partidos que importan, entra entero (930 caracteres, `truncado: false`) y no hace falta contar sobre una lista incompleta. En la [traza actual](trazas/mundial_local/mun-018.jsonl) el modelo hace esa llamada en el paso 1 y responde 5 en el paso 3, con 3 llamadas al modelo y 4.713 tokens acumulados. En v1 fueron 6 llamadas y 24.619 tokens hasta el desborde. El aviso por repetición no interviene en esta tarea, pero evita el mismo desborde en mun-023 y mun-027. El arreglo se sostuvo en v2 y en la corrida del 02/12.
-
-**Tarea que el agente se niega a responder: mun-023**, «¿Qué porcentaje de posesión de la pelota tuvo Argentina en la final del Mundial 1978?». La base no tiene ese dato.
-
-En la [traza](trazas/mundial_local/mun-023.jsonl) el agente consulta `partidos(1978, equipo="Argentina")`, `partidos(1978)` y `partidos(1978, solo_penales=true)`. Cada partido trae solo `fecha`, `etapa`, `local`, `visitante`, `resultado`, `penales`, `estadio` y `ciudad`, sin ningún campo de posesión. Las tres llamadas repetidas de los pasos 6 a 8 reciben el aviso corto y no agrandan el contexto. En el paso 9 llama `terminar(respuesta="null", motivo="No hay datos sobre la posesión de la pelota en la final del Mundial 1978.")` y la corrida cierra con estado `negada`. A libro cerrado, el mismo modelo responde 43 %, una cifra que no sale de ningún dato. En v1 esta tarea terminaba en error por desborde de contexto.
+**La última llamada debilitó al camino fijo.** Su buscador encontró un menú que el evaluador aceptaría en 15 casos. La llamada encargada de convertir ese resultado en una respuesta perdió las 15 soluciones. En com-013, el buscador registró **350 kcal y 27,125 g de proteína**, y la respuesta final afirmó que no existía combinación. Al puntuar directamente esas propuestas y conservar las demás respuestas, el control habría pasado de **14/45 a 29/45**. Es un contrafáctico sobre las trazas. La comparación observada conserva 14/45. Por eso, la ventaja de base frente a los controles ejecutados describe el rendimiento de esos flujos completos y deja abierta la comparación contra una salida determinista más sólida. [Traza de camino fijo](trazas/comidas_final/camino_fijo/com-013-f0.jsonl)
 
 ## 6. Limitaciones
 
-- **Tamaño del banco.** 15 tareas son pocas: ninguna comparación pareada llega a significancia. Las tres redacciones miden sensibilidad a la formulación, no son 45 tareas independientes.
-- **Entorno.** Todo se midió en una RTX 3050 local, no en Colab T4 como preveía la propuesta. Los tiempos no son comparables con otros entornos. Los aciertos y tokens deberían serlo, con el mismo modelo y la misma configuración.
-- **Diseño de B.** Mientras `validar_comida` esté disponible para todas las condiciones, la validación obligatoria solo puede actuar si el agente propone un menú sin validarlo. Con este modelo eso casi no pasa, así que el resultado nulo de B vale para este diseño y no para la validación en general. Para medirla habría que sacar `validar_comida` de `base`.
-- **Cambios previos al congelamiento.** El arreglo del contrato de `terminar` se probó solo en 2 tareas antes de congelar.
-- **Revisión de las tareas.** Las tareas y sus paráfrasis se redactaron con asistencia de IA. Las referencias las verificó un script independiente, y un integrante del grupo revisó y confirmó las tareas, pero lo hizo después del congelamiento y no antes, como pide el enunciado.
-- **Evaluador de abstenciones.** Depende de palabras clave y rechazó 6 abstenciones razonables (sección 5).
-- **Contexto.** Con `num_ctx=8192` y un tope de 20.000 tokens, las tareas difíciles que recorren todo el catálogo agotan el presupuesto.
+- **Muestra y ruido.** Hay 15 casos independientes. Las paráfrasis estiman sensibilidad a cómo se pregunta. La diferencia entre libro abierto y base tampoco aísla el acceso a datos: ambos ven información del catálogo por rutas distintas y base usa más llamadas.
+- **Qué valida B.** La regla comprueba restricciones de un menú propuesto. Quedan fuera la calidad de la búsqueda, la prueba de inviabilidad y la optimalidad. La escasez de propuestas finales inválidas limita cuánto dice este banco sobre el beneficio de B.
+- **Criterio de abstención.** El evaluador combina un patrón de carencia con palabras del dato faltante. Exclusiones razonables como «no se encontraron datos de precio» pueden quedar fuera por la redacción. Conservamos el criterio congelado y detallamos la sensibilidad en el apéndice.
+- **Entorno y tokens.** En comidas, 20.000 tokens funcionan como umbral de corte: el servidor devuelve el consumo del prompt completo al finalizar cada llamada y cinco ejecuciones lo excedieron antes de detenerse. El máximo observado fue 22.163. Todos esos tokens están contabilizados. [Configuración](config_comidas.toml) · [CSV de comidas](resultados/comidas_final.csv)
 
-## 7. Qué alcanzamos
+## 7. Qué alcanzamos y qué probaríamos después
 
-- **Objetivo mínimo, alcanzado.** Hay un agente con herramientas sobre FoodData Central y los tres controles. El banco de 15 tareas tiene referencias verificadas por dos programas y se congeló antes de medir. Las 315 corridas tienen trazas válidas. En el Mundial, el loop acierta 27/30 contra 5/30 a libro cerrado.
-- **Objetivo esperado, medido pero no confirmado.** A y B se midieron contra el agente sin ellos, con cota de ruido. Ninguno mejoró a base. Las trazas explican por qué: B nunca se activó y A cambia más con la redacción de lo que mejora.
-- **Objetivo ambicioso, no alcanzado.** No se bajó el costo sin perder aciertos. El contrafáctico del camino fijo (29/45 con 60.000 tokens, contra 23/45 con 357.000 de base) sugiere que la mejora pasa por dejar el armado del menú en una búsqueda determinista, no por agregar pasos al loop.
+- **Objetivo mínimo alcanzado.** Construimos y evaluamos los dos agentes. En el Mundial, el loop obtuvo **27/30 frente a 5/30** a libro cerrado. Las trazas permiten seguir el arreglo de una consulta truncada y comprobar por qué el agente se abstuvo ante una pregunta sin datos. En comidas, corrimos las cuatro variantes y los tres controles sobre las 15 tareas del banco congelado, con referencias verificadas y **315 trazas válidas**. Esto permite reproducir la evaluación y explicar errores concretos.
+- **Objetivo esperado medido, sin confirmar.** Queríamos que la validación obligatoria redujera las infracciones sin aumentar las abstenciones injustificadas. Base y verificación tuvieron **0 infracciones finales y 10 abstenciones injustificadas cada una**. Las **16 comprobaciones finales** no produjeron rechazos. Las trazas muestran el alcance de la regla: si el agente descarta sus candidatos y se abstiene, B no recibe un menú final que pueda corregir. La planificación inicial mejoró el resultado en la redacción original (**9/15 frente a 7/15**), pero bajó el total de **23 a 21 aciertos sobre 45** y consumió **24 % más tokens**. La mejora esperada de A tampoco se sostuvo entre redacciones.
+- **Objetivo ambicioso no alcanzado en las corridas.** La meta era reducir el costo en tokens manteniendo o superando los **23/45** de base. Verificación usó algo menos de tokens y obtuvo **22/45**. Camino fijo usó **59.986 tokens frente a 356.607** de base y obtuvo **14/45**. Ninguna condición medida cumplió las dos cosas a la vez. Quedó sin evaluar una variante de camino fijo que entregue directamente el menú del buscador. Puntuar esas propuestas sobre las trazas existentes da **29/45**, un cálculo retrospectivo. Los **59.986 tokens** corresponden a la versión que sí hizo la llamada final al modelo. Falta medir en una corrida nueva cuántos aciertos y tokens tendría la variante directa.
+
+**Próxima prueba.** Comparar el camino fijo con salida directa y el agente base sobre un nuevo banco congelado, con el mismo modelo y criterio de corrección. Para investigar A y B por separado, probaríamos un plan que parta de identificadores ya consultados y un banco con más oportunidades de corrección de menús finales, con el validador voluntario disponible en todas las variantes.
 
 ## 8. Uso de IA
 
-Usamos asistentes de código en todo el proyecto. La regla fue que el asistente propone e implementa, y el grupo decide. Cada cambio de diseño, de evaluación o de alcance pasó por una decisión explícita de un integrante, y quedó en el [registro de decisiones](decision_log.md) con su fecha y su motivo.
+Los asistentes ayudaron a implementar los agentes, redactar las tareas y paráfrasis, preparar los evaluadores, ejecutar corridas locales y revisar trazas e informe. El grupo eligió el problema y las decisiones a medir y realizó el piloto de factibilidad. Los integrantes revisamos el banco de comidas después de congelarlo. [Registro de decisiones](decision_log.md) · [Registros de desarrollo](registros_desarrollo)
 
-**Qué hizo el asistente**
-- **Implementación.** Gran parte del código del harness, las herramientas de comidas, los controles, el evaluador y los scripts de corrida. La integración de los dos bloques se hizo en la rama `codex/integrar-bloques`.
-- **Datos y tareas.** Preparó el catálogo desde FoodData Central, redactó las 15 tareas y sus dos paráfrasis, y calculó las referencias por código con `preparar_anexo.py`.
-- **Corridas y diagnóstico.** Ejecutó las corridas locales del 02/12 y leyó las trazas para encontrar la primera falla de cada problema. De ahí salieron los dos arreglos del loop de comidas: el rescate de respuestas en texto y el contrato de `terminar`. También salieron los hallazgos de la sección 5: B nunca se activa, el camino fijo descarta el menú correcto y el evaluador es estricto con las abstenciones.
-- **Verificación.** Escribió `verificar_tareas_comidas.py`, que recalcula las referencias de forma independiente, y contrastó cada afirmación de la sección 5.1 con la base del Mundial.
-- **Redacción.** Hizo borradores del informe, del anexo del piloto y de las entradas del registro.
+## Apéndice A. Evidencia del Mundial
 
-**Qué hizo el grupo**
-- **El dominio y la afirmación.** Eligió el problema y las dos decisiones a medir, y presentó la propuesta, que el docente aprobó el 13/11 con cuatro ajustes metodológicos.
-- **El loop del Mundial.** Juan Ignacio desarrolló el loop manual sobre el kit docente (v1 y v2), con las decisiones de diseño que figuran en el registro.
-- **El piloto de factibilidad.** Corrió el notebook en Colab T4 el 18/11 y entregó las salidas originales. Se conservaron sin cambios.
-- **Las decisiones.** Aprobó cada cambio al harness antes de aplicarlo. Eligió el catálogo de 50 a partir del diagnóstico. Decidió congelar el banco para medir durante la noche, sabiendo que la revisión humana iba a ser posterior.
-- **La revisión de las tareas.** Un integrante revisó las tareas redactadas por el asistente y las confirmó sin cambios.
+- **Antes y después de mun-018.** La v1 llamó `partidos(2022)` y recibió un resultado truncado. El modelo dijo 0 y repitió cuatro veces la consulta. El séptimo pedido tenía 9.096 tokens y excedió la ventana de 8.192. Las seis llamadas con contadores sumaron 24.619 tokens. En v2 y en la corrida integrada, `partidos(2022, solo_penales=true)` devolvió los cinco resultados sin truncar, en 930 caracteres. En la corrida integrada, el agente cerró con 5 tras tres llamadas y 4.713 tokens. El filtro explica el arreglo de esta tarea. Los avisos ante repeticiones y la compactación son defensas para otras trayectorias. [V1](trazas/b1_v1_local/mun-018.jsonl) · [V2](trazas/b1_v2_local/mun-018.jsonl) · [Corrida integrada](trazas/mundial_local/mun-018.jsonl)
+- **Abstención en mun-023.** `partidos(1978, equipo="Argentina")` devuelve la final Argentina–Países Bajos, con fecha, etapa, equipos, marcador, estadio y ciudad. No contiene la posesión. El agente cierra con `estado: negada` y `respuesta: null` y explica la carencia. Los avisos cortos en las llamadas repetidas evitan devolver la lista completa otra vez. [Con herramientas](trazas/mundial_local/mun-023.jsonl) · [Libro cerrado](trazas/mundial_cerrado_local/mun-023.jsonl)
+- **Tres errores restantes.** En mun-016 interpretó mal los goles de Messi. En mun-022 inventó una cifra de espectadores. En mun-030 sumó los goles del torneo 2002 cuando se pedían los de toda la carrera. [CSV de la corrida integrada](resultados/mundial_local.csv)
 
-**Cómo controlamos al asistente**
-- **Experimentos chicos antes de decidir.** Cada cambio al loop se probó primero en el piloto (5 tareas), no sobre el banco final.
-- **Nada de corregir después de medir.** Cuando el asistente encontró problemas en el camino fijo y en el evaluador de abstenciones, no se modificaron: se reportan como contrafácticos, con su efecto calculado aparte.
-- **Evidencia conservada.** Las corridas previas a cada arreglo se guardaron con sufijo `_v1`, para poder comparar antes y después.
-- **Separar lo que se intentó de lo que se midió.** El informe distingue resultados medidos, contrafácticos y cambios probados en pocas tareas.
+## Apéndice B. Factibilidad y cambios antes de medir
 
-El asistente no tuvo la última palabra sobre ningún resultado. Cada número de este informe sale de las trazas y los CSV del repositorio, y se puede regenerar con los comandos del README.
+El 18/11, en Colab T4, la factibilidad dio **0/5 sin herramientas** y **0/2 con datos insertados en el prompt**. No hubo llamadas reales a herramientas. En P3 el menú propuesto aportaba 392,1 kcal frente al máximo de 350. En P5 el modelo reconoció que no había precios, pero escribió la cadena `"null"` en lugar del valor JSON nulo. [Factibilidad y salidas originales](factibilidad_resultados.md)
+
+En el piloto de desarrollo con herramientas, varias ejecuciones agotaban los pasos al escribir la respuesta o la llamada a `terminar` como texto. Se agregó el rescate de llamadas y se restringieron las herramientas ofrecidas en el recordatorio de cierre. Entre v1 y v2 los cortes por pasos pasaron de **7 a 0** en el piloto. Después se aclaró el tipo de respuesta esperado por `terminar`, porque el modelo devolvía porciones en preguntas numéricas. Esa segunda corrección se comprobó en dos preguntas de desarrollo antes de congelar el banco. [Piloto v1](resultados/comidas_piloto_v1.csv) · [Piloto v2](resultados/comidas_piloto.csv) · [Registro](decision_log.md)
+
+## Apéndice C. Contrato, sensibilidad y reproducción
+
+| Herramienta | Firma y resultado |
+| --- | --- |
+| Buscar alimentos | `buscar_alimentos(texto, limite=5, desde=0, orden="relevancia", solo_disponibles=False)` devuelve candidatos con FDC ID. |
+| Consultar nutrientes | `consultar_nutrientes(ids)` devuelve valores, unidades y faltantes. |
+| Calcular totales | `calcular_totales(porciones)` suma energía y proteína según los gramos. |
+| Validar comida | `validar_comida(porciones)` comprueba las restricciones y el inventario de la sesión. |
+
+Con B fija, agregar A mantuvo el total en **22/45**. En la redacción original ganó tres tareas y perdió una, igual que cuando se agrega A a base. En las paráfrasis, las ventajas se redujeron o revirtieron. Frente a camino fijo, base ganó cinco y perdió tres tareas en el original (p = 0,727). Frente a libro abierto, ganó seis y perdió tres (p = 0,508). Las diferencias son descriptivas y se comparan sobre los mismos casos.
+
+B comprobó nueve propuestas con `verifica` y siete con `plan_verifica`. A obtuvo una infracción y nueve abstenciones injustificadas. A+B obtuvo cero infracciones y diez abstenciones injustificadas. En la infracción de com-008-f2, el menú con A aportaba 13,358 g de proteína frente al mínimo de 15 g. A+B se abstuvo en ese mismo caso, por lo que el cambio no demuestra que B haya corregido el menú. [Traza con A](trazas/comidas_final/plan/com-008-f2.jsonl) · [Traza con A+B](trazas/comidas_final/plan_verifica/com-008-f2.jsonl)
+
+Al revisar los motivos de abstención encontramos siete casos etiquetados como `motivo_insuficiente`. Seis admiten una lectura más flexible, aunque reconocer una carencia genérica puede ocultar que el motivo preciso era otro. Si se aceptaran esos seis, subirían plan de 21 a 22, camino fijo de 14 a 15, libro abierto de 11 a 12 y libro cerrado de 9 a 12. Este análisis conserva la puntuación principal y muestra cuánto depende la comparación de ese criterio. [Regla del evaluador](tareas_comidas.py) · [CSV de clasificación y rutas](resultados/comidas_final.csv)
+
+Para recalcular los puntajes desde las trazas guardadas, desde la raíz del repo:
+
+```bash
+uv run evaluar.py --corrida trazas/mundial_local --csv resultados/mundial_local_recalculado.csv
+uv run evaluar.py --corrida trazas/mundial_cerrado_local --csv resultados/mundial_cerrado_local_recalculado.csv
+uv run evaluar_comidas.py --corrida trazas/comidas_final
+uv run verificar_tareas_comidas.py
+```
+
+El [manifiesto de la corrida](trazas/comidas_final/manifiesto.json) fija banco, modelo, configuración y huellas del código. La revisión equivalente a la que produjo la corrida de comidas es `da885d1`. El [archivo de versión](trazas/comidas_final/version_codigo.txt) conserva el commit base y la referencia al diff guardado al iniciar la corrida. La [guía del repositorio](README.md) describe instalación, descarga de datos y ejecución en Colab.
