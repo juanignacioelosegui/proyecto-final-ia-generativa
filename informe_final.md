@@ -4,6 +4,8 @@
 
 Luca de los Santos, Felipe Caracoix y Juan Ignacio Elosegui.
 
+[Repositorio del proyecto en GitHub](https://github.com/juanignacioelosegui/proyecto-final-ia-generativa)
+
 ## 1. Problema y brecha
 
 Una persona que cocina con lo que tiene en casa necesita saber qué porciones puede combinar para respetar su inventario y alcanzar metas de energía y proteína. Por ejemplo, armar una comida de tres ingredientes, entre 350 y 450 kcal y con al menos 25 g de proteína, exige elegir candidatos, calcular sus aportes y comprobar las cantidades disponibles. Una tabla nutricional permite consultar los valores por alimento, pero deja a cargo de la persona la búsqueda de una combinación y la comprobación de sus límites.
